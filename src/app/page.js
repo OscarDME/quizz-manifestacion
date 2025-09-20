@@ -11,6 +11,7 @@ import posthog from "@/lib/posthog"
 
 export default function QuizPage() {
   const [step, setStep] = useState(0)
+  const [answers, setAnswers] = useState({}) // 👈 guardar todas las respuestas
 
   const totalQuestions = quizContent.questions.length
 
@@ -50,12 +51,19 @@ export default function QuizPage() {
     setStep(1)
   }
 
-  const handleAnswer = (questionId, optionId) => {
+  const handleAnswer = (questionId, value) => {
     trackStep(step, {
       action: "question_answered",
       questionId,
-      optionId,
+      optionId: value,
     })
+
+    // 👇 Guardar todas las respuestas en memoria
+    setAnswers((prev) => ({
+      ...prev,
+      [questionId]: value,
+    }))
+
     setStep(step + 1)
   }
 
@@ -69,6 +77,10 @@ export default function QuizPage() {
       action: "cta_clicked",
       cta: "checkout",
     })
+
+    // Aquí puedes usar las respuestas finales
+    console.log("Respuestas del usuario:", answers)
+
     alert("Redirecionar para oferta")
   }
 
@@ -81,6 +93,7 @@ export default function QuizPage() {
       {step > 0 && step <= totalQuestions && (
         <QuestionScreenWrapper
           step={step - 1}
+          answers={answers} // 👈 pasamos respuestas acumuladas
           onSelect={(optionId) =>
             handleAnswer(quizContent.questions[step - 1].id, optionId)
           }
@@ -89,7 +102,7 @@ export default function QuizPage() {
 
       {/* Resultado final */}
       {step === totalQuestions + 1 && (
-        <ResultScreenWrapper onCTA={handleCTA} />
+        <ResultScreenWrapper answers={answers} onCTA={handleCTA} />
       )}
     </QuizLayout>
   )

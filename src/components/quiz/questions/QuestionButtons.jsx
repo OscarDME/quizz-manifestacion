@@ -15,6 +15,7 @@ export function QuestionButtons({ question, subtitle, options, onSelect }) {
               bg-gray-100
               hover:bg-[var(--color-primary)]
               text-gray-900
+              hover:text-white
               font-medium
               rounded-2xl
               px-6
@@ -32,8 +33,8 @@ export function QuestionButtons({ question, subtitle, options, onSelect }) {
               duration-200
             "
           >
-            {opt.label}
-            <span className="text-gray-500 font-bold">›</span>
+            <span>{opt.label}</span>
+            <span className="font-bold transition-colors duration-200">›</span>
           </button>
         ))}
       </div>

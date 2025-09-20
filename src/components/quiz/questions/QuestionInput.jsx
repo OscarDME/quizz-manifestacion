@@ -6,7 +6,7 @@ export function QuestionInput({ question, placeholder, helperText, onSelect }) {
 
   const handleContinue = () => {
     if (!value.trim()) {
-      setError("Por favor, preencha este campo.")
+      setError("Por favor, rellena este campo.")
       return
     }
     setError("")

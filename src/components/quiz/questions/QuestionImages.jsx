@@ -1,7 +1,10 @@
-export function QuestionImages({ question, options, onSelect }) {
+export function QuestionImages({ question, subtitle, options, onSelect }) {
   return (
     <div className="text-center">
-      <h2 className="text-2xl font-bold mb-6">{question}</h2>
+      <h2 className="text-2xl font-bold mb-3">{question}</h2>
+      {subtitle && (
+        <p className="text-gray-600 mb-6 max-w-md mx-auto">{subtitle}</p>
+      )}
 
       <div className="grid grid-cols-2 gap-6 max-w-2xl mx-auto">
         {options.map((opt) => (
@@ -33,7 +36,6 @@ export function QuestionImages({ question, options, onSelect }) {
                 shadow-sm
                 transition-transform
                 duration-200
-                group-hover:scale-105
               "
             />
             <span className="text-gray-800 font-medium">{opt.label}</span>

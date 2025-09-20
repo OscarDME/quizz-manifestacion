@@ -1,27 +1,30 @@
-// components/quiz/IntroScreen.jsx
-export function IntroScreen({ headline, subheadline, image, disclaimer, ctaLabel, onStart }) {
+import { quizContent } from "../../data/quizContent";
+
+export function IntroScreen({ onStart }) {
+  const { disclaimer, ctaLabel } = quizContent.intro;
+
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen text-center px-6 py-12 bg-white">
-      <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 leading-snug mb-4 max-w-2xl">
-        {headline}
-      </h1>
-
-      {subheadline && (
-        <p className="text-lg text-gray-600 mb-6 max-w-xl">{subheadline}</p>
-      )}
-
-      {image && (
-        <img
-          src={image}
-          alt="Intro"
-          className="max-w-sm mx-auto mb-8 rounded-2xl shadow-md"
+    <div className="flex flex-col items-center justify-start min-h-screen text-center px-6 bg-white">
+      {/* VSL embebido */}
+      <div className="w-full max-w-2xl aspect-video mb-6">
+        <iframe
+          src="https://player.vturb.com/embed/TU-ID-DE-VSL" // 👈 reemplaza con tu ID real
+          title="Video de Presentación"
+          frameBorder="0"
+          allow="autoplay; fullscreen"
+          allowFullScreen
+          className="w-full h-full rounded-xl shadow-lg"
         />
-      )}
+      </div>
 
+      {/* Disclaimer */}
       {disclaimer && (
-        <p className="text-sm text-red-500 italic mb-6 max-w-md">{disclaimer}</p>
+        <p className="text-sm text-red-500 italic mb-6 max-w-md">
+          {disclaimer}
+        </p>
       )}
 
+      {/* CTA */}
       {ctaLabel && (
         <button
           onClick={onStart}
@@ -47,5 +50,5 @@ export function IntroScreen({ headline, subheadline, image, disclaimer, ctaLabel
         </button>
       )}
     </div>
-  )
+  );
 }
