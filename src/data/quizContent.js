@@ -220,6 +220,63 @@ export const quizContent = {
     {
       id: 15,
       type: "icons",
+      question: "¿Cómo es tu día a día?",
+      subtitle: "Tu rutina diaria también hace la diferencia.",
+      options: [
+        {
+          id: "a",
+          label: "Trabajo fuera y tengo una rutina agitada",
+          icon: "😵",
+        },
+        {
+          id: "b",
+          label: "Trabajo en casa y tengo una rutina flexible",
+          icon: "🤓",
+        },
+        {
+          id: "c",
+          label: "Me quedo en casa cuidando a mi familia",
+          icon: "👩‍👧‍👦",
+        },
+        {
+          id: "d",
+          label: "Otro",
+          icon: "😐",
+        },
+      ],
+    },
+    {
+      id: 16,
+      type: "icons",
+      question: "¿Cuántas horas de sueño tienes por noche?",
+      subtitle:
+        "La calidad de tu sueño impacta directamente en tu pérdida de peso.",
+      options: [
+        {
+          id: "a",
+          label: "Menos de 5 horas",
+          icon: "😵",
+        },
+        {
+          id: "b",
+          label: "Entre 5 y 7 horas",
+          icon: "😴",
+        },
+        {
+          id: "c",
+          label: "Entre 7 y 9 horas",
+          icon: "🥰",
+        },
+        {
+          id: "d",
+          label: "Más de 9 horas",
+          icon: "😐",
+        },
+      ],
+    },
+    {
+      id: 17,
+      type: "icons",
       question: "¿Cuántos vasos de agua bebes al día?",
       subtitle:
         "Tu nivel de hidratación también influye en tu pérdida de peso.",
@@ -231,14 +288,14 @@ export const quizContent = {
       ],
     },
     {
-      id: 16,
+      id: 18,
       type: "loading",
       headline:
         "⏳ <span class='text-green-600'>Espera un momento</span> mientras preparamos tu plan Mounjaro de Pobre...",
       images: ["/testimonio1.jpg", "/testimonio2.webp", "/testimonio3.jpg"],
     },
     {
-      id: 17,
+      id: 19,
       type: "imc",
       headline:
         "Mira cómo el <span class='text-green-600'>Mounjaro de Pobre</span> está transformando vidas y descubre tus resultados:",
@@ -267,7 +324,7 @@ export const quizContent = {
       ctaLabel: "Próxima Etapa",
     },
     {
-      id: 18,
+      id: 20,
       type: "images",
       question: "¿Cuál es tu cuerpo soñado?",
       subtitle: "Elige la opción que más se acerque a tu objetivo:",
@@ -285,7 +342,7 @@ export const quizContent = {
       ],
     },
     {
-      id: 19,
+      id: 21,
       type: "vsl",
       title: "🎉 ¡Tu protocolo fue generado con éxito!",
       subtitle: "Mira este video para descubrir tu plan personalizado 👇",
@@ -294,182 +351,183 @@ export const quizContent = {
     },
   ],
   result: {
-  title: "🎉 ¡Tu protocolo fue generado con éxito!",
-  description: "Basado en tus respuestas, hemos creado un plan 100% personalizado para ti.",
-  comparison: {
-    left: {
-      title: "SIN el Mounjaro de Pobre",
-      image: "/sin-mounjaro.png",
-      text: "Metabolismo lento<br/>Hormonas desreguladas • Sin energía"
+    title: "🎉 ¡Tu protocolo fue generado con éxito!",
+    description:
+      "Basado en tus respuestas, hemos creado un plan 100% personalizado para ti.",
+    comparison: {
+      left: {
+        title: "SIN el Mounjaro de Pobre",
+        image: "/sin-mounjaro.png",
+        text: "Metabolismo lento<br/>Hormonas desreguladas • Sin energía",
+      },
+      right: {
+        title: "CON el Mounjaro de Pobre",
+        image: "/con-mounjaro.png",
+        text: "Metabolismo acelerado<br/>Hormonas activas 24h • Mucha energía",
+      },
     },
-    right: {
-      title: "CON el Mounjaro de Pobre",
-      image: "/con-mounjaro.png",
-      text: "Metabolismo acelerado<br/>Hormonas activas 24h • Mucha energía"
-    }
-  },
-  analysis: {
-    title: "🔎 Análisis de tu Metabolismo",
-    items: [
-      {
-        label: "Metabolismo Actual (SIN Mounjaro de Pobre)",
-        percent: 19,
-        color: "red",
-        text: "Tu metabolismo está trabajando apenas al 19% de su capacidad, haciendo que te sientas cansada y sin energía."
-      },
-      {
-        label: "Metabolismo CON Mounjaro de Pobre",
-        percent: 100,
-        color: "green",
-        text: "Con el Mounjaro de Pobre, tus hormonas quemagrasa trabajan 24h eliminando grasa automáticamente."
-      }
-    ]
-  },
-   plan: {
-    title: "📋 Tu Plan Personalizado Mounjaro de Pobre",
-    intro:
-      "El plan contiene las medidas exactas de los ingredientes para que actúen de la mejor forma posible en tu cuerpo, respetando tu rutina y lo que te gusta comer.",
-    highlight: "👉 Esto es lo que recibirás hoy:",
-    items: [
-      {
-        icon: "✅",
-        title: "Protocolo Mounjaro de Pobre Completo",
-        text: "Basado en investigaciones de Harvard: la forma más eficaz y segura de activar tus hormonas quemagrasa sin perder músculo ni sentir hambre."
-      },
-      {
-        icon: "✅",
-        title: "Técnica de la 'Renovación Hormonal'",
-        text: "Usa los 7 principales reguladores hormonales para quemar grasa en abdomen, caderas, brazos y cintura en pocas semanas."
-      },
-      {
-        icon: "✅",
-        title: "Método 'Exterminador de Antojos'",
-        text: "Activa el centro cerebral que elimina los deseos incontrolables de dulces y comida chatarra."
-      },
-      {
-        icon: "✅",
-        title: "Método 'Cohete Metabólico'",
-        text: "Usado por atletas de élite para aumentar energía y disposición hasta un 500% y acelerar el metabolismo al máximo."
-      },
-      {
-        icon: "✅",
-        title: "Planilla de Acompañamiento",
-        text: "Lleva un registro exacto de tu progreso día tras día."
-      }
-    ]
-  },
-   bonus: {
-    title: "🎁 Garantizando hoy, recibirás además varios bonos exclusivos de regalo:",
-    value: "Valor total de los bonos: 65 USD",
-    extras: [
-      "⭐ Técnica de Renovación Hormonal – los 7 reguladores hormonales para acelerar la pérdida de peso.",
-      "⭐ Truco de 5 minutos que evita el efecto rebote para siempre.",
-      "⭐ Método para comer 3x menos y eliminar 650 calorías extra por día.",
-      "⭐ Secretos de tribus para controlar glucosa, presión y colesterol.",
-      "⭐ Método 'Exterminador de Antojos' – elimina los deseos por comida chatarra.",
-      "⭐ Los 5 Tés Nocturnos para combatir ansiedad y depresión.",
-      "⭐ Método 'Cohete Metabólico' – aumenta la energía hasta un 500%.",
-      "⭐ Técnica del 'Reloj Invertido' para parecer 10 años más joven.",
-      "⭐ Los '12 Alimentos del Amor' que potencian tu libido.",
-      "✨ Y mucho más…"
-    ]
-  },
-   finalOffer: {
-    logo: "/mounjaro.png",
-    title: "✨ Todo lo que recibirás hoy:",
-    items: [
-      " Mounjaro de Pobre Completo – paso a paso de cómo usarlo.",
-      " Detox Exclusivo de 7 Días.",
-      " Soporte Exclusivo durante todo tu proceso.",
-      " Pago Único – sin mensualidades.",
+    analysis: {
+      title: "🔎 Análisis de tu Metabolismo",
+      items: [
+        {
+          label: "Metabolismo Actual (SIN Mounjaro de Pobre)",
+          percent: 19,
+          color: "red",
+          text: "Tu metabolismo está trabajando apenas al 19% de su capacidad, haciendo que te sientas cansada y sin energía.",
+        },
+        {
+          label: "Metabolismo CON Mounjaro de Pobre",
+          percent: 100,
+          color: "green",
+          text: "Con el Mounjaro de Pobre, tus hormonas quemagrasa trabajan 24h eliminando grasa automáticamente.",
+        },
+      ],
+    },
+    plan: {
+      title: "📋 Tu Plan Personalizado Mounjaro de Pobre",
+      intro:
+        "El plan contiene las medidas exactas de los ingredientes para que actúen de la mejor forma posible en tu cuerpo, respetando tu rutina y lo que te gusta comer.",
+      highlight: "👉 Esto es lo que recibirás hoy:",
+      items: [
+        {
+          icon: "✅",
+          title: "Protocolo Mounjaro de Pobre Completo",
+          text: "Basado en investigaciones de Harvard: la forma más eficaz y segura de activar tus hormonas quemagrasa sin perder músculo ni sentir hambre.",
+        },
+        {
+          icon: "✅",
+          title: "Técnica de la 'Renovación Hormonal'",
+          text: "Usa los 7 principales reguladores hormonales para quemar grasa en abdomen, caderas, brazos y cintura en pocas semanas.",
+        },
+        {
+          icon: "✅",
+          title: "Método 'Exterminador de Antojos'",
+          text: "Activa el centro cerebral que elimina los deseos incontrolables de dulces y comida chatarra.",
+        },
+        {
+          icon: "✅",
+          title: "Método 'Cohete Metabólico'",
+          text: "Usado por atletas de élite para aumentar energía y disposición hasta un 500% y acelerar el metabolismo al máximo.",
+        },
+        {
+          icon: "✅",
+          title: "Planilla de Acompañamiento",
+          text: "Lleva un registro exacto de tu progreso día tras día.",
+        },
+      ],
+    },
+    bonus: {
+      title:
+        "🎁 Garantizando hoy, recibirás además varios bonos exclusivos de regalo:",
+      value: "Valor total de los bonos: 65 USD",
+      extras: [
+        "⭐ Técnica de Renovación Hormonal – los 7 reguladores hormonales para acelerar la pérdida de peso.",
+        "⭐ Truco de 5 minutos que evita el efecto rebote para siempre.",
+        "⭐ Método para comer 3x menos y eliminar 650 calorías extra por día.",
+        "⭐ Secretos de tribus para controlar glucosa, presión y colesterol.",
+        "⭐ Método 'Exterminador de Antojos' – elimina los deseos por comida chatarra.",
+        "⭐ Los 5 Tés Nocturnos para combatir ansiedad y depresión.",
+        "⭐ Método 'Cohete Metabólico' – aumenta la energía hasta un 500%.",
+        "⭐ Técnica del 'Reloj Invertido' para parecer 10 años más joven.",
+        "⭐ Los '12 Alimentos del Amor' que potencian tu libido.",
+        "✨ Y mucho más…",
+      ],
+    },
+    finalOffer: {
+      logo: "/mounjaro.png",
+      title: "✨ Todo lo que recibirás hoy:",
+      items: [
+        " Mounjaro de Pobre Completo – paso a paso de cómo usarlo.",
+        " Detox Exclusivo de 7 Días.",
+        " Soporte Exclusivo durante todo tu proceso.",
+        " Pago Único – sin mensualidades.",
+      ],
+      highlight: "🎁 Recibirás además TODOS los 4 bonos hoy mismo.",
+      oldPrice: "197 USD",
+      newPrice: "6,99 USD",
+      note: "El secreto para desinflamar, perder medidas y sentirte más segura en pocos días.",
+      ctaLabel: "¡QUIERO MI RECETA AHORA!",
+    },
+    costComparison: {
+      title: "📖 Compara los Costos para Bajar de Peso:",
+      items: [
+        { label: "Ozempic (1 mes)", price: "600 USD" },
+        { label: "Nutricionista particular", price: "100 USD / consulta" },
+        { label: "Gimnasio + entrenador personal", price: "120 USD / mes" },
+        { label: "Cirugía bariátrica", price: "4,000 – 10,000 USD" },
+        { label: "Mounjaro de Pobre (COMPLETO)", price: "6,99 USD" },
+      ],
+    },
+    testimonialsImages: [
+      "/antes-despues11.png",
+      "/antes-despues22.jpg",
+      "/antes-despues33.jpg",
     ],
-    highlight: "🎁 Recibirás además TODOS los 4 bonos hoy mismo.",
-    oldPrice: "197 USD",
-    newPrice: "6,99 USD",
-    note:
-      "El secreto para desinflamar, perder medidas y sentirte más segura en pocos días.",
-    ctaLabel: "¡QUIERO MI RECETA AHORA!"
+    specialOffer: {
+      badge: "🔥 OFERTA ESPECIAL - SOLO POR HOY!",
+      product: "Mounjaro de Pobre",
+      subtitle: "Protocolo Completo + 4 Bonos",
+      discount: "92% OFF",
+      oldPrice: "65 USD",
+      newPrice: "6,99 USD",
+      note: "⚠️ Nuestra contadora está INSISTIENDO en que volvamos al precio normal. ¡Aprovecha AHORA!",
+      ctaLabel: "¡QUIERO ASEGURAR MI LUGAR POR 6,99 USD!",
+    },
+    guarantee: {
+      badge: "🛡️ Garantía Total de 30 Días",
+      image: "/garantia-30dias.png", // 👈 tu sello
+      text: [
+        "Si no bajas al menos 5 kg en 30 días...",
+        "¡Te devolveremos cada centavo que pagaste, sin hacer preguntas!",
+        "✅ Es 100% sin riesgo para ti 💯",
+      ],
+    },
+    reviews: {
+      title: "⭐ Lo que dicen nuestras clientas",
+      items: [
+        {
+          name: "Mariana López",
+          text: "¡Está increíble! Me bajó muchísimo el apetito y ya llevo 5 kilos menos en solo 11 días. La verdad no pensé que fuera tan rápido. 👏",
+        },
+        {
+          name: "Daniela Rodríguez",
+          text: "Lo súper recomiendo. Llevo 2 semanas usándolo y ya no me da tanta ansiedad de estar picando. Bajé de peso y me desinflamé bastante. ¡Mi esposo ya me dijo que me ve diferente! 👍",
+        },
+        {
+          name: "Carolina Méndez",
+          text: "Hola, lo compré porque una amiga me lo recomendó… y estoy impactada con los resultados que ella tuvo. ¡Ya quiero empezar a ver los míos! 💞",
+        },
+        {
+          name: "Paola Martínez",
+          text: "De verdad funciona y no es caro. Ya se lo recomendé a varias amigas. ¡Es la mejor inversión que he hecho! 💕",
+        },
+      ],
+    },
+    journey: {
+      title: "Tu Jornada de Transformación",
+      steps: [
+        {
+          day: "7 DÍAS",
+          title: "Primera Semana",
+          text: "Te despiertas y notas que tus jeans ya comienzan a quedarte sueltos en la cintura. ¡Tu apetito ya ha disminuido significativamente!",
+        },
+        {
+          day: "14 DÍAS",
+          title: "Segunda Semana",
+          text: "Tu pareja te abraza por detrás y te susurra: 'Wow, te ves diferente… ¿qué has hecho?'",
+        },
+        {
+          day: "21 DÍAS",
+          title: "Tercera Semana",
+          text: "Tus amigas se sorprenden al verte y dicen: '¡Pareces haber hecho una lipo! ¡Estás irreconocible!'",
+        },
+        {
+          day: "30 DÍAS",
+          title: "Cuarta Semana",
+          text: "Publicas esa foto en bikini que nunca te habías atrevido a subir y recibes una lluvia de likes ❤️",
+        },
+      ],
+    },
+    ctaLabel: "QUIERO MI RECETA",
   },
-   costComparison: {
-    title: "📖 Compara los Costos para Bajar de Peso:",
-    items: [
-      { label: "Ozempic (1 mes)", price: "600 USD" },
-      { label: "Nutricionista particular", price: "100 USD / consulta" },
-      { label: "Gimnasio + entrenador personal", price: "120 USD / mes" },
-      { label: "Cirugía bariátrica", price: "4,000 – 10,000 USD" },
-      { label: "Mounjaro de Pobre (COMPLETO)", price: "6,99 USD" },
-    ],
-  },
-   testimonialsImages: [
-    "/antes-despues11.png",
-    "/antes-despues22.jpg",
-    "/antes-despues33.jpg",
-  ],
-   specialOffer: {
-    badge: "🔥 OFERTA ESPECIAL - SOLO POR HOY!",
-    product: "Mounjaro de Pobre",
-    subtitle: "Protocolo Completo + 4 Bonos",
-    discount: "92% OFF",
-    oldPrice: "65 USD",
-    newPrice: "6,99 USD",
-    note: "⚠️ Nuestra contadora está INSISTIENDO en que volvamos al precio normal. ¡Aprovecha AHORA!",
-    ctaLabel: "¡QUIERO ASEGURAR MI LUGAR POR 6,99 USD!",
-  },
-  guarantee: {
-    badge: "🛡️ Garantía Total de 30 Días",
-    image: "/garantia-30dias.png", // 👈 tu sello
-    text: [
-      "Si no bajas al menos 5 kg en 30 días...",
-      "¡Te devolveremos cada centavo que pagaste, sin hacer preguntas!",
-      "✅ Es 100% sin riesgo para ti 💯",
-    ],
-  },
-   reviews: {
-    title: "⭐ Lo que nuestras clientas están diciendo",
-    items: [
-      {
-        name: "Rafaela Nascimento",
-        text: "¡Muy bueno! Lo recomiendo, mi apetito disminuyó MUCHO y ya perdí 5kg en los últimos 11 días. ¡No podía imaginar que sería tan rápido!",
-      },
-      {
-        name: "Luana Dias",
-        text: "¡Lo recomiendo mucho! Estoy usando hace 2 semanas y tengo mucha menos ansiedad por comer, perdí peso y desinflé bastante. ¡Mi esposo ya notó la diferencia! 👍",
-      },
-      {
-        name: "Andressa Soares",
-        text: "¡Hola! Compré hoy porque una amiga me lo indicó… Estoy impresionada con los resultados que tuvo ella. ¡Ya estoy ansiosa por comenzar! 💞",
-      },
-      {
-        name: "Beatriz Mattos",
-        text: "¡Muy bueno! Barato y FUNCIONA de verdad. Ya lo recomendé a varias amigas. ¡La mejor inversión que hice! 💕",
-      },
-    ],
-  },
-  journey: {
-    title: "Tu Jornada de Transformación",
-    steps: [
-      {
-        day: "7 DÍAS",
-        title: "Primera Semana",
-        text: "Te despiertas y notas que tus jeans ya comienzan a quedarte sueltos en la cintura. ¡Tu apetito ya ha disminuido significativamente!",
-      },
-      {
-        day: "14 DÍAS",
-        title: "Segunda Semana",
-        text: "Tu pareja te abraza por detrás y te susurra: 'Wow, te ves diferente… ¿qué has hecho?'",
-      },
-      {
-        day: "21 DÍAS",
-        title: "Tercera Semana",
-        text: "Tus amigas se sorprenden al verte y dicen: '¡Pareces haber hecho una lipo! ¡Estás irreconocible!'",
-      },
-      {
-        day: "30 DÍAS",
-        title: "Cuarta Semana",
-        text: "Publicas esa foto en bikini que nunca te habías atrevido a subir y recibes una lluvia de likes ❤️",
-      },
-    ],
-  },
-  ctaLabel: "QUIERO MI RECETA"
-},
 };

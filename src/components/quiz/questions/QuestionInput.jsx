@@ -44,10 +44,10 @@ export function QuestionInput({ question, placeholder, helperText, onSelect }) {
       <button
         onClick={handleContinue}
         className="
+          w-full
           bg-[var(--color-primary)]
           hover:bg-[var(--color-primary-hover,#16a34a)]
           text-white
-          px-8
           py-3
           rounded-full
           font-semibold

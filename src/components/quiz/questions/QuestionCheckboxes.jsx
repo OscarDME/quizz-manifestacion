@@ -34,9 +34,11 @@ export function QuestionCheckboxes({ question, subtitle, options, onSelect }) {
                 flex justify-between items-center w-full
                 px-5 py-4 rounded-2xl border shadow-sm text-left
                 transition-all duration-200
-                ${isSelected
-                  ? "bg-green-50 border-green-500 text-green-700"
-                  : "bg-white border-gray-200 hover:bg-gray-50"}
+                ${
+                  isSelected
+                    ? "bg-green-50 border-green-500 text-green-700"
+                    : "bg-white border-gray-200 hover:bg-gray-50"
+                }
               `}
             >
               <span className="flex items-center gap-2">
@@ -46,9 +48,11 @@ export function QuestionCheckboxes({ question, subtitle, options, onSelect }) {
               <span
                 className={`
                   h-5 w-5 rounded-md border flex items-center justify-center
-                  ${isSelected
-                    ? "bg-green-500 border-green-500 text-white"
-                    : "border-gray-300"}
+                  ${
+                    isSelected
+                      ? "bg-green-500 border-green-500 text-white"
+                      : "border-gray-300"
+                  }
                 `}
               >
                 {isSelected && "✓"}
@@ -62,11 +66,13 @@ export function QuestionCheckboxes({ question, subtitle, options, onSelect }) {
         onClick={handleContinue}
         disabled={selected.length === 0}
         className={`
-          mt-6 px-8 py-3 rounded-full font-semibold text-lg shadow-md
+          w-full mt-6 py-3 rounded-full font-semibold text-lg shadow-md
           transition-all duration-200
-          ${selected.length === 0
-            ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-            : "bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover,#16a34a)] text-white"}
+          ${
+            selected.length === 0
+              ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+              : "bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover,#16a34a)] text-white"
+          }
         `}
       >
         Continuar

@@ -92,9 +92,27 @@ export function QuestionIMC({ headline, boxes, testimonials, ctaLabel, answers, 
         </div>
       )}
 
+      {/* CTA full width */}
       <button
         onClick={onSelect}
-        className="bg-[var(--color-primary)] text-white px-8 py-3 rounded-full font-semibold text-lg shadow-md hover:bg-[var(--color-primary-hover,#16a34a)] transition-all"
+        className="
+          w-full
+          bg-[var(--color-primary)]
+          hover:bg-[var(--color-primary-hover,#16a34a)]
+          text-white
+          px-8
+          py-4
+          rounded-full
+          font-semibold
+          text-lg
+          shadow-md
+          hover:shadow-lg
+          transform
+          hover:scale-[1.02]
+          active:scale-[0.98]
+          transition-all
+          duration-200
+        "
       >
         {ctaLabel || "Continuar"}
       </button>
