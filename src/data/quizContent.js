@@ -1,9 +1,9 @@
 export const quizContent = {
   intro: {
-    logo: "/logo.png",
+    logo: "/logo.webp",
     // headline: "Elimine até 10kg de gordura em 30 dias",
     // subheadline: "com essa nova receita",
-    image: "/mounjaro.png",
+    image: "/mounjaro.webp",
     disclaimer:
       "Atención: ofrecemos solo una consulta por persona. Si sales, perderás tu turno. ¡Aprovecha esta oportunidad exclusiva!",
     ctaLabel: "REALIZAR TEST GRATIS",
@@ -158,7 +158,7 @@ export const quizContent = {
         "El <span class='text-green-600'>Mounjaro de Pobre</span> que está haciendo que miles de mujeres <span class='text-green-600'>bajen de peso</span> sin <span class='text-green-600'>gastar una fortuna</span> en farmacia",
       subheadline:
         "Descubre el método casero, 100% seguro y natural, que imita los efectos del Mounjaro: controla tu hambre, acelera tu metabolismo y te ayuda a perder peso de forma rápida y definitiva.",
-      image: "/como-funciona.png",
+      image: "/como-funciona.webp",
       body: "El Mounjaro de Pobre actúa mientras duermes, acelerando la quema de grasa gracias al estímulo natural del metabolismo y al equilibrio hormonal nocturno.",
       ctaLabel: "Continuar",
     },
@@ -175,8 +175,8 @@ export const quizContent = {
           text: "Había intentado de todo para bajar de peso, pero nada funcionaba. Después de incluir el Mounjaro de Pobre en mi rutina, bajé 11kg sin cambiar mi alimentación. ¡Hoy me siento más segura y con más energía!",
         },
         {
-          image: "/antes-despues2.png",
-          avatar: "/avatar2.png",
+          image: "/antes-despues2.webp",
+          avatar: "/avatar2.webp",
           name: "Karoline Santos",
           location: "São Paulo - SP",
           text: "Nunca podía dejar el azúcar. Probé de todo y nada daba resultado. Siguiendo este protocolo bajé 8kg en solo 30 días. ¡Funciona de verdad!",
@@ -292,7 +292,7 @@ export const quizContent = {
       type: "loading",
       headline:
         "⏳ <span class='text-green-600'>Espera un momento</span> mientras preparamos tu plan Mounjaro de Pobre...",
-      images: ["/testimonio1.jpg", "/testimonio2.webp", "/testimonio3.jpg"],
+      images: ["/testimonio1.webp", "/testimonio2.webp", "/testimonio3.webp"],
     },
     {
       id: 19,
@@ -319,7 +319,7 @@ export const quizContent = {
       ],
       testimonials: {
         headline: "Mira la transformación de Silvia 👇",
-        image: "/silvia-transformacion.jpg",
+        image: "/silvia-transformacion.webp",
       },
       ctaLabel: "Próxima Etapa",
     },
@@ -332,12 +332,12 @@ export const quizContent = {
         {
           id: "a",
           label: "En forma",
-          image: "/cuerpo-en-forma.png",
+          image: "/cuerpo-en-forma.webp",
         },
         {
           id: "b",
           label: "Natural",
-          image: "/cuerpo-natural.png",
+          image: "/cuerpo-natural.webp",
         },
       ],
     },
@@ -357,12 +357,12 @@ export const quizContent = {
     comparison: {
       left: {
         title: "SIN el Mounjaro de Pobre",
-        image: "/sin-mounjaro.png",
+        image: "/sin-mounjaro.webp",
         text: "Metabolismo lento<br/>Hormonas desreguladas • Sin energía",
       },
       right: {
         title: "CON el Mounjaro de Pobre",
-        image: "/con-mounjaro.png",
+        image: "/con-mounjaro.webp",
         text: "Metabolismo acelerado<br/>Hormonas activas 24h • Mucha energía",
       },
     },
@@ -434,7 +434,7 @@ export const quizContent = {
       ],
     },
     finalOffer: {
-      logo: "/mounjaro.png",
+      logo: "/mounjaro.webp",
       title: "✨ Todo lo que recibirás hoy:",
       items: [
         " Mounjaro de Pobre Completo – paso a paso de cómo usarlo.",
@@ -459,9 +459,9 @@ export const quizContent = {
       ],
     },
     testimonialsImages: [
-      "/antes-despues11.png",
-      "/antes-despues22.jpg",
-      "/antes-despues33.jpg",
+      "/antes-despues11.webp",
+      "/antes-despues22.webp",
+      "/antes-despues33.webp",
     ],
     specialOffer: {
       badge: "🔥 OFERTA ESPECIAL - SOLO POR HOY!",
@@ -475,7 +475,7 @@ export const quizContent = {
     },
     guarantee: {
       badge: "🛡️ Garantía Total de 30 Días",
-      image: "/garantia-30dias.png", // 👈 tu sello
+      image: "/garantia-30dias.webp", // 👈 tu sello
       text: [
         "Si no bajas al menos 5 kg en 30 días...",
         "¡Te devolveremos cada centavo que pagaste, sin hacer preguntas!",

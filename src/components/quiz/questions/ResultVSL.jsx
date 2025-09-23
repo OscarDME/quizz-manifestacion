@@ -6,10 +6,23 @@ import Script from "next/script";
 export function ResultVSL({ title, subtitle, ctaLabel, onCTA }) {
   const [showCTA, setShowCTA] = useState(false);
   const attachedRef = useRef(false);
-  const pollRef = useRef(null);
 
-  // Ajusta duración real si quieres calcular con segundos
   const CTA_SECONDS_BEFORE_END = 30;
+  const PLAYER_ID = "68d21096cce61cb01ad2554e"; // 👈 ID real de este VSL
+  const STORAGE_KEY = `${PLAYER_ID}-resume`;
+
+  // 👇 Revisa localStorage al montar
+  useEffect(() => {
+    try {
+      const resume = parseFloat(localStorage.getItem(STORAGE_KEY) || "0");
+      const duration = 328; // duración real de tu video (5:28 = 328s)
+      if (resume >= duration - CTA_SECONDS_BEFORE_END) {
+        setShowCTA(true);
+      }
+    } catch {
+      // ignorar si falla
+    }
+  }, []);
 
   const startAttach = () => {
     if (attachedRef.current) return;
@@ -21,22 +34,20 @@ export function ResultVSL({ title, subtitle, ctaLabel, onCTA }) {
       const sp = typeof window !== "undefined" ? window.smartplayer : undefined;
       const instances = sp?.instances ?? [];
 
-      // 👇 buscamos el instance cuyo id coincide con el smartplayer de Result
       const player = instances.find(
-        (p) => p?.element?.id === "vid-68d21096cce61cb01ad2554e"
+        (p) => p?.element?.id === `vid-${PLAYER_ID}`
       );
 
       if (!player) {
         if (attempts++ < 40) {
           setTimeout(waitForPlayer, 500);
         } else {
-          // último recurso
-          setShowCTA(true);
+          setShowCTA(true); // fallback
         }
         return;
       }
 
-      // ✅ Enganchamos eventos reales de VTurb
+      // ✅ Eventos VTurb
       player.on("timeupdate", () => {
         try {
           const current = player.video?.currentTime ?? 0;
@@ -49,9 +60,7 @@ export function ResultVSL({ title, subtitle, ctaLabel, onCTA }) {
           ) {
             setShowCTA(true);
           }
-        } catch (e) {
-          console.warn("timeupdate error", e);
-        }
+        } catch {}
       });
 
       player.on("ended", () => {
@@ -62,12 +71,6 @@ export function ResultVSL({ title, subtitle, ctaLabel, onCTA }) {
     waitForPlayer();
   };
 
-  useEffect(() => {
-    return () => {
-      if (pollRef.current) clearInterval(pollRef.current);
-    };
-  }, []);
-
   return (
     <div className="text-center flex flex-col items-center justify-center min-h-screen p-6">
       <h2 className="text-2xl font-bold mb-2">{title}</h2>
@@ -75,15 +78,15 @@ export function ResultVSL({ title, subtitle, ctaLabel, onCTA }) {
 
       {/* Script del player */}
       <Script
-        src="https://scripts.converteai.net/4119275a-6ad6-447a-8fd0-9a572ae17961/players/68d21096cce61cb01ad2554e/v4/player.js"
+        src={`https://scripts.converteai.net/4119275a-6ad6-447a-8fd0-9a572ae17961/players/${PLAYER_ID}/v4/player.js`}
         strategy="afterInteractive"
         onLoad={startAttach}
       />
 
-      {/* Smartplayer con id fijo */}
+      {/* Smartplayer */}
       <div className="w-full max-w-2xl mb-6">
         <vturb-smartplayer
-          id="vid-68d21096cce61cb01ad2554e"
+          id={`vid-${PLAYER_ID}`}
           style={{
             display: "block",
             margin: "0 auto",
@@ -97,7 +100,7 @@ export function ResultVSL({ title, subtitle, ctaLabel, onCTA }) {
       {showCTA && ctaLabel && (
         <button
           onClick={onCTA}
-          className="bg-[var(--color-primary)] text-white px-8 py-3 rounded-full font-semibold text-lg shadow-md hover:bg-[var(--color-primary-hover,#16a34a)] transition-all"
+          className="w-full max-w-md bg-[var(--color-primary)] text-white px-8 py-4 rounded-full font-semibold text-lg shadow-md hover:bg-[var(--color-primary-hover,#16a34a)] hover:shadow-lg transform hover:scale-[1.03] active:scale-[0.97] transition-all duration-200"
         >
           {ctaLabel}
         </button>
