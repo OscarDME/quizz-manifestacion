@@ -19,11 +19,11 @@ const montserrat = Montserrat({
 })
 
 export const metadata = {
-  title: "Quizz Template",
+  title: "Mounjaro de Pobre – Baja de peso rápido y seguro",
   description:
-    "Quizz template creado por OscarDM para crear quizzes de forma rápida y sencilla.",
-  icons: {
-    icon: "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✝️</text></svg>",
+    "Descubre el Mounjaro de Pobre: el método natural y económico para perder peso, controlar la ansiedad y acelerar tu metabolismo sin gastar una fortuna.",
+   icons: {
+    icon: "/logo.png", // 👈 usa tu logo o ícono real aquí
   },
 }
 
