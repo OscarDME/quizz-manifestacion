@@ -43,7 +43,7 @@ export function QuestionInfoTestimonials({ headline, testimonials, onSelect, cta
 
       <button
         onClick={onSelect}
-        className="bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover,#16a34a)] text-white px-8 py-3 rounded-full font-semibold text-lg shadow-md hover:shadow-lg transition-all"
+        className="bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover,#16a34a)] text-white w-full py-3 rounded-full font-semibold text-lg shadow-md hover:shadow-lg transition-all"
       >
         {ctaLabel || "Continuar"}
       </button>

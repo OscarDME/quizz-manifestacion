@@ -44,8 +44,7 @@ export function QuestionInfo({
           bg-[var(--color-primary)]
           hover:bg-[var(--color-primary-hover,#16a34a)]
           text-white
-          px-10
-          py-4
+w-full          py-4
           rounded-full
           font-semibold
           text-lg

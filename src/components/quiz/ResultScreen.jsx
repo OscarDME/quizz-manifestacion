@@ -1,4 +1,21 @@
 import { quizContent } from "../../data/quizContent";
+import { motion } from "framer-motion";
+
+function CTAButton({ label }) {
+  return (
+    <motion.button
+      onClick={() =>
+        (window.location.href =
+          "https://pay.hotmart.com/Y102065471O?checkoutMode=10")
+      }
+      className="bg-[var(--color-primary)] text-white px-8 py-3 rounded-full font-semibold text-lg shadow-md hover:bg-[var(--color-primary-hover,#16a34a)] transition-all"
+      animate={{ scale: [1, 1.1, 1] }}   // Efecto palpitar
+      transition={{ duration: 1.5, repeat: Infinity }} // Repetir infinito
+    >
+      {label}
+    </motion.button>
+  );
+}
 
 export function ResultScreen({ onCTA }) {
   const {
@@ -167,12 +184,7 @@ export function ResultScreen({ onCTA }) {
           <p className="text-gray-600 italic mb-6">{finalOffer.note}</p>
 
           {/* CTA */}
-          <button
-            onClick={onCTA}
-            className="bg-[var(--color-primary)] text-white px-8 py-3 rounded-full font-semibold text-lg shadow-md hover:bg-[var(--color-primary-hover,#16a34a)] transition-all"
-          >
-            {finalOffer.ctaLabel}
-          </button>
+          <CTAButton label={finalOffer.ctaLabel} />
         </div>
       )}
 
@@ -254,12 +266,8 @@ export function ResultScreen({ onCTA }) {
             </p>
 
             {/* CTA */}
-            <button
-              onClick={onCTA}
-              className="bg-green-600 text-white px-8 py-3 rounded-full font-bold text-lg shadow-md hover:bg-green-700 transition-all"
-            >
-              {quizContent.result.specialOffer.ctaLabel}
-            </button>
+            <CTAButton label={quizContent.result.specialOffer.ctaLabel} />
+
           </div>
         </div>
       )}
@@ -353,12 +361,7 @@ export function ResultScreen({ onCTA }) {
       )}
 
       {/* CTA */}
-      <button
-        onClick={onCTA}
-        className="bg-[var(--color-primary)] text-white px-8 py-3 rounded-full font-semibold text-lg shadow-md hover:bg-[var(--color-primary-hover,#16a34a)] transition-all"
-      >
-        {ctaLabel}
-      </button>
+      <CTAButton label={ctaLabel} />
     </div>
   );
 }

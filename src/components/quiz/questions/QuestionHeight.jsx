@@ -49,7 +49,7 @@ export function QuestionHeight({
       <button
         onClick={handleContinue}
         className="
-          mt-8 px-8 py-3 rounded-full font-semibold text-lg shadow-md
+          mt-8 w-full py-3 rounded-full font-semibold text-lg shadow-md
           bg-[var(--color-primary)] text-white
           hover:bg-[var(--color-primary-hover,#16a34a)]
           transition-all duration-200

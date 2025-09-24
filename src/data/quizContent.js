@@ -434,7 +434,7 @@ export const quizContent = {
       ],
     },
     finalOffer: {
-      logo: "/mounjaro.webp",
+      logo: "/logo.webp",
       title: "✨ Todo lo que recibirás hoy:",
       items: [
         " Mounjaro de Pobre Completo – paso a paso de cómo usarlo.",

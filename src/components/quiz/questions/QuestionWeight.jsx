@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect } from "react";
 
 export function QuestionWeight({
   question,
@@ -9,34 +9,34 @@ export function QuestionWeight({
   defaultValueKg = 70,
   onSelect,
 }) {
-  const [unit, setUnit] = useState("kg")
-  const [value, setValue] = useState(defaultValueKg)
+  const [unit, setUnit] = useState("kg");
+  const [value, setValue] = useState(defaultValueKg);
 
   // Conversiones
-  const kgToLb = (kg) => Math.round(kg * 2.20462)
-  const lbToKg = (lb) => Math.round(lb / 2.20462)
+  const kgToLb = (kg) => Math.round(kg * 2.20462);
+  const lbToKg = (lb) => Math.round(lb / 2.20462);
 
   // Rango dinámico según unidad
-  const min = unit === "kg" ? minKg : kgToLb(minKg)
-  const max = unit === "kg" ? maxKg : kgToLb(maxKg)
-  const step = unit === "kg" ? stepKg : 1
+  const min = unit === "kg" ? minKg : kgToLb(minKg);
+  const max = unit === "kg" ? maxKg : kgToLb(maxKg);
+  const step = unit === "kg" ? stepKg : 1;
 
   // Cambiar unidad (convierte el valor actual)
   const handleUnitChange = (newUnit) => {
-    if (newUnit === unit) return
+    if (newUnit === unit) return;
     if (newUnit === "lb") {
-      setValue(kgToLb(value))
+      setValue(kgToLb(value));
     } else {
-      setValue(lbToKg(value))
+      setValue(lbToKg(value));
     }
-    setUnit(newUnit)
-  }
+    setUnit(newUnit);
+  };
 
   const handleContinue = () => {
     // Devuelve siempre en kg + la unidad para mostrar
-    const valueInKg = unit === "kg" ? value : lbToKg(value)
-    onSelect({ value, unit, valueInKg })
-  }
+    const valueInKg = unit === "kg" ? value : lbToKg(value);
+    onSelect({ value, unit, valueInKg });
+  };
 
   return (
     <div className="text-center">
@@ -96,7 +96,8 @@ export function QuestionWeight({
       <button
         onClick={handleContinue}
         className="
-          mt-8 px-8 py-3 rounded-full font-semibold text-lg shadow-md
+          mt-8           w-full
+ py-3 rounded-full font-semibold text-lg shadow-md
           bg-[var(--color-primary)] text-white
           hover:bg-[var(--color-primary-hover,#16a34a)]
           transition-all duration-200
@@ -105,5 +106,5 @@ export function QuestionWeight({
         Continuar
       </button>
     </div>
-  )
+  );
 }
