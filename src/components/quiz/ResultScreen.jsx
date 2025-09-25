@@ -2,19 +2,23 @@ import { quizContent } from "../../data/quizContent";
 import { motion } from "framer-motion";
 
 function CTAButton({ label }) {
+  const handleClick = () => {
+    const src = localStorage.getItem("hotmart_src")
+    const baseUrl = "https://pay.hotmart.com/Y102065471O?checkoutMode=10"
+    const finalUrl = src ? `${baseUrl}&src=${encodeURIComponent(src)}` : baseUrl
+    window.location.href = finalUrl
+  }
+
   return (
     <motion.button
-      onClick={() =>
-        (window.location.href =
-          "https://pay.hotmart.com/Y102065471O?checkoutMode=10")
-      }
-      className="bg-[var(--color-primary)] text-white px-8 py-3 rounded-full font-semibold text-lg shadow-md hover:bg-[var(--color-primary-hover,#16a34a)] transition-all"
-      animate={{ scale: [1, 1.1, 1] }}   // Efecto palpitar
-      transition={{ duration: 1.5, repeat: Infinity }} // Repetir infinito
+      onClick={handleClick}
+      className="bg-[var(--color-primary)] text-white px-8 py-3 rounded-xl font-semibold text-lg shadow-md hover:bg-[var(--color-primary-hover,#16a34a)] transition-all"
+      animate={{ scale: [1, 1.05, 1] }} // 👈 efecto más sutil
+      transition={{ duration: 1.5, repeat: Infinity }}
     >
       {label}
     </motion.button>
-  );
+  )
 }
 
 export function ResultScreen({ onCTA }) {
@@ -32,7 +36,7 @@ export function ResultScreen({ onCTA }) {
   } = quizContent.result;
 
   return (
-    <div className="text-center flex flex-col items-center justify-center min-h-screen p-6 max-w-3xl mx-auto">
+    <div className="text-center flex flex-col items-center justify-center min-h-screen p-2 max-w-3xl mx-auto">
       {/* Título */}
       <h2 className="text-2xl font-bold mb-4">{title}</h2>
 

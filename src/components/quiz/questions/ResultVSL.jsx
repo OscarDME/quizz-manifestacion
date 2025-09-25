@@ -72,7 +72,7 @@ export function ResultVSL({ title, subtitle, ctaLabel, onCTA }) {
   };
 
   return (
-    <div className="text-center flex flex-col items-center justify-center min-h-screen p-6">
+<div className="text-center flex flex-col items-center justify-start min-h-screen p-4">
       <h2 className="text-2xl font-bold mb-2">{title}</h2>
       <p className="text-gray-600 mb-6">{subtitle}</p>
 

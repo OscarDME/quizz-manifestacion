@@ -1,5 +1,6 @@
 import "./globals.css"
 import { Montserrat } from "next/font/google"
+import HotmartSrcListener from "@/components/HotmartSrcListener"
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -65,6 +66,8 @@ export default function RootLayout({ children }) {
         {/* End Meta Pixel Code */}
       </head>
       <body className="min-h-screen bg-white text-gray-900 antialiased font-sans">
+        {/* 👇 Captura src */}
+        <HotmartSrcListener />
         {children}
       </body>
     </html>
