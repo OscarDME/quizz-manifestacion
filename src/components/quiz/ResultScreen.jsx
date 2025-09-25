@@ -6,7 +6,7 @@ function CTAButton({ label }) {
     const src = localStorage.getItem("hotmart_src")
     const baseUrl = "https://pay.hotmart.com/Y102065471O?checkoutMode=10"
     const finalUrl = src ? `${baseUrl}&src=${encodeURIComponent(src)}` : baseUrl
-    window.location.href = finalUrl
+    window.open(finalUrl, "_blank") // 👈 abre en nueva pestaña
   }
 
   return (
