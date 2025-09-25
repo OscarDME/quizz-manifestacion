@@ -23,7 +23,7 @@ export const metadata = {
   description:
     "Descubre el Mounjaro de Pobre: el método natural y económico para perder peso, controlar la ansiedad y acelerar tu metabolismo sin gastar una fortuna.",
   icons: {
-    icon: "/logo.png",
+    icon: "/logo.webp",
   },
 }
 
