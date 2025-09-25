@@ -1,6 +1,5 @@
 import "./globals.css"
 import { Montserrat } from "next/font/google"
-import Providers from "./providers" // 👈 nuestro wrapper de cliente
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -22,8 +21,8 @@ export const metadata = {
   title: "Mounjaro de Pobre – Baja de peso rápido y seguro",
   description:
     "Descubre el Mounjaro de Pobre: el método natural y económico para perder peso, controlar la ansiedad y acelerar tu metabolismo sin gastar una fortuna.",
-   icons: {
-    icon: "/logo.png", // 👈 usa tu logo o ícono real aquí
+  icons: {
+    icon: "/logo.png",
   },
 }
 
@@ -66,7 +65,7 @@ export default function RootLayout({ children }) {
         {/* End Meta Pixel Code */}
       </head>
       <body className="min-h-screen bg-white text-gray-900 antialiased font-sans">
-        <Providers>{children}</Providers>
+        {children}
       </body>
     </html>
   )
