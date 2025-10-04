@@ -46,7 +46,7 @@ export default function QuizPage() {
   const trackStep = async (stepId, action, payload) => {
     try {
       const quizId = quizContent.quizId || "default_quiz";
-      const quizName = "mounjaro";
+      const quizName = "bariatrica";
       const userId = localStorage.getItem("quiz_user_id");
       await supabase.from("quiz_events").insert([
         {
