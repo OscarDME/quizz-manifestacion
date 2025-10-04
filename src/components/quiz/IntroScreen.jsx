@@ -1,120 +1,63 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Script from "next/script";
-import { quizContent } from "../../data/quizContent";
+import Image from "next/image";
 
-export function IntroScreen({ onStart }) {
-  const { disclaimer, ctaLabel } = quizContent.intro;
-  const [showCTA, setShowCTA] = useState(false);
-  const pollRef = useRef(null);
-  const attachedRef = useRef(false);
-
-  // Duración fija del video (5min33s = 333s)
-  const VIDEO_DURATION = 333;
-  const CTA_SECONDS_BEFORE_END = 30;
-  const CTA_APPEAR_TIME = VIDEO_DURATION - CTA_SECONDS_BEFORE_END; // 303s
-  const POLL_MS = 500;
-
-  // 👇 Revisa localStorage al montar
-  useEffect(() => {
-    try {
-      const resume = parseFloat(
-        localStorage.getItem("68d20dd70bbc693b0cae01b0-resume") || "0"
-      );
-      if (resume >= CTA_APPEAR_TIME) {
-        setShowCTA(true);
-      }
-    } catch {
-      // ignorar si falla
-    }
-  }, []);
-
-  const startAttach = () => {
-    if (attachedRef.current) return;
-    attachedRef.current = true;
-
-    let attempts = 0;
-
-    const waitForPlayer = () => {
-      const sp = typeof window !== "undefined" ? window.smartplayer : undefined;
-      const player =
-        sp && sp.instances && sp.instances.length ? sp.instances[0] : null;
-
-      if (!player) {
-        if (attempts++ < 40) {
-          setTimeout(waitForPlayer, 500);
-        } else {
-          setShowCTA(true);
-        }
-        return;
-      }
-
-      pollRef.current = setInterval(() => {
-        try {
-          const current = player.video?.currentTime ?? 0;
-          const ended = player.video?.ended ?? false;
-
-          if (!showCTA && current >= CTA_APPEAR_TIME) {
-            setShowCTA(true);
-          }
-
-          if (!showCTA && ended) {
-            setShowCTA(true);
-          }
-
-          if (showCTA) {
-            clearInterval(pollRef.current);
-          }
-        } catch {
-          // ignorar errores
-        }
-      }, POLL_MS);
-    };
-
-    waitForPlayer();
-  };
-
-  useEffect(() => {
-    return () => {
-      if (pollRef.current) clearInterval(pollRef.current);
-    };
-  }, []);
-
+export function IntroScreen({
+  onStart,          // ahora recibe optionId
+  question,
+  subtitle,
+  options,
+  disclaimer,
+  selected,         // <- id previamente elegido (p.ej. "intro_age")
+}) {
   return (
-    <div className="flex flex-col items-center justify-start min-h-screen text-center px-6 bg-white">
-      <Script
-        src="https://scripts.converteai.net/4119275a-6ad6-447a-8fd0-9a572ae17961/players/68d20dd70bbc693b0cae01b0/v4/player.js"
-        strategy="afterInteractive"
-        onLoad={startAttach}
-      />
+    <div className="flex flex-col items-center justify-start min-h-screen text-center px-6 bg-white py-8">
+      <h1 className="text-2xl md:text-3xl font-extrabold mb-2">{question}</h1>
+      {subtitle && <p className="text-gray-600 mb-6">{subtitle}</p>}
 
-      <div className="w-full max-w-2xl mb-6">
-        <vturb-smartplayer
-          id="vid-68d20dd70bbc693b0cae01b0"
-          style={{
-            display: "block",
-            margin: "0 auto",
-            width: "100%",
-            maxWidth: "600px",
-          }}
-        />
+      {/* 2x2 incluso en móvil */}
+      <div className="grid grid-cols-2 gap-4 w-full max-w-md">
+        {options.map((opt) => {
+          const isSel = selected === opt.id;
+          return (
+            <button
+              key={opt.id}
+              onClick={() => onStart && onStart(opt.id)}  // <- enviamos el id
+              className={`
+                group relative overflow-hidden rounded-2xl
+                text-left focus:outline-none
+                transform transition-transform duration-200 ease-out
+                hover:scale-110 hover:z-10 will-change-transform
+                border ${isSel ? "border-[var(--color-primary)] ring-2 ring-[var(--color-primary)]" : "border-violet-200"}
+              `}
+            >
+              <div className="relative w-full aspect-[4/3]">
+                <Image
+                  src={opt.image}
+                  alt={opt.label}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 50vw, 300px"
+                />
+              </div>
+
+              <div className={`flex items-center justify-between px-3 py-2 text-white
+                               ${isSel ? "bg-[var(--color-primary)]" : "bg-[var(--color-primary)]"}`}>
+                <span className="text-sm font-semibold">{opt.label}</span>
+
+                {/* Palomita cuando está seleccionado */}
+                <span className={`w-5 h-5 rounded-full border-2 border-white/80 flex items-center justify-center`}>
+                  {isSel ? "✓" : ""}
+                </span>
+              </div>
+            </button>
+          );
+        })}
       </div>
-
+{/* 
       {disclaimer && (
-        <p className="text-sm text-red-500 italic mb-6 max-w-md">
-          {disclaimer}
-        </p>
-      )}
-
-      {showCTA && ctaLabel && (
-        <button
-          onClick={onStart}
-          className="w-full max-w-md bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover,#16a34a)] text-white px-8 py-4 rounded-full font-semibold text-lg shadow-md hover:shadow-lg transform hover:scale-[1.03] active:scale-[0.97] transition-all duration-200"
-        >
-          {ctaLabel}
-        </button>
-      )}
+        <p className="text-sm text-red-500 italic mt-6 max-w-md">{disclaimer}</p>
+      )} */}
     </div>
   );
 }

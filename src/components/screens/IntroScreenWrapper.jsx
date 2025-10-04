@@ -1,6 +1,6 @@
-import { IntroScreen } from "@/components/quiz/IntroScreen"
-import { quizContent } from "@/data/quizContent"
+import { IntroScreen } from "@/components/quiz/IntroScreen";
+import { quizContent } from "@/data/quizContent";
 
-export function IntroScreenWrapper({ onStart }) {
-  return <IntroScreen {...quizContent.intro} onStart={onStart} />
+export function IntroScreenWrapper({ onStart, selected }) {
+  return <IntroScreen {...quizContent.intro} onStart={onStart} selected={selected} />;
 }

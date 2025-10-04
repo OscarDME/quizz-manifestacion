@@ -1,40 +1,62 @@
-import { useState, useEffect } from "react";
+"use client";
+import { useEffect, useState } from "react";
 
 export function QuestionWeight({
   question,
   subtitle,
+  // del contenido (kg)
   minKg = 40,
   maxKg = 150,
   stepKg = 1,
   defaultValueKg = 70,
+  // ⚠️ nuevo: valor ya guardado (viene de answers[question.id])
+  value: valueProp,
   onSelect,
 }) {
+  // estado interno
   const [unit, setUnit] = useState("kg");
   const [value, setValue] = useState(defaultValueKg);
 
-  // Conversiones
+  // ---- helpers de conversión ----
   const kgToLb = (kg) => Math.round(kg * 2.20462);
   const lbToKg = (lb) => Math.round(lb / 2.20462);
 
-  // Rango dinámico según unidad
+  // al montar o cuando cambie valueProp, hidrata el estado
+  useEffect(() => {
+    if (valueProp && typeof valueProp === "object") {
+      // si ya guardaste { value, unit, valueInKg }
+      setUnit(valueProp.unit || "kg");
+      setValue(
+        valueProp.unit === "lb"
+          ? Number(valueProp.value) || kgToLb(defaultValueKg)
+          : Number(valueProp.value) || defaultValueKg
+      );
+    } else if (typeof valueProp === "number") {
+      // si guardaste solo el número en kg
+      setUnit("kg");
+      setValue(valueProp);
+    } else {
+      // sin valor previo → usa default
+      setUnit("kg");
+      setValue(defaultValueKg);
+    }
+  }, [valueProp, defaultValueKg]);
+
+  // rango dinámico según unidad
   const min = unit === "kg" ? minKg : kgToLb(minKg);
   const max = unit === "kg" ? maxKg : kgToLb(maxKg);
   const step = unit === "kg" ? stepKg : 1;
 
-  // Cambiar unidad (convierte el valor actual)
+  // cambiar unidad conservando el valor
   const handleUnitChange = (newUnit) => {
     if (newUnit === unit) return;
-    if (newUnit === "lb") {
-      setValue(kgToLb(value));
-    } else {
-      setValue(lbToKg(value));
-    }
+    setValue(newUnit === "lb" ? kgToLb(value) : lbToKg(value));
     setUnit(newUnit);
   };
 
   const handleContinue = () => {
-    // Devuelve siempre en kg + la unidad para mostrar
     const valueInKg = unit === "kg" ? value : lbToKg(value);
+    // 👉 guarda un objeto (queda perfecto para restaurar)
     onSelect({ value, unit, valueInKg });
   };
 
@@ -45,7 +67,7 @@ export function QuestionWeight({
         <p className="text-gray-600 mb-6 max-w-md mx-auto">{subtitle}</p>
       )}
 
-      {/* Selector de unidades */}
+      {/* Unidades */}
       <div className="flex justify-center gap-3 mb-6">
         <button
           onClick={() => handleUnitChange("kg")}
@@ -86,7 +108,6 @@ export function QuestionWeight({
         className="w-full accent-[var(--color-primary)]"
       />
 
-      {/* Labels */}
       <div className="flex justify-between text-sm text-gray-500 mt-2">
         <span>{min}</span>
         <span>{Math.round((min + max) / 2)}</span>
@@ -96,10 +117,9 @@ export function QuestionWeight({
       <button
         onClick={handleContinue}
         className="
-          mt-8           w-full
- py-3 rounded-full font-semibold text-lg shadow-md
+          mt-8 w-full py-3 rounded-full font-semibold text-lg shadow-md
           bg-[var(--color-primary)] text-white
-          hover:bg-[var(--color-primary-hover,#16a34a)]
+          hover:bg-[var(--color-primary)]/90
           transition-all duration-200
         "
       >

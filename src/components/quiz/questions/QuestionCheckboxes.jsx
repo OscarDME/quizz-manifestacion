@@ -1,20 +1,28 @@
-import { useState } from "react"
+import { useEffect, useState } from "react";
 
-export function QuestionCheckboxes({ question, subtitle, options, onSelect }) {
-  const [selected, setSelected] = useState([])
+export function QuestionCheckboxes({
+  question,
+  subtitle,
+  options,
+  onSelect,
+  selected: selectedProp = [],
+}) {
+  const [selected, setSelected] = useState(Array.isArray(selectedProp) ? selectedProp : []);
 
-  const toggleOption = (id) => {
-    if (selected.includes(id)) {
-      setSelected(selected.filter((opt) => opt !== id))
-    } else {
-      setSelected([...selected, id])
-    }
-  }
+  // Mantén sincronizado el valor controlado desde arriba
+  useEffect(() => {
+    setSelected(Array.isArray(selectedProp) ? selectedProp : []);
+  }, [selectedProp]);
+
+  const toggleOption = (id) =>
+    setSelected((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
 
   const handleContinue = () => {
-    if (selected.length === 0) return
-    onSelect(selected)
-  }
+    if (selected.length === 0) return;
+    onSelect(selected);
+  };
 
   return (
     <div className="text-center">
@@ -25,58 +33,54 @@ export function QuestionCheckboxes({ question, subtitle, options, onSelect }) {
 
       <div className="flex flex-col gap-4">
         {options.map((opt) => {
-          const isSelected = selected.includes(opt.id)
+          const isSelected = selected.includes(opt.id);
           return (
             <button
               key={opt.id}
+              type="button"
               onClick={() => toggleOption(opt.id)}
               className={`
-                flex justify-between items-center w-full
-                px-5 py-4 rounded-2xl border shadow-sm text-left
-                transition-all duration-200
-                ${
-                  isSelected
-                    ? "bg-green-50 border-green-500 text-green-700"
-                    : "bg-white border-gray-200 hover:bg-gray-50"
-                }
+                flex justify-between items-center w-full text-left
+                px-5 py-4 rounded-2xl border transition-all duration-200
+                ${isSelected
+                  ? "bg-[var(--color-primary)] text-white border-transparent ring-2 ring-[var(--color-primary)]/40 shadow-lg hover:shadow-xl"
+                  : "bg-white text-gray-900 border-gray-200 hover:bg-gray-50 hover:shadow-md"}
               `}
             >
               <span className="flex items-center gap-2">
                 {opt.icon && <span className="text-xl">{opt.icon}</span>}
                 {opt.label}
               </span>
+
               <span
                 className={`
                   h-5 w-5 rounded-md border flex items-center justify-center
-                  ${
-                    isSelected
-                      ? "bg-green-500 border-green-500 text-white"
-                      : "border-gray-300"
-                  }
+                  ${isSelected
+                    ? "bg-white/20 border-white/50 text-white"
+                    : "border-gray-300 text-transparent"}
                 `}
               >
-                {isSelected && "✓"}
+                {isSelected ? "✓" : "✓"}
               </span>
             </button>
-          )
+          );
         })}
       </div>
 
       <button
+        type="button"
         onClick={handleContinue}
         disabled={selected.length === 0}
         className={`
           w-full mt-6 py-3 rounded-full font-semibold text-lg shadow-md
           transition-all duration-200
-          ${
-            selected.length === 0
-              ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-              : "bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover,#16a34a)] text-white"
-          }
+          ${selected.length === 0
+            ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+            : "bg-[var(--color-primary)] hover:bg-[var(--color-primary)]/90 text-white"}
         `}
       >
         Continuar
       </button>
     </div>
-  )
+  );
 }

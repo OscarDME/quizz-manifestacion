@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 
 :root {
-  --color-primary: #22c55e;   /* verde */
-  --color-secondary: #86efac; /* Verde clarito (para botones de opciones) */
+  --color-primary: #7c3aed;
+  --color-secondary: #c4b5fd;
 }
+
