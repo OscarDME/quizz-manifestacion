@@ -146,8 +146,14 @@ export const quizContent = {
       ],
     },
 
-    //ID 9 VSL PENDIENTE
-
+    {
+      id: 9,
+      type: "vsl",
+      title:
+        'Mira el video a continuación y entiende cómo hacer tu "bariátrica mental" en los próximos 21 días',
+      subtitle: "Transformando tu cuerpo actual en el cuerpo de tus sueños",
+      ctaLabel: "Continuar",
+    },
     {
       id: 10,
       type: "icons",
@@ -349,6 +355,17 @@ export const quizContent = {
         "En cuanto alcances tu peso ideal, usaremos las últimas semanas de tu programa para ayudarte a crear hábitos saludables que te permitan mantener tu peso.",
       ctaLabel: "Continuar",
     },
+
+    // ⬇️ ponla al final (o donde quieras continuar el flujo)
+    {
+      id: 23,
+      type: "finalVSL",
+      title:
+        "Tu Plan Personalizado del Reto 21 Días para Eliminar el Hambre Mental se está Generando…",
+      subtitle: "Mira el video para activarlo",
+      ctaLabel: "Continuar",
+    },
+
   ],
   result: {
     hero: {

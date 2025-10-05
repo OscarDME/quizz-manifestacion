@@ -16,6 +16,7 @@ import { QuestionGoalGraph } from "./QuestionGoalGraph";
 import { QuestionAnalyzingAlt } from "./QuestionAnalyzingAlt";
 import { QuestionPlanReady } from "./QuestionPlanReady";
 import { ResultVSL } from "./ResultVSL";
+import { FinalVSL } from "./FinalVSL";
 
 export function renderQuestion(question, onSelect, answers) {
   // Si "question" es función, evalúala con answers
@@ -185,6 +186,8 @@ export function renderQuestion(question, onSelect, answers) {
 
     case "vsl":
       return <ResultVSL {...question} onCTA={onSelect} />;
+    case "finalVSL":
+      return <FinalVSL {...question} onCTA={onSelect} />;
 
     default:
       return <p>Tipo de pregunta no soportado</p>;
