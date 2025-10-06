@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 export default function CTAButton({ label }) {
   const handleClick = () => {
     const src = typeof window !== "undefined" ? localStorage.getItem("hotmart_src") : null;
-    const baseUrl = "https://pay.hotmart.com/Y102065471O?checkoutMode=10";
+    const baseUrl = "https://pay.hotmart.com/G102262772C?checkoutMode=10";
     const finalUrl = src ? `${baseUrl}&src=${encodeURIComponent(src)}` : baseUrl;
     window.open(finalUrl, "_blank");
   };

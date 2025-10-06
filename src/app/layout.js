@@ -19,13 +19,13 @@ const montserrat = Montserrat({
 })
 
 export const metadata = {
-  title: "Mounjaro de Pobre – Baja de peso rápido y seguro",
+  title: "Reto 21 Días – Apaga el Hambre Mental y Transforma tu Cuerpo",
   description:
-    "Descubre el Mounjaro de Pobre: el método natural y económico para perder peso, controlar la ansiedad y acelerar tu metabolismo sin gastar una fortuna.",
+    "Entrenamiento práctico para perder peso, controlar la ansiedad y recuperar tu energía con tu plan personalizado y receta natural tipo Ozempic. Incluye el Té Asiático Anticelulitis y 4 bonos exclusivos.",
   icons: {
-    icon: "/logo.webp",
+    icon: "/favicon.ico",
   },
-}
+};
 
 export default function RootLayout({ children }) {
   return (
@@ -49,7 +49,7 @@ export default function RootLayout({ children }) {
               t.src=v;s=b.getElementsByTagName(e)[0];
               s.parentNode.insertBefore(t,s)}(window, document,'script',
               'https://connect.facebook.net/en_US/fbevents.js');
-              fbq('init', '1860132068241943'); 
+              fbq('init', '677016575455488'); 
               fbq('track', 'PageView');
             `,
           }}
@@ -59,7 +59,7 @@ export default function RootLayout({ children }) {
             height="1"
             width="1"
             style={{ display: "none" }}
-            src="https://www.facebook.com/tr?id=1860132068241943&ev=PageView&noscript=1"
+            src="https://www.facebook.com/tr?id=677016575455488&ev=PageView&noscript=1"
             alt="facebook pixel"
           />
         </noscript>
