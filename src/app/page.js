@@ -42,27 +42,34 @@ export default function QuizPage() {
     } catch {}
   }, [answers]);
 
-  // --- Tracking simple (opcional)
-  const trackStep = async (stepId, action, payload) => {
-    try {
-      const quizId = quizContent.quizId || "default_quiz";
-      const quizName = "bariatrica";
-      const userId = localStorage.getItem("quiz_user_id");
-      await supabase.from("quiz_events").insert([
-        {
-          user_id: userId,
-          quiz_id: quizId,
-          quiz_name: quizName,
-          step: String(stepId),
-          action,
-          payload,
-          ts: new Date().toISOString(),
-        },
-      ]);
-    } catch (e) {
-      console.error("track error:", e);
-    }
-  };
+ const toInt = (v) => {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null; // usa null si no es número
+};
+
+const trackStep = async (stepId, action) => {
+  try {
+    const quizId  = quizContent.quizId || "default_quiz";
+    const quizName = "bariatrica";
+    const userId  = localStorage.getItem("quiz_user_id") || null;
+
+    const row = {
+      user_id: userId,
+      quiz_id: quizId,
+      quiz_name: quizName,
+      step: toInt(stepId),        // 👈 int o null
+      action: String(action ?? ""), 
+      // created_at lo rellena DEFAULT now()
+    };
+
+    // No uses .select() o especifica solo columnas válidas
+    const { error } = await supabase.from("quiz_events").insert([row]);
+    if (error) console.error("Supabase insert error:", error);
+  } catch (e) {
+    console.error("track error (throw):", e);
+  }
+};
+
 
   // Avanzar guardando respuesta
   const handleAnswer = async (questionId, value) => {
