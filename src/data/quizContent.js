@@ -365,7 +365,6 @@ export const quizContent = {
       subtitle: "Mira el video para activarlo",
       ctaLabel: "Continuar",
     },
-
   ],
   result: {
     hero: {
@@ -450,15 +449,25 @@ export const quizContent = {
         productName: "Bariátrica Mental",
         ctaLabel: "OBTENER MI PLAN PERSONALIZADO AHORA",
       },
-      bonuses: {
-        title: "+Bonos exclusivos",
-        items: [
-          "Té Asiático Anticelulitis – receta simple para ayudar a desinflamar y suavizar la piel.",
-          "Dieta 100% Personalizada – acceso a recetas fáciles para perder grasa más rápido.",
-          "Cronograma de Reeducación Alimentaria – guía práctica para mantener una alimentación saludable.",
-          "Soporte 24/7 – responde tus dudas en cualquier momento, sin importar el horario.",
-        ],
-      },
+        bonuses: {
+    title: "+Bonos exclusivos incluidos GRATIS",
+    items: [
+      "🌿 Té Asiático Anticelulitis – receta simple que ayuda a desinflamar y suavizar la piel naturalmente.",
+      "🥗 Dieta 100% Personalizada – acceso a recetas fáciles que aceleran la pérdida de grasa sin pasar hambre.",
+      "📅 Cronograma de Reeducación Alimentaria – guía práctica para mantener una alimentación saludable y sostenible.",
+      "💬 Soporte 24/7 – responde tus dudas en cualquier momento, sin importar el horario.",
+      "🎥 Masterclass en Video: Apaga el Hambre Mental – descubre cómo desactivar los gatillos emocionales que te hacen comer por impulso.",
+      "🍽️ Video Recetas Antiansiedad – preparaciones rápidas que calman los antojos y mantienen tu progreso.",
+      "💪 Guía de Motivación en Video – estrategias prácticas para mantenerte firme durante el reto.",
+      "✨ Clase Avanzada en Video: Mantén tu Nuevo Cuerpo – secretos para seguir bajando de peso y evitar el rebote después de los 21 días.",
+      "🚫 Cero Antojos – mini guía para eliminar los antojos y controlar la ansiedad desde la raíz.",
+      "🔄 Evitar Efecto Rebote – aprende a mantener tu nuevo peso sin volver atrás, con estrategias de estabilización.",
+      "⚖️ Reguladores Hormonales para Bajar de Peso – descubre cómo equilibrar naturalmente tus hormonas para acelerar el metabolismo.",
+      "🧘‍♀️ Rejuvenecer Cuerpo y Mente – guía para revitalizar tu energía, mejorar tu descanso y sentirte más joven cada día.",
+      "🌙 Tés Nocturnos Relajantes – recetas de infusiones naturales para dormir mejor, desinflamar y despertar ligera."
+    ],
+  },
+
       guarantee: {
         title: "Garantía de 7 días",
         text: "Si en 7 días no estás completamente satisfecha con los resultados, escríbenos y te devolvemos el 100% de tu dinero, sin preguntas. Tu inversión está 100% protegida.",
