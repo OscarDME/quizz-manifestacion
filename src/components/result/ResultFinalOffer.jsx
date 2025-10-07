@@ -92,6 +92,42 @@ export default function ResultFinalOffer({ data }) {
         </div>
       )}
 
+      {/* 🔁 Tarjeta de precio: idéntica a la del Hero */}
+      <div className="mt-8 rounded-2xl overflow-hidden shadow-lg border border-violet-300 bg-white">
+        {/* Barra superior morada */}
+        <div className="bg-[var(--color-primary)] text-white text-[11px] md:text-sm font-bold py-2 tracking-wide">
+          {badge}
+        </div>
+
+        {/* Cuerpo VERDE menta */}
+        <div className="p-4 bg-[#EAFEF1]">
+          <div className="flex items-center justify-between gap-3">
+            {/* Nombre + precios */}
+            <div className="text-left">
+              <p className="text-[15px] font-semibold text-emerald-800">
+                {productName}
+              </p>
+              <p className="text-[13px] line-through text-red-500/90 -mt-0.5">
+                {priceOld}
+              </p>
+              <p className="text-2xl md:text-3xl font-extrabold text-emerald-700">
+                {priceNow}
+              </p>
+            </div>
+
+            {/* Pill informativo */}
+            <div className="rounded-full border border-violet-300 bg-violet-50 text-violet-700 px-3 py-1 text-xs md:text-sm font-semibold">
+              Pago único • Acceso de por vida
+            </div>
+          </div>
+
+          {/* CTA */}
+          <div className="mt-4">
+            <CTAButton label={ctaLabel} />
+          </div>
+        </div>
+      </div>
+
       {/* Garantía */}
       {(guarantee?.title || guarantee?.text || guarantee?.image) && (
         <div className="mt-8">

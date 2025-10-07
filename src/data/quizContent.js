@@ -369,16 +369,16 @@ export const quizContent = {
   result: {
     hero: {
       images: ["/intro-cuerpo.webp"], // puedes poner varias imágenes si quieres
-      headline: "¡Tu plan personalizado de Bariátrica Mental está listo!",
+      headline: "¡Tu plan personalizado de 21 días Bariátrica Mental está listo!",
       badge: "¡Este descuento termina hoy!",
       oldPriceUSD: 47.9, // precio tachado (USD aproximado)
       newPriceUSD: 9.9, // 💥 precio final (USD)
       perDayUSD: 0.33, // “por día” (aprox 9.90/30)
-      productName: "Bariátrica Mental",
+      productName: "Plan de 21 días de Bariátrica Mental",
       ctaLabel: "OBTENER MI PLAN PERSONALIZADO AHORA",
     },
     whatYouGet: {
-      title: "Lo que recibirás",
+      title: "Lo que incluye tu plan de 21 días",
       bullets: [
         "Receta personalizada del Ozempic Natural",
         "Cómo apagar los disparadores emocionales y dejar de comer por impulso",
@@ -446,7 +446,7 @@ export const quizContent = {
         badge: "¡Este descuento termina hoy!",
         oldPriceUSD: 47.9,
         newPriceUSD: 9.9,
-        productName: "Bariátrica Mental",
+        productName: "Plan de 21 días de Bariátrica Mental",
         ctaLabel: "OBTENER MI PLAN PERSONALIZADO AHORA",
       },
         bonuses: {
