@@ -10,7 +10,7 @@ export function QuizLayout({ children, progress, onBack, canBack }) {
           {/* Logo arriba */}
           <div className="flex justify-center items-center">
             <img
-              src="/logo1.png"
+              src="/logo1.webp"
               alt="Ana Herrera"
               className="h-20 w-auto"
             />

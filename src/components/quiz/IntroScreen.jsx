@@ -68,7 +68,7 @@ export default function IntroScreen({
 
         <div className="mt-6 flex justify-center">
           <Image
-            src="/hero.png"
+            src="/hero.webp"
             alt="Ilustración romántica"
             width={360}
             height={360}
@@ -120,7 +120,7 @@ export default function IntroScreen({
               {author ? (
                 <div className="flex items-center gap-3">
                   <Image
-                    src="/ana-herrera.png" // CAMBIA ESTO si tu imagen se llama diferente
+                    src="/ana-herrera.webp" // CAMBIA ESTO si tu imagen se llama diferente
                     alt="Anna Herrera"
                     width={40}
                     height={40}

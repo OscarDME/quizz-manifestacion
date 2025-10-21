@@ -14,21 +14,37 @@ import { supabase } from "@/lib/supabase";
    Preguntas consideradas: 3..17
    =========================== */
 const SCORE_TABLE = {
-  3:  { ligero: 50, largo: 100, corto: 0 },
-  4:  { ignora: 0, tarde: 50, rapido: 100 },
-  5:  { curioso: 100, escucha: 50, aburrido: 0 },
-  6:  { evita: 0, logico: 50, aligera: 100 },
-  7:  { lleva_pero_poco: 50, presenta_orgullo: 100, distante_coquetea: 0 },
-  8:  { entusiasta_propone: 100, cancela_evita: 0, acepta_no_inicia: 50 },
-  9:  { casi_no_contacta: 0, memes_actualiza: 100, a_veces_inconsistente: 50 },
+  3: { ligero: 50, largo: 100, corto: 0 },
+  4: { ignora: 0, tarde: 50, rapido: 100 },
+  5: { curioso: 100, escucha: 50, aburrido: 0 },
+  6: { evita: 0, logico: 50, aligera: 100 },
+  7: { lleva_pero_poco: 50, presenta_orgullo: 100, distante_coquetea: 0 },
+  8: { entusiasta_propone: 100, cancela_evita: 0, acepta_no_inicia: 50 },
+  9: { casi_no_contacta: 0, memes_actualiza: 100, a_veces_inconsistente: 50 },
   10: { inquieto_distante: 0, dulce_coqueto: 100, carinoso_poco_verbal: 50 },
-  11: { curioso_entusiasmado: 100, escucha_poco_aporta: 50, desestima_distracto: 0 },
+  11: {
+    curioso_entusiasmado: 100,
+    escucha_poco_aporta: 50,
+    desestima_distracto: 0,
+  },
   12: { ignora: 0, bromea_sin_reaccion: 50, jugueton_compite: 100 },
-  13: { charla_mente_activa: 100, pequenos_favores: 50, evita_intimidad_profunda: 0 },
-  14: { distraido_aburrido: 0, disfruta_no_atento: 50, te_divierte_compromete: 100 },
+  13: {
+    charla_mente_activa: 100,
+    pequenos_favores: 50,
+    evita_intimidad_profunda: 0,
+  },
+  14: {
+    distraido_aburrido: 0,
+    disfruta_no_atento: 50,
+    te_divierte_compromete: 100,
+  },
   15: { presume_celebra: 100, felicita_cambia_tema: 50, casi_no_reacciona: 0 },
   16: { raro_o_nunca: 0, a_veces_inconstante: 50, jugueton_y_frecuente: 100 },
-  17: { calida_inconsistente: 50, distante_desinteres: 0, emocionado_curioso: 100 },
+  17: {
+    calida_inconsistente: 50,
+    distante_desinteres: 0,
+    emocionado_curioso: 100,
+  },
 };
 
 function computeLoveScore(answers) {
@@ -148,10 +164,15 @@ export default function QuizPage() {
       {/* Intro (no guarda nada) */}
       {step === 0 && (
         <IntroScreenWrapper
-          selected={answers["intro_age"]} // <- muestra palomita si existe
-          onStart={(optionId) => {
-            setAnswers((prev) => ({ ...prev, intro_age: optionId }));
-            setStep(1);
+          onStart={async () => {
+            try {
+              await trackStep(0, "quiz_started"); // 👈 registra inicio en Supabase
+            } catch (e) {
+              console.error("trackStep quiz_started failed", e);
+            }
+            // Si quieres guardar un timestamp opcional:
+            setAnswers((prev) => ({ ...prev, intro_started_at: Date.now() }));
+            setStep(1); // avanza al primer reactivo
           }}
         />
       )}
@@ -173,7 +194,7 @@ export default function QuizPage() {
       {step === totalQuestions + 1 && (
         <ResultScreenWrapper
           answers={answers}
-          score={finalScore}   // 👈 pasamos el % al result
+          score={finalScore} // 👈 pasamos el % al result
           onCTA={handleCTA}
         />
       )}

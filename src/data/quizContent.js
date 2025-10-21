@@ -692,21 +692,21 @@ export const quizContent = {
       durationMs: 5200,
       testimonials: [
         {
-          avatar: "/testi-paola.jpg",
+          avatar: "/testi-paola.webp",
           name: "Paola Rivera",
           handle: "@pao.rivera",
           rating: 5,
           text: "soy libra y él aries. probé 3 frases del reporte y... literal me escribió en la noche para vernos. cero dramas, pura chispa 🔥",
         },
         {
-          avatar: "/testi-daniela.jpg",
+          avatar: "/testi-daniela.webp",
           name: "Daniela Gómez",
           handle: "@danygomez",
           rating: 5,
           text: "con un géminis era puro “sí/no”. usé las frases tal cual y empezó a mandarme memes y a proponer planes. no sé cómo, pero funcionó jajaja",
         },
         {
-          avatar: "/testi-alejandra.jpg",
+          avatar: "/testi-alejandra.webp",
           name: "Alejandra Torres",
           handle: "@ale.torres",
           rating: 5,

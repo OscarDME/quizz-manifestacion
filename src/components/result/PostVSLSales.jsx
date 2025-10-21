@@ -3,7 +3,7 @@
 import CTAButton from "../common/CTAButton";
 
 export default function PostVSLSales({
-  productImageSrc = "/product-mockup.png", // opcional
+  productImageSrc = "/product-mockup.webp", // opcional
   onCTA,
   priceUSD = 9.9,
   regularUSD = 47, // 👈 ESTE es el precio regular TOTAL que mencionas en el VSL
@@ -180,7 +180,7 @@ export default function PostVSLSales({
         <div className="flex flex-col md:flex-row items-center md:items-start gap-4 md:gap-6">
           <div className="flex-shrink-0">
             <img
-              src="/garantia-30d.png"
+              src="/garantia-30d.webp"
               alt="Garantía de 30 días"
               className="w-20 h-20 md:w-24 md:h-24 object-contain"
             />
@@ -213,7 +213,7 @@ export default function PostVSLSales({
           <div className="rounded-2xl border border-gray-200 bg-gray-50/70 p-5 md:p-6 flex flex-col items-center text-center">
             <div className="w-full max-w-sm">
               <img
-                src="/sufrimiento.jpg"
+                src="/sufrimiento.webp"
                 alt="Mujer triste o estresada"
                 className="w-full h-48 object-cover rounded-xl shadow-md ring-1 ring-gray-100"
               />
@@ -234,7 +234,7 @@ export default function PostVSLSales({
           <div className="rounded-2xl border-2 border-fuchsia-300 bg-fuchsia-50 p-5 md:p-6 shadow-md flex flex-col items-center text-center">
             <div className="w-full max-w-sm">
               <img
-                src="/relacion-suenos.jpg"
+                src="/relacion-suenos.webp"
                 alt="Pareja feliz y enamorada"
                 className="w-full h-48 object-cover rounded-xl shadow-md ring-1 ring-fuchsia-200"
               />
