@@ -19,9 +19,9 @@ const montserrat = Montserrat({
 })
 
 export const metadata = {
-  title: "Reto 21 Días – Apaga el Hambre Mental y Transforma tu Cuerpo",
+  title: "Quiz Atracción Cósmica – Descubre Cómo Enamorarlo Según su Signo",
   description:
-    "Entrenamiento práctico para perder peso, controlar la ansiedad y recuperar tu energía con tu plan personalizado y receta natural tipo Ozempic. Incluye el Té Asiático Anticelulitis y 4 bonos exclusivos.",
+    "¿Señales mixtas? ¿Se aleja? Descubre cómo enamorarlo entendiendo su signo. Haz el Quiz Atracción Cósmica (GRATIS) y obtén tu Nivel de Amor. Accede al video-programa exclusivo de Anna Herrera 'El Código de Atracción' con 100 frases mágicas (video-guiadas) para activar su obsesión. Incluye 4 video-bonos.",
   icons: {
     icon: "/favicon.ico",
   },
