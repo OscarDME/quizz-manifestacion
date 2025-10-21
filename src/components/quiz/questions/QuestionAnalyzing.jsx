@@ -2,20 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
-/**
- * Props esperadas:
- * - headline (HTML permitido)
- * - subheadline
- * - testimonials: [{ avatar, name, handle, rating (1-5), text }]
- * - onFinish: callback cuando termina (opcional)
- * - durationMs: total de la animación (default 4500ms)
- */
 export function QuestionAnalyzing({
   headline,
   subheadline,
   testimonials = [],
-  onSelect,       // para mantener la firma común (avanzar)
-  onFinish,       // opcional
+  onSelect, // para mantener la firma común (avanzar)
+  onFinish, // opcional
   durationMs = 4500,
 }) {
   const [progress, setProgress] = useState(0);
@@ -91,7 +83,10 @@ export function QuestionAnalyzing({
       )}
 
       {subheadline && (
-        <p className="text-gray-600 mb-6">{subheadline}</p>
+        <p
+          className="text-gray-600 mb-6"
+          dangerouslySetInnerHTML={{ __html: subheadline }}
+        />
       )}
 
       {/* Carrusel responsive (siempre dentro del contenedor) */}
@@ -113,16 +108,23 @@ export function QuestionAnalyzing({
                         className="w-10 h-10 rounded-full object-cover border border-gray-200"
                       />
                       <div>
-                        <div className="font-semibold leading-tight">{t.name}</div>
+                        <div className="font-semibold leading-tight">
+                          {t.name}
+                        </div>
                         {t.handle && (
-                          <div className="text-xs text-gray-500">{t.handle}</div>
+                          <div className="text-xs text-gray-500">
+                            {t.handle}
+                          </div>
                         )}
                       </div>
                     </div>
 
                     {/* Estrellitas */}
                     {!!t.rating && (
-                      <div className="text-amber-400 text-sm mb-2" aria-label={`${t.rating} estrellas`}>
+                      <div
+                        className="text-amber-400 text-sm mb-2"
+                        aria-label={`${t.rating} estrellas`}
+                      >
                         {"★".repeat(Math.max(0, Math.min(5, t.rating)))}
                         <span className="text-gray-300">
                           {"★".repeat(Math.max(0, 5 - t.rating))}
@@ -130,7 +132,9 @@ export function QuestionAnalyzing({
                       </div>
                     )}
 
-                    <p className="text-gray-800 text-[15px] leading-relaxed">{t.text}</p>
+                    <p className="text-gray-800 text-[15px] leading-relaxed">
+                      {t.text}
+                    </p>
                   </div>
                 </div>
               ))}

@@ -16,14 +16,15 @@ import { QuestionGoalGraph } from "./QuestionGoalGraph";
 import { QuestionAnalyzingAlt } from "./QuestionAnalyzingAlt";
 import { QuestionPlanReady } from "./QuestionPlanReady";
 import { ResultVSL } from "./ResultVSL";
-import { FinalVSL } from "./FinalVSL";
 
 export function renderQuestion(question, onSelect, answers) {
-  // Si "question" es función, evalúala con answers
-  const qText =
-    typeof question.question === "function"
-      ? question.question(answers || {})
-      : question.question;
+  // Helpers para evaluar campos que pueden ser función
+  const evalMaybeFn = (val) =>
+    typeof val === "function" ? val(answers || {}) : val;
+
+  // Evalúa question/subtitle si son funciones
+  const qText = evalMaybeFn(question.question);
+  const sText = evalMaybeFn(question.subtitle);
 
   // Valor previamente respondido para esta pregunta
   const selected = answers ? answers[question.id] : undefined;
@@ -40,9 +41,9 @@ export function renderQuestion(question, onSelect, answers) {
   };
 
   const getName = () => {
-    const n = answers?.[21];
-    if (!n || typeof n !== "string") return "Tu";
-    // capitaliza 1ª letra
+    // ahora toma el nombre de la Q18
+    const n = answers?.[18];
+    if (!n || typeof n !== "string") return "Tú";
     return n.charAt(0).toUpperCase() + n.slice(1);
   };
 
@@ -52,6 +53,7 @@ export function renderQuestion(question, onSelect, answers) {
         <QuestionButtons
           {...question}
           question={qText}
+          subtitle={sText}
           onSelect={onSelect}
           selected={selected}
         />
@@ -62,6 +64,7 @@ export function renderQuestion(question, onSelect, answers) {
         <QuestionImages
           {...question}
           question={qText}
+          subtitle={sText}
           onSelect={onSelect}
           selected={selected}
         />
@@ -72,6 +75,7 @@ export function renderQuestion(question, onSelect, answers) {
         <QuestionSlider
           {...question}
           question={qText}
+          subtitle={sText}
           onSelect={onSelect}
           value={selected ?? question.defaultValue}
         />
@@ -82,6 +86,8 @@ export function renderQuestion(question, onSelect, answers) {
         <QuestionInput
           {...question}
           question={qText}
+          placeholder={question.placeholder}
+          helperText={question.helperText}
           onSelect={onSelect}
           value={selected ?? ""}
         />
@@ -92,6 +98,7 @@ export function renderQuestion(question, onSelect, answers) {
         <QuestionIcons
           {...question}
           question={qText}
+          subtitle={sText}
           onSelect={onSelect}
           selected={selected}
         />
@@ -102,18 +109,22 @@ export function renderQuestion(question, onSelect, answers) {
         <QuestionCheckboxes
           {...question}
           question={qText}
+          subtitle={sText}
           onSelect={onSelect}
           selected={Array.isArray(selected) ? selected : []}
         />
       );
 
     case "info":
+      // Este tipo no necesita value; solo avanza
       return <QuestionInfo {...question} onSelect={() => onSelect()} />;
+
     case "weight":
       return (
         <QuestionWeight
           {...question}
           question={qText}
+          subtitle={sText}
           // mapeo -> nombres que espera el componente
           minKg={question.min}
           maxKg={question.max}
@@ -130,19 +141,29 @@ export function renderQuestion(question, onSelect, answers) {
         <QuestionIconsFlexible
           {...question}
           question={qText}
+          subtitle={sText}
           onSelect={onSelect}
           selected={selected}
         />
       );
 
     case "info-testimonials":
-      return <QuestionInfoTestimonials {...question} onSelect={onSelect} />;
+      return (
+        <QuestionInfoTestimonials
+          {...question}
+          // si tu componente usa question/subtitle, también los recibe evaluados
+          question={qText}
+          subtitle={sText}
+          onSelect={onSelect}
+        />
+      );
 
     case "height":
       return (
         <QuestionHeight
           {...question}
           question={qText}
+          subtitle={sText}
           onSelect={onSelect}
           value={selected ?? question.defaultValue}
         />
@@ -153,24 +174,44 @@ export function renderQuestion(question, onSelect, answers) {
 
     case "imc":
       return (
-        <QuestionIMC {...question} answers={answers} onSelect={onSelect} />
+        <QuestionIMC
+          {...question}
+          question={qText}
+          subtitle={sText}
+          answers={answers}
+          onSelect={onSelect}
+        />
       );
-    case "analyzing":
+
+    case "analyzing": {
+      const computedHeadline =
+        typeof question.headline === "function"
+          ? question.headline(answers || {})
+          : question.headline;
+
+      const computedSubheadline =
+        typeof question.subheadline === "function"
+          ? question.subheadline(answers || {})
+          : question.subheadline;
+
       return (
         <QuestionAnalyzing
           {...question}
-          headline={question.headline}
-          subheadline={question.subheadline}
+          headline={computedHeadline}
+          subheadline={computedSubheadline}
           testimonials={question.testimonials}
           durationMs={question.durationMs}
-          onFinish={onSelect} // avanza automáticamente al terminar
+          onFinish={onSelect}
         />
       );
+    }
 
     case "goal-graph":
       return (
         <QuestionGoalGraph
           {...question}
+          question={qText}
+          subtitle={sText}
           targetKg={getTargetKg()}
           onSelect={onSelect}
         />
@@ -178,16 +219,24 @@ export function renderQuestion(question, onSelect, answers) {
 
     case "plan-ready":
       return (
-        <QuestionPlanReady {...question} name={getName()} onSelect={onSelect} />
+        <QuestionPlanReady
+          {...question}
+          // si tu componente muestra algún título, también puede recibirlo evaluado
+          question={qText}
+          subtitle={sText}
+          name={getName()}
+          onSelect={onSelect}
+        />
       );
 
     case "analyzing-alt":
+      // Si en el futuro usas headline/subheadline como funciones aquí, ya sabes:
+      // const headline = evalMaybeFn(question.headline)
+      // const subheadline = evalMaybeFn(question.subheadline)
       return <QuestionAnalyzingAlt {...question} onSelect={onSelect} />;
 
     case "vsl":
       return <ResultVSL {...question} onCTA={onSelect} />;
-    case "finalVSL":
-      return <FinalVSL {...question} onCTA={onSelect} />;
 
     default:
       return <p>Tipo de pregunta no soportado</p>;

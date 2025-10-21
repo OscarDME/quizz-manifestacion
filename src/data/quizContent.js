@@ -1,478 +1,843 @@
 export const quizContent = {
   intro: {
-    logo: "/logo.webp",
-    question: "¿Cuál es tu tipo de cuerpo hoy?",
-    subtitle: "Elige tu rango de edad para personalizar el plan:",
+    question: "Dile lo correcto… y haz que te busque",
+    subtitle:
+      "En 3 minutos, descubre lo que su signo necesita oír para quedarse clavado contigo (y lo que lo enfría al instante).",
+    lead: "¿Batallas para <strong>“leerlo”</strong>? ¿Sientes que un día está encima y al otro se aleja? ¿Quieres <strong>atraerlo, engancharlo</strong> y que <strong>él dé el siguiente paso</strong>?",
+    pains: [
+      "¿Te manda señales mixtas y no sabes qué decir?",
+      "¿Temes espantarlo por decir lo equivocado?",
+      "¿Quieres que la conexión fluya sin perseguirlo?",
+    ],
+    pitch:
+      "Toma el Quiz <strong>“Atracción Cósmica”</strong> (<strong>GRATIS</strong>). Te revela <strong>lo que vuelve a su signo obsesionado</strong>… y te da <strong>frases exactas</strong> para usar <strong>hoy</strong>.",
+    promise:
+      "Contesta <strong>20 preguntas</strong> (≈ <strong>3 minutos</strong>). Obtén tu <strong>puntaje</strong> + <strong>Guía de Respuestas</strong> con lo que su signo ama y odia en el amor.",
+    quickWin:
+      "Aplica <strong>3 frases</strong> hoy mismo y nota cómo se acerca (sí, rápido).",
+    author:
+      "Autora: Anna Kovach, astróloga de relaciones (bestsellers + miles de clientas).",
+    legal: "Gratis: quiz y reporte. Después podrás ver recursos opcionales.",
     disclaimer:
-      "Atención: ofrecemos solo una consulta por persona. Si sales, perderás tu turno. ¡Aprovecha esta oportunidad exclusiva!",
+      "Tip: Si no sabes su hora exacta, elige el signo solar que conozcas. Podrás ajustar más adelante.",
     options: [
-      { id: "18-29", label: "18 - 29 años", image: "/age-18-29.webp" },
-      { id: "30-39", label: "30 - 39 años", image: "/age-30-39.webp" },
-      { id: "40-49", label: "40 - 49 años", image: "/age-40-49.webp" },
-      { id: "50+", label: "+ 50 años", image: "/age-50-plus.webp" },
+      { id: "aries", label: "Aries", dates: "21 Mar–19 Abr", emoji: "♈️" },
+      { id: "tauro", label: "Tauro", dates: "20 Abr–20 May", emoji: "♉️" },
+      { id: "geminis", label: "Géminis", dates: "21 May–20 Jun", emoji: "♊️" },
+      { id: "cancer", label: "Cáncer", dates: "21 Jun–22 Jul", emoji: "♋️" },
+      { id: "leo", label: "Leo", dates: "23 Jul–22 Ago", emoji: "♌️" },
+      { id: "virgo", label: "Virgo", dates: "23 Ago–22 Sep", emoji: "♍️" },
+      { id: "libra", label: "Libra", dates: "23 Sep–22 Oct", emoji: "♎️" },
+      {
+        id: "escorpio",
+        label: "Escorpio",
+        dates: "23 Oct–21 Nov",
+        emoji: "♏️",
+      },
+      {
+        id: "sagitario",
+        label: "Sagitario",
+        dates: "22 Nov–21 Dic",
+        emoji: "♐️",
+      },
+      {
+        id: "capricornio",
+        label: "Capricornio",
+        dates: "22 Dic–19 Ene",
+        emoji: "♑️",
+      },
+      { id: "acuario", label: "Acuario", dates: "20 Ene–18 Feb", emoji: "♒️" },
+      { id: "piscis", label: "Piscis", dates: "19 Feb–20 Mar", emoji: "♓️" },
     ],
   },
   questions: [
+    // quizContent.js (fragmento)
     {
       id: 1,
-      type: "info",
-      // usa spans morados subrayados como en el diseño
-      headline:
-        "Haz esta <span class='text-[var(--color-primary)] underline'>bariátrica mental</span> y desactiva los <span class='text-[var(--color-primary)] underline'>Disparadores Emocionales</span> que te hacen comer por impulso",
-      subheadline:
-        "<span class='font-bold text-gray-800'>Baja hasta 12&nbsp;kg</span> en las próximas 3 semanas 👇",
-      image: "/intro-cuerpo.webp", // pon aquí tu imagen (la de la captura)
-      body: "<strong>Atención:</strong> Esta consulta es única y, si cierras la página, la oportunidad se perderá.",
-      ctaLabel: "Continuar",
+      type: "buttons",
+      question: "¿Cuál es su signo zodiacal?",
+      subtitle: "Elige el signo del hombre que te gusta",
+      options: [
+        { id: "aries", label: "♈ Aries · 21 Mar–19 Abr", nameEs: "Aries" },
+        { id: "tauro", label: "♉ Tauro · 20 Abr–20 May", nameEs: "Tauro" },
+        {
+          id: "geminis",
+          label: "♊ Géminis · 21 May–20 Jun",
+          nameEs: "Géminis",
+        },
+        { id: "cancer", label: "♋ Cáncer · 21 Jun–22 Jul", nameEs: "Cáncer" },
+        { id: "leo", label: "♌ Leo · 23 Jul–22 Ago", nameEs: "Leo" },
+        { id: "virgo", label: "♍ Virgo · 23 Ago–22 Sep", nameEs: "Virgo" },
+        { id: "libra", label: "♎ Libra · 23 Sep–22 Oct", nameEs: "Libra" },
+        {
+          id: "escorpio",
+          label: "♏ Escorpio · 23 Oct–21 Nov",
+          nameEs: "Escorpio",
+        },
+        {
+          id: "sagitario",
+          label: "♐ Sagitario · 22 Nov–21 Dic",
+          nameEs: "Sagitario",
+        },
+        {
+          id: "capricornio",
+          label: "♑ Capricornio · 22 Dic–19 Ene",
+          nameEs: "Capricornio",
+        },
+        {
+          id: "acuario",
+          label: "♒ Acuario · 20 Ene–18 Feb",
+          nameEs: "Acuario",
+        },
+        { id: "piscis", label: "♓ Piscis · 19 Feb–20 Mar", nameEs: "Piscis" },
+      ],
     },
 
     {
       id: 2,
-      type: "images",
-      question: "¿Cuál es tu tipo de cuerpo hoy?",
+      type: "icons",
+      question: "Ahora, selecciona tu signo:",
+      subtitle: "Así ajustamos las frases a la química entre ambos.",
       options: [
-        {
-          id: "a",
-          label: "Con mucho sobrepeso",
-          image: "/body-muy-sobrepeso.webp",
-        },
-        { id: "b", label: "Con sobrepeso", image: "/body-sobrepeso.webp" },
-        { id: "c", label: "Normal", image: "/body-normal.webp" },
-        { id: "d", label: "Delgada", image: "/body-delgada.webp" },
+        { id: "yo_aries", icon: "♈️", label: "Soy Aries" },
+        { id: "yo_tauro", icon: "♉️", label: "Soy Tauro" },
+        { id: "yo_geminis", icon: "♊️", label: "Soy Géminis" },
+        { id: "yo_cancer", icon: "♋️", label: "Soy Cáncer" },
+        { id: "yo_leo", icon: "♌️", label: "Soy Leo" },
+        { id: "yo_virgo", icon: "♍️", label: "Soy Virgo" },
+        { id: "yo_libra", icon: "♎️", label: "Soy Libra" },
+        { id: "yo_escorpio", icon: "♏️", label: "Soy Escorpio" },
+        { id: "yo_sagitario", icon: "♐️", label: "Soy Sagitario" },
+        { id: "yo_capricornio", icon: "♑️", label: "Soy Capricornio" },
+        { id: "yo_acuario", icon: "♒️", label: "Soy Acuario" },
+        { id: "yo_piscis", icon: "♓️", label: "Soy Piscis" },
       ],
     },
 
     {
       id: 3,
-      type: "images",
-      question: "¿Cuál es el cuerpo de tus sueños?",
-      subtitle: "Elige la opción que más se acerque a tu objetivo:",
+      type: "icons",
+      // Dinámico: usa el signo elegido en la pregunta 1
+      question: (answers) => {
+        const map = {
+          aries: "Aries",
+          tauro: "Tauro",
+          geminis: "Géminis",
+          cancer: "Cáncer",
+          leo: "Leo",
+          virgo: "Virgo",
+          libra: "Libra",
+          escorpio: "Escorpio",
+          sagitario: "Sagitario",
+          capricornio: "Capricornio",
+          acuario: "Acuario",
+          piscis: "Piscis",
+        };
+        const signo = map[answers?.[1]] || "de su signo";
+        return `Cuando tu hombre ${signo} te habla, normalmente…`;
+      },
+      subtitle: "Elige la opción que mejor describe cómo se comunica contigo.",
       options: [
-        { id: "a", label: "Delgada", image: "/objetivo-delgada.webp" },
-        { id: "b", label: "Con curvas", image: "/objetivo-curvas.webp" },
-        { id: "c", label: "Natural", image: "/objetivo-natural.webp" },
-        { id: "d", label: "Definida", image: "/objetivo-definida.webp" },
+        {
+          id: "ligero",
+          icon: "💬",
+          label: "Platica aquí y allá, pero no muy en profundo",
+        },
+        {
+          id: "largo",
+          icon: "🗣️",
+          label:
+            "Cuenta historias, hace chistes y quiere conversaciones largas",
+        },
+        {
+          id: "corto",
+          icon: "🙈",
+          label: "Es breve, se distrae o evita hablar",
+        },
       ],
     },
 
     {
       id: 4,
       type: "icons",
-      question: "¿Cuántos kilos deseas perder?",
-      subtitle:
-        "El Desafío Bariátrica Mental te ayuda a perder hasta 20 kg de forma 100% natural y sin salir de casa.",
+      question: "Cuando le escribes, él…",
+      subtitle: "Elige la opción que mejor lo describe.",
       options: [
-        { id: "a", icon: "🟢", label: "Hasta 5 kg" },
-        { id: "b", icon: "🟡", label: "Entre 6 kg y 10 kg" },
-        { id: "c", icon: "🟠", label: "Entre 11 kg y 15 kg" },
-        { id: "d", icon: "🔴", label: "Más de 15 kg" },
+        {
+          id: "ignora",
+          icon: "🙄",
+          label: "Ignora tus mensajes o responde con monosílabos",
+        },
+        {
+          id: "tarde",
+          icon: "⌛",
+          label: "Responde al rato, pero no siempre con constancia",
+        },
+        {
+          id: "rapido",
+          icon: "⚡",
+          label: "Responde rápido y suele iniciar conversaciones juguetonas",
+        },
       ],
     },
 
     {
       id: 5,
-      type: "images",
-      question: "¿Cuáles son tus regiones de foco para perder peso y definir?",
-      subtitle: "Elige una opción para avanzar",
+      type: "icons",
+      question: (answers = {}) => {
+        const id = answers[1];
+        const mapEs = {
+          // ids en español
+          aries: "Aries",
+          tauro: "Tauro",
+          geminis: "Géminis",
+          cancer: "Cáncer",
+          leo: "Leo",
+          virgo: "Virgo",
+          libra: "Libra",
+          escorpio: "Escorpio",
+          sagitario: "Sagitario",
+          capricornio: "Capricornio",
+          acuario: "Acuario",
+          piscis: "Piscis",
+          // ids en inglés (por si tu Q1 usó estos)
+          taurus: "Tauro",
+          gemini: "Géminis",
+          scorpio: "Escorpio",
+          sagittarius: "Sagitario",
+          capricorn: "Capricornio",
+          aquarius: "Acuario",
+          pisces: "Piscis",
+        };
+        const signo = mapEs[id] || "su signo";
+        return `Contigo, tu hombre ${signo} suele…`;
+      },
+      subtitle: "Elige la opción que mejor lo describe.",
       options: [
         {
-          id: "abdomen",
-          label: "Barriga/abdomen",
-          image: "/foco-abdomen.webp",
+          id: "curioso",
+          icon: "🧠",
+          label: "Actuar curioso, preguntarte qué piensas y debatir ideas",
         },
-        { id: "gluteos", label: "Glúteos", image: "/foco-gluteos.webp" },
-        { id: "piernas", label: "Piernas/muslos", image: "/foco-piernas.webp" },
-        { id: "brazos", label: "Brazos/pecho", image: "/foco-brazos.webp" },
+        {
+          id: "escucha",
+          icon: "👂",
+          label: "Escuchar, pero sin mostrarse muy involucrado",
+        },
+        {
+          id: "aburrido",
+          icon: "😐",
+          label: "Parecer aburrido o desinteresado en lo que dices",
+        },
       ],
     },
 
     {
       id: 6,
       type: "icons",
-      question: "¿Cómo es tu relación con el aumento de peso?",
-      subtitle: "Elige la opción que más te describa:",
+      question: (answers = {}) => {
+        const id = answers[1];
+        const mapEs = {
+          aries: "Aries",
+          tauro: "Tauro",
+          geminis: "Géminis",
+          cancer: "Cáncer",
+          leo: "Leo",
+          virgo: "Virgo",
+          libra: "Libra",
+          escorpio: "Escorpio",
+          sagitario: "Sagitario",
+          capricornio: "Capricornio",
+          acuario: "Acuario",
+          piscis: "Piscis",
+          // por si en la id:1 usaste ids en inglés:
+          taurus: "Tauro",
+          gemini: "Géminis",
+          scorpio: "Escorpio",
+          sagittarius: "Sagitario",
+          capricorn: "Capricornio",
+          aquarius: "Acuario",
+          pisces: "Piscis",
+        };
+        const signo = mapEs[id] || "su signo";
+        return `Cuando estás molesta, tu hombre ${signo}…`;
+      },
+      subtitle: "Elige la opción que mejor lo describe.",
       options: [
-        { id: "a", icon: "😳", label: "Me cuesta ganar peso o músculo" },
-        { id: "b", icon: "😳", label: "Gano y pierdo peso con facilidad" },
         {
-          id: "c",
-          icon: "😳",
-          label: "Gano peso fácilmente pero me cuesta perderlo",
+          id: "evita",
+          icon: "🫥",
+          label: "Evita el tema o cambia de conversación",
+        },
+        {
+          id: "logico",
+          icon: "🧠",
+          label: "Reconoce tus emociones pero se mantiene lógico",
+        },
+        {
+          id: "aligera",
+          icon: "😂",
+          label: "Lo habla contigo e intenta hacerte reír o aligerar las cosas",
         },
       ],
     },
 
     {
       id: 7,
-      type: "buttons",
-      question: "¿Cuál de estas frases te representa más?",
-      subtitle: "Elige una opción para continuar:",
+      type: "icons",
+      question: (answers) => {
+        const map = {
+          aries: "Aries",
+          tauro: "Tauro",
+          geminis: "Géminis",
+          cancer: "Cáncer",
+          leo: "Leo",
+          virgo: "Virgo",
+          libra: "Libra",
+          escorpio: "Escorpio",
+          sagitario: "Sagitario",
+          capricornio: "Capricornio",
+          acuario: "Acuario",
+          piscis: "Piscis",
+        };
+        const signo = map[answers?.[1]] || "de su signo";
+        return `Con sus amigos, tu hombre ${signo}…`;
+      },
+      subtitle:
+        "Elige lo que más se parece a su comportamiento cuando están con su grupo.",
       options: [
-        { id: "a", label: "Como por impulso" },
-        { id: "b", label: "Siento hambre todo el tiempo" },
-        { id: "c", label: "Odio seguir dietas" },
-        { id: "d", label: "Mi mayor problema es la ansiedad y la compulsión" },
+        {
+          id: "lleva_pero_poco",
+          icon: "👥",
+          label: "Te lleva, pero casi no interactúa contigo ahí",
+        },
+        {
+          id: "presenta_orgullo",
+          icon: "🎉",
+          label: "Te presenta con orgullo y te incluye en las conversaciones",
+        },
+        {
+          id: "distante_coquetea",
+          icon: "😏",
+          label: "Se muestra distante o coquetea con otras personas",
+        },
       ],
     },
 
     {
       id: 8,
       type: "icons",
-      question: "¿Cómo te sientes respecto a tu cuerpo?",
-      subtitle: "Elige la opción que más te represente:",
+      question: (answers) => {
+        const map = {
+          aries: "Aries",
+          tauro: "Tauro",
+          geminis: "Géminis",
+          cancer: "Cáncer",
+          leo: "Leo",
+          virgo: "Virgo",
+          libra: "Libra",
+          escorpio: "Escorpio",
+          sagitario: "Sagitario",
+          capricornio: "Capricornio",
+          acuario: "Acuario",
+          piscis: "Piscis",
+        };
+        const signo = map[answers?.[1]] || "de su signo";
+        return `Al hacer planes, tu hombre ${signo}…`;
+      },
+      subtitle:
+        "Elige lo que mejor describe cómo se comporta al planear con contigo.",
       options: [
         {
-          id: "a",
-          icon: "😳",
-          label: "Me siento mal y quiero mejorar para agradar a mi pareja",
+          id: "entusiasta_propone",
+          icon: "🎉",
+          label: "Sugiere con entusiasmo cosas divertidas para hacer juntos",
         },
         {
-          id: "b",
-          icon: "😳",
-          label:
-            "Me siento mal y quiero mejorar para reconocerme de nuevo en el espejo",
+          id: "cancela_evita",
+          icon: "❌",
+          label: "A menudo cancela o evita planear",
         },
         {
-          id: "c",
-          icon: "😳",
-          label:
-            "Nunca he estado en la forma que deseo y quiero saber cómo se siente vivir así",
-        },
-        {
-          id: "d",
-          icon: "😁",
-          label: "Me siento bien y puedo mejorar aún más",
+          id: "acepta_no_inicia",
+          icon: "🤝",
+          label: "Acepta lo que propones pero casi nunca inicia",
         },
       ],
     },
 
     {
       id: 9,
-      type: "vsl",
-      title:
-        'Mira el video a continuación y entiende cómo hacer tu "bariátrica mental" en los próximos 21 días',
-      subtitle: "Transformando tu cuerpo actual en el cuerpo de tus sueños",
-      ctaLabel: "Continuar",
+      type: "icons",
+      question: (answers) => {
+        const map = {
+          aries: "Aries",
+          tauro: "Tauro",
+          geminis: "Géminis",
+          cancer: "Cáncer",
+          leo: "Leo",
+          virgo: "Virgo",
+          libra: "Libra",
+          escorpio: "Escorpio",
+          sagitario: "Sagitario",
+          capricornio: "Capricornio",
+          acuario: "Acuario",
+          piscis: "Piscis",
+        };
+        const signo = map[answers?.[1]] || "de su signo";
+        return `Cuando están separados, tu hombre ${signo}…`;
+      },
+      subtitle:
+        "Elige lo que más se parece a su forma de mantenerse en contacto.",
+      options: [
+        {
+          id: "casi_no_contacta",
+          icon: "🕳️",
+          label: "Casi nunca se comunica",
+        },
+        {
+          id: "memes_actualiza",
+          icon: "😂",
+          label: "Te envía memes, actualizaciones o pensamientos random",
+        },
+        {
+          id: "a_veces_inconsistente",
+          icon: "📱",
+          label: "A veces escribe, pero de forma inconsistente",
+        },
+      ],
     },
+
     {
       id: 10,
       type: "icons",
-      question: "¿Cómo sería tu vida ideal si alcanzaras tu peso deseado?",
+      question: (answers) => {
+        const map = {
+          aries: "Aries",
+          tauro: "Tauro",
+          geminis: "Géminis",
+          cancer: "Cáncer",
+          leo: "Leo",
+          virgo: "Virgo",
+          libra: "Libra",
+          escorpio: "Escorpio",
+          sagitario: "Sagitario",
+          capricornio: "Capricornio",
+          acuario: "Acuario",
+          piscis: "Piscis",
+        };
+        const signo = map[answers?.[1]] || "de su signo";
+        return `En momentos románticos, tu hombre ${signo}…`;
+      },
       subtitle:
-        "Visualizar esa nueva versión de ti es el primer paso para hacer realidad esta transformación.",
+        "Elige lo que más describe su actitud cuando están en plan romántico.",
       options: [
-        { id: "a", icon: "💃", label: "Me sentiría más bonita y confiada" },
-        { id: "b", icon: "🤩", label: "Sería una mujer más ligera y feliz" },
         {
-          id: "c",
-          icon: "👗",
-          label: "Usaría la ropa que me gusta y que hoy no me queda",
+          id: "inquieto_distante",
+          icon: "😶‍🌫️",
+          label: "Se muestra inquieto o algo distante",
         },
-        { id: "d", icon: "💖", label: "Me sentiría más deseada y valorada" },
+        {
+          id: "dulce_coqueto",
+          icon: "💞",
+          label: "Habla dulce, susurra cumplidos y coquetea sin parar",
+        },
+        {
+          id: "carinoso_poco_verbal",
+          icon: "🤍",
+          label: "Demuestra cariño, pero con menos juego verbal",
+        },
       ],
     },
 
     {
       id: 11,
-      type: "checkboxes",
-      question: "¿Qué beneficios te gustaría conseguir primero?",
-      subtitle: "Puedes elegir una o varias opciones antes de continuar:",
+      type: "icons",
+      question: (answers) => {
+        const map = {
+          aries: "Aries",
+          tauro: "Tauro",
+          geminis: "Géminis",
+          cancer: "Cáncer",
+          leo: "Leo",
+          virgo: "Virgo",
+          libra: "Libra",
+          escorpio: "Escorpio",
+          sagitario: "Sagitario",
+          capricornio: "Capricornio",
+          acuario: "Acuario",
+          piscis: "Piscis",
+        };
+        const signo = map[answers?.[1]] || "de su signo";
+        return `Cuando compartes tus sueños, tu hombre ${signo}…`;
+      },
+      subtitle:
+        "Elige la opción que mejor describe cómo reacciona a tus metas e ideas.",
       options: [
         {
-          id: "a",
-          icon: "⚡",
-          label: "Más energía y disposición durante el día",
+          id: "curioso_entusiasmado",
+          icon: "✨",
+          label: "Se muestra curioso y entusiasmado con tus ideas",
         },
-        { id: "b", icon: "😌", label: "Menos ansiedad y compulsión por comer" },
-        { id: "c", icon: "🛌", label: "Dormir mejor y despertar renovada" },
-        { id: "d", icon: "📉", label: "Perder medidas en abdomen y cintura" },
-        { id: "e", icon: "💧", label: "Desinflamar y sentirme más ligera" },
-        { id: "f", icon: "💪", label: "Ganar autoestima y confianza" },
+        {
+          id: "escucha_poco_aporta",
+          icon: "👂",
+          label: "Escucha pero aporta poco",
+        },
+        {
+          id: "desestima_distracto",
+          icon: "🙄",
+          label: "Actúa despectivo o distraído",
+        },
       ],
     },
-
     {
       id: 12,
-      type: "weight",
-      question: "¿Cuál es tu peso actual?",
-      min: 40,
-      max: 150,
-      step: 1,
-      defaultValue: 70,
+      type: "icons",
+      question: (answers) => {
+        const map = {
+          aries: "Aries",
+          tauro: "Tauro",
+          geminis: "Géminis",
+          cancer: "Cáncer",
+          leo: "Leo",
+          virgo: "Virgo",
+          libra: "Libra",
+          escorpio: "Escorpio",
+          sagitario: "Sagitario",
+          capricornio: "Capricornio",
+          acuario: "Acuario",
+          piscis: "Piscis",
+        };
+        const signo = map[answers?.[1]] || "de su signo";
+        return `Si otro hombre coquetea contigo, tu hombre ${signo}…`;
+      },
+      subtitle: "Elige lo que más se parece a su reacción.",
+      options: [
+        {
+          id: "ignora",
+          icon: "😐",
+          label: "No le importa o lo ignora",
+        },
+        {
+          id: "bromea_sin_reaccion",
+          icon: "😅",
+          label: "Lo toma a broma pero no reacciona fuerte",
+        },
+        {
+          id: "jugueton_compite",
+          icon: "🔥",
+          label: "Se pone juguetón y compite por tu atención",
+        },
+      ],
     },
     {
       id: 13,
-      type: "height",
-      question: "¿Cuál es tu altura?",
-      min: 140,
-      max: 210,
-      step: 1,
-      defaultValue: 170,
+      type: "icons",
+      question: (answers) => {
+        const map = {
+          aries: "Aries",
+          tauro: "Tauro",
+          geminis: "Géminis",
+          cancer: "Cáncer",
+          leo: "Leo",
+          virgo: "Virgo",
+          libra: "Libra",
+          escorpio: "Escorpio",
+          sagitario: "Sagitario",
+          capricornio: "Capricornio",
+          acuario: "Acuario",
+          piscis: "Piscis",
+        };
+        const signo = map[answers?.[1]] || "de su signo";
+        return `Cuando tu hombre ${signo} demuestra amor, normalmente lo hace…`;
+      },
+      subtitle: "Elige lo que mejor describe cómo expresa su cariño.",
+      options: [
+        {
+          id: "charla_mente_activa",
+          icon: "🧠",
+          label: "Hablando sin parar contigo y manteniendo tu mente estimulada",
+        },
+        {
+          id: "pequenos_favores",
+          icon: "🎁",
+          label: "Haciendo pequeños favores aquí y allá",
+        },
+        {
+          id: "evita_intimidad_profunda",
+          icon: "🧊",
+          label: "Evitando la intimidad más profunda",
+        },
+      ],
     },
     {
       id: 14,
-      type: "weight",
-      question: "¿Cuál es tu peso objetivo (deseado)?",
-      subtitle:
-        "Esto nos ayudará a personalizar un plan específicamente para ti.",
-      min: 35, // 👈 puedes ajustar según tu rango
-      max: 120, // 👈 máximo objetivo razonable
-      step: 1,
-      defaultValue: 60, // 👈 valor inicial
+      type: "icons",
+      question: "En las citas, él…",
+      subtitle: "Elige lo que más se parece a su comportamiento cuando salen.",
+      options: [
+        {
+          id: "distraido_aburrido",
+          icon: "😐",
+          label: "Parece distraído o aburrido",
+        },
+        {
+          id: "disfruta_no_atento",
+          icon: "🙂",
+          label: "La pasa bien, pero no es muy atento",
+        },
+        {
+          id: "te_divierte_compromete",
+          icon: "😂",
+          label: "Se asegura de que te diviertas, te rías y estés involucrada",
+        },
+      ],
     },
     {
       id: 15,
       type: "icons",
-      question: "¿Cómo es tu rutina diaria?",
-      subtitle: "", // opcional
+      question: (answers) => {
+        const map = {
+          aries: "Aries",
+          tauro: "Tauro",
+          geminis: "Géminis",
+          cancer: "Cáncer",
+          leo: "Leo",
+          virgo: "Virgo",
+          libra: "Libra",
+          escorpio: "Escorpio",
+          sagitario: "Sagitario",
+          capricornio: "Capricornio",
+          acuario: "Acuario",
+          piscis: "Piscis",
+        };
+        const signo = map[answers?.[1]] || "de su signo";
+        return `Cuando tienes un logro, tu hombre ${signo}…`;
+      },
+      subtitle: "Elige cómo reacciona ante tus éxitos.",
       options: [
-        { id: "a", label: "Agitada porque trabajo fuera", icon: "🏃‍♀️" },
-        { id: "b", label: "Flexible porque trabajo en casa", icon: "💻" },
-        { id: "c", label: "Cuido de la casa y la familia", icon: "🏡" },
-        { id: "d", label: "Otro", icon: "❓" },
+        {
+          id: "presume_celebra",
+          icon: "🏆",
+          label: "Presume de ti y celebra tus victorias",
+        },
+        {
+          id: "felicita_cambia_tema",
+          icon: "👏",
+          label: "Dice “felicidades”, pero enseguida cambia de tema",
+        },
+        {
+          id: "casi_no_reacciona",
+          icon: "😶",
+          label: "Casi no reacciona",
+        },
       ],
     },
 
     {
       id: 16,
-      type: "analyzing",
-      // headline con el “14+ kg” en verde como en el diseño
-      headline:
-        "En total, durante los últimos 3 meses, nuestras usuarias perdieron en promedio <span class='text-green-600 font-extrabold'>14+ kg</span> 🥳",
-      subheadline:
-        "Estamos preparando tu protocolo personalizado según tus respuestas.",
-      durationMs: 4800, // ~5s
-      testimonials: [
+      type: "icons",
+      question: "Cuando él dice “te amo”, es…",
+      subtitle: "Elige la opción que mejor encaja con su estilo.",
+      options: [
+        { id: "raro_o_nunca", icon: "🫥", label: "Raro o casi nunca lo dice" },
         {
-          avatar: "/testi-camila.webp",
-          name: "Sofía Jiménez",
-          handle: "@sofijimenez",
-          rating: 5,
-          text: "Me cambió la relación con la comida. Bajé medidas sin sufrimiento ni efecto rebote.",
+          id: "a_veces_inconstante",
+          icon: "⏳",
+          label: "A veces lo dice, pero no es consistente",
         },
         {
-          avatar: "/testi-rafa.webp",
-          name: "Alejandra Ruiz",
-          handle: "@aleruiz.mx",
-          rating: 5,
-          text: "Fue la mejor decisión. Recuperé mi autoestima y hoy me siento increíble.",
-        },
-        {
-          avatar: "/testi-ana.webp",
-          name: "Fernanda López",
-          handle: "@ferlopez",
-          rating: 5,
-          text: "Bajé 10 kg en pocas semanas y sigo firme. El plan es muy fácil de seguir.",
+          id: "jugueton_y_frecuente",
+          icon: "💘",
+          label:
+            "Juguetón, lo repite seguido y lo respalda con una conexión viva",
         },
       ],
     },
 
     {
       id: 17,
-      type: "goal-graph",
-      headline:
-        "El último plan que vas a necesitar para <span class='text-[var(--color-primary)] underline'>ponerte en forma</span>",
-      note: "*Basado en datos de usuarias que registran su progreso. Consulta primero a tu médico. El gráfico es ilustrativo y los resultados pueden variar.",
-      ctaTitle: "¡Tu Protocolo de 21 días está casi listo!",
-      ctaSubtitle:
-        "De acuerdo con tus respuestas, estás lista para ver resultados en 21 días con nuestro método.",
-      buttonLabel: "Continuar",
-      // fallback por si no existe aún la 14 (no debería pasar, pero por seguridad)
-      fallbackKg: 70,
+      type: "icons",
+      question: "En general, su energía hacia ti se siente…",
+      subtitle: "Elige lo que mejor describe su vibra contigo.",
+      options: [
+        {
+          id: "calida_inconsistente",
+          icon: "🌦️",
+          label: "Cálida pero inconsistente",
+        },
+        {
+          id: "distante_desinteres",
+          icon: "🪹",
+          label: "Distante o desinteresado",
+        },
+        {
+          id: "emocionado_curioso",
+          icon: "⚡",
+          label: "Emocionado, curioso y mentalmente involucrado",
+        },
+      ],
     },
-
     {
       id: 18,
-      type: "buttons",
-      question: "¿Cuánto tiempo deseas dedicar a tu cuerpo al día?",
-      // subtitle: "Elige una opción para continuar", // opcional
-      options: [
-        { id: "5", label: "5 minutos" },
-        { id: "10", label: "10 minutos" },
-        { id: "15", label: "15 minutos" },
-        { id: "30", label: "30 minutos" },
-      ],
+      type: "input",
+      question: "¿Cómo te llamas?",
+      placeholder: "Escribe tu nombre...",
+      helperText: "Lo usaremos para personalizar tu guía y tus frases exactas.",
     },
-
     {
       id: 19,
-      type: "icons",
-      question: "¿Cuántos días por semana puedes entrenar?",
-      options: [
-        { id: "12", icon: "🗓️", label: "1 a 2 días." },
-        { id: "35", icon: "🗓️", label: "3 a 5 días." },
-        { id: "7", icon: "🗓️", label: "Todos los días." },
-      ],
-    },
-
-    {
-      id: 20,
-      type: "analyzing-alt",
-      headline:
-        "8 millones de personas <br/> <span class='font-black'>eligieron el Plan de Bariátrica Mental</span>",
-      subheadline: "Creando tu plan de entrenamiento personalizado…",
-      durationMs: 4200, // carga rápida
+      type: "analyzing",
+      headline: (answers = {}) => {
+        const raw = (answers[18] || "").toString().trim();
+        const name = raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : "Tú";
+        return `${name}, estamos calculando su <span class='text-[var(--color-primary)] underline'>Nivel de Amor por ti</span>…`;
+      },
+      subheadline: (answers = {}) => {
+        const map = {
+          aries: "Aries",
+          tauro: "Tauro",
+          geminis: "Géminis",
+          cancer: "Cáncer",
+          leo: "Leo",
+          virgo: "Virgo",
+          libra: "Libra",
+          escorpio: "Escorpio",
+          sagitario: "Sagitario",
+          capricornio: "Capricornio",
+          acuario: "Acuario",
+          piscis: "Piscis",
+          taurus: "Tauro",
+          gemini: "Géminis",
+          scorpio: "Escorpio",
+          sagittarius: "Sagitario",
+          capricorn: "Capricornio",
+          aquarius: "Acuario",
+          pisces: "Piscis",
+        };
+        const hisSign = map[answers?.[1]] || "su signo";
+        const raw = (answers[18] || "").toString().trim();
+        const name = raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : "ti";
+        return `Estimando <strong>cuánto te ama</strong> tu hombre ${hisSign}: señales de chat, iniciativa, conexión mental y estilo romántico. Ajustando <strong>el plan personalizado</strong> para elevar su amor por ti hoy.`;
+      },
+      durationMs: 5200,
       testimonials: [
         {
-          avatar: "/testi-camila1.webp",
-          name: "Daniela Robles",
-          handle: "@danyrobles",
+          avatar: "/testi-paola.jpg",
+          name: "Paola Rivera",
+          handle: "@pao.rivera",
           rating: 5,
-          text: "Lejos, la mejor elección que hice en mi vida. ¡Por fin alcancé el cuerpo con el que siempre soñé! 🙏",
+          text: "soy libra y él aries. probé 3 frases del reporte y... literal me escribió en la noche para vernos. cero dramas, pura chispa 🔥",
         },
         {
-          avatar: "/testi-ana1.webp",
-          name: "Renata Gómez",
-          handle: "@ren_gomez",
+          avatar: "/testi-daniela.jpg",
+          name: "Daniela Gómez",
+          handle: "@danygomez",
           rating: 5,
-          text: "El plan es simple y funciona. Noté resultados en pocos días sin sufrir ni efecto rebote.",
+          text: "con un géminis era puro “sí/no”. usé las frases tal cual y empezó a mandarme memes y a proponer planes. no sé cómo, pero funcionó jajaja",
         },
         {
-          avatar: "/testi-rafa1.webp",
-          name: "Isabela Martínez",
-          handle: "@isabelamtz",
+          avatar: "/testi-alejandra.jpg",
+          name: "Alejandra Torres",
+          handle: "@ale.torres",
           rating: 5,
-          text: "Recuperé mi confianza y mi energía. Me siento increíblemente mejor conmigo misma.",
+          text: "él es escorpio. apliqué las de “enganche mental” y al día siguiente me habló (tempranísimo). el finde me presentó con sus amigos 😳",
         },
       ],
-    },
-
-    {
-      id: 21,
-      type: "input",
-      question: "¿Cuál es tu nombre?",
-      placeholder: "Escribe tu nombre...",
-      // helperText:
-      //   "Solo lo usaremos para personalizar tu plan. Tus datos están protegidos 🔒",
-    },
-
-    {
-      id: 22,
-      type: "plan-ready",
-      // Puedes ajustar estos textos a gusto:
-      boxTitle: "Cambio para siempre",
-      boxText:
-        "En cuanto alcances tu peso ideal, usaremos las últimas semanas de tu programa para ayudarte a crear hábitos saludables que te permitan mantener tu peso.",
-      ctaLabel: "Continuar",
-    },
-
-    // ⬇️ ponla al final (o donde quieras continuar el flujo)
-    {
-      id: 23,
-      type: "finalVSL",
-      title:
-        "Tu Plan Personalizado del Reto 21 Días para Eliminar el Hambre Mental se está Generando…",
-      subtitle: "Mira el video para activarlo",
-      ctaLabel: "Continuar",
     },
   ],
+  // data/quizContent.js (añade dentro de export const quizContent = {...})
   result: {
-    hero: {
-      images: ["/intro-cuerpo.webp"], // puedes poner varias imágenes si quieres
-      headline: "¡Tu plan personalizado de 21 días Bariátrica Mental está listo!",
-      badge: "¡Este descuento termina hoy!",
-      oldPriceUSD: 47.9, // precio tachado (USD aproximado)
-      newPriceUSD: 9.9, // 💥 precio final (USD)
-      perDayUSD: 0.33, // “por día” (aprox 9.90/30)
-      productName: "Plan de 21 días de Bariátrica Mental",
-      ctaLabel: "OBTENER MI PLAN PERSONALIZADO AHORA",
+    priceUSD: 9.9,
+    regularUSD: 29,
+    productName: "Gemini Love Language — 100 Magic Phrases",
+    paymentNote: "Pago seguro vía ClickBank · Acceso inmediato",
+    topBar: {
+      textLeft:
+        "Oferta especial por tiempo limitado — acceso hoy por $9.90 USD · Garantía total 60 días · Cierra en:",
     },
-    whatYouGet: {
-      title: "Lo que incluye tu plan de 21 días",
-      bullets: [
-        "Receta personalizada del Ozempic Natural",
-        "Cómo apagar los disparadores emocionales y dejar de comer por impulso",
-        "Guía de recetas naturales que quitan el hambre en el desayuno",
-        "Mejora de la presión arterial y salud de las articulaciones",
-        "Cuerpo fuerte, tonificado y definido",
-        "Recetas personalizadas para acelerar tu adelgazamiento",
-      ],
-      image: "/result-whatyouget.gif", // pon aquí tu GIF/imagen
-    },
-
-    benefits: {
-      title: "Descubre los beneficios de la Bariátrica Mental",
-      items: [
-        {
-          title: "Pérdida de peso",
-          image: "/beneficios/antes-despues-abdomen.webp",
-          text: "El exceso de peso afecta tu autoestima y salud. Con el Protocolo de Bariátrica Mental puedes reducir grasa de forma rápida y efectiva, especialmente en abdomen y cintura, siguiendo un plan claro y sostenible.",
-        },
-        {
-          title: "Fuerza y definición",
-          image: "/beneficios/antes-despues-definicion.webp",
-          text: "¿Te sientes sin energía? Este plan te ayuda a recuperar vitalidad y a tonificar tu cuerpo. En pocos días notarás más fuerza y mejor postura, con rutinas simples de 10 minutos.",
-        },
-        {
-          title: "Glúteos y piernas firmes",
-          image: "/beneficios/antes-despues-gluteos.webp",
-          text: "Fortalece glúteos y piernas mientras mejoras la apariencia de la piel. Las técnicas activan la musculatura y favorecen la producción natural de colágeno.",
-        },
-        {
-          title: "Menos estrés y ansiedad",
-          image: "/beneficios/menos-ansiedad.webp",
-          text: "La ansiedad y el estrés elevan el hambre emocional. Con técnicas mentales + hábitos sencillos, reduces la compulsión y recuperas el control de tu alimentación.",
-        },
-      ],
-    },
-    successStories: {
-      title: "Mira los resultados de algunas de nuestras alumnas",
-      subtitle:
-        "Todas aplicaron el método de Bariátrica Mental y compartieron su transformación.",
-      items: [
-        {
-          name: "Ximena | -40 kg",
-          highlightKg: 8,
-          period: "17 días",
-          image: "/stories/graciela-antes-despues.webp",
-        },
-        {
-          name: "Adriana | -9 kg",
-          highlightKg: 9,
-          period: "38 días",
-          image: "/stories/adriana-antes-despues.webp",
-        },
-        {
-          name: "Lupita | -6 kg",
-          highlightKg: 6,
-          period: "14 días",
-          image: "/stories/juliana-antes-despues.webp",
-        },
-      ],
-    },
-    finalSection: {
-      heading: "Adquiere ahora tu plan",
-      card: {
-        badge: "¡Este descuento termina hoy!",
-        oldPriceUSD: 47.9,
-        newPriceUSD: 9.9,
-        productName: "Plan de 21 días de Bariátrica Mental",
-        ctaLabel: "OBTENER MI PLAN PERSONALIZADO AHORA",
-      },
-        bonuses: {
-    title: "+Bonos exclusivos incluidos GRATIS",
-    items: [
-      "🌿 Té Asiático Anticelulitis – receta simple que ayuda a desinflamar y suavizar la piel naturalmente.",
-      "🥗 Dieta 100% Personalizada – acceso a recetas fáciles que aceleran la pérdida de grasa sin pasar hambre.",
-      "📅 Cronograma de Reeducación Alimentaria – guía práctica para mantener una alimentación saludable y sostenible.",
-      "💬 Soporte 24/7 – responde tus dudas en cualquier momento, sin importar el horario.",
-      "🎥 Masterclass en Video: Apaga el Hambre Mental – descubre cómo desactivar los gatillos emocionales que te hacen comer por impulso.",
-      "🍽️ Video Recetas Antiansiedad – preparaciones rápidas que calman los antojos y mantienen tu progreso.",
-      "💪 Guía de Motivación en Video – estrategias prácticas para mantenerte firme durante el reto.",
-      "✨ Clase Avanzada en Video: Mantén tu Nuevo Cuerpo – secretos para seguir bajando de peso y evitar el rebote después de los 21 días.",
-      "🚫 Cero Antojos – mini guía para eliminar los antojos y controlar la ansiedad desde la raíz.",
-      "🔄 Evitar Efecto Rebote – aprende a mantener tu nuevo peso sin volver atrás, con estrategias de estabilización.",
-      "⚖️ Reguladores Hormonales para Bajar de Peso – descubre cómo equilibrar naturalmente tus hormonas para acelerar el metabolismo.",
-      "🧘‍♀️ Rejuvenecer Cuerpo y Mente – guía para revitalizar tu energía, mejorar tu descanso y sentirte más joven cada día.",
-      "🌙 Tés Nocturnos Relajantes – recetas de infusiones naturales para dormir mejor, desinflamar y despertar ligera."
+    vslMinutes: "6–7",
+    bulletsMicro: [
+      "GÉMINIS puede verse caliente/frío… no es desinterés: es código.",
+      "Si hablas su Love Language, su mente hace “click” y se activa contigo.",
+      "Te doy 100 frases listas para usar (texto/voz) por $9.90.",
+      "Aplicas HOY → ves señales (respuestas, iniciativas, plan) desde esta semana.",
     ],
-  },
-
-      guarantee: {
-        title: "Garantía de 7 días",
-        text: "Si en 7 días no estás completamente satisfecha con los resultados, escríbenos y te devolvemos el 100% de tu dinero, sin preguntas. Tu inversión está 100% protegida.",
-        image: "/garantia-7dias.webp",
-      },
+    author: {
+      line1:
+        "De Anna Kovach, astróloga de relaciones (bestsellers + miles de clientas en todo el mundo).",
+      line2:
+        "Llevo casi dos décadas ayudando a mujeres a entender y conectar de verdad con su hombre GÉMINIS — sin juegos, con comunicación clara, directa y magnética.",
+    },
+    offer: {
+      title: "Lo que te llevas por $9.90",
+      items: [
+        "100 frases exactas para cada situación: cuando se aleja, cuando está ocupado, cuando quieres que abra su corazón, cuando buscas compromiso.",
+        "Cuándo usarlas y por qué funcionan (guía rápida para no equivocarte).",
+        "Ejemplos de texto listos para WhatsApp/DM (copiar/pegar).",
+        "Mapa de “hot buttons” de Géminis: lo que AMA / lo que ENFRÍA.",
+        "Checklist 3-Pasos para convertir cualquier charla en conexión real.",
+      ],
+      bonusesTitle: "Bonos hoy incluidos (solo en esta página):",
+      bonuses: [
+        "“30 Hot Love Secrets — Géminis”: hábitos sencillos para que te vea única.",
+        "Answer Key del Quiz: explico las preguntas y cómo subir tu score.",
+        "Mini-Guía Mercury & Venus: su forma de pensar y amar (en fácil).",
+      ],
+    },
+    whyWorks:
+      "GÉMINIS reacciona a palabras y estímulos mentales. Cuando usas las frases correctas, él te percibe interesante, cómplice, segura. No es magia rara: es astrología aplicada a la comunicación. Tú cambias “qué” y “cómo” dices… él cambia qué siente y cómo responde.",
+    beforeAfter: [
+      "Antes: te deja en “visto” / Después: propone plan el fin de semana.",
+      "Antes: charla tibia / Después: coqueteo + señal de interés.",
+      "Antes: evita hablar de futuro / Después: abre sobre lo que quiere contigo.",
+    ],
+    testimonials: [
+      "“En 2 semanas cambió el tono: ahora él inicia las conversaciones.” — D.",
+      "“Aprendí cuándo darle aire y cuándo ir profundo. Cero dramas.” — L.",
+      "“Copié 2 textos y a los 10 minutos estaba haciendo planes.” — A.",
+    ],
+    guarantee:
+      "Pruébalo 60 días, sin riesgo. If no sientes mejora en conexión/comunicación con tu Géminis, pides reembolso y listo. Tu compra está protegida.",
+    valueStack: {
+      lines: [
+        "📘 100 Magic Phrases (PDF + ejemplos para texto/voz) — $19 valor",
+        "🔑 Answer Key del Quiz (aprende y corrige hoy) — $9 valor",
+        "💎 30 Hot Love Secrets — Géminis — $9 valor",
+        "🧭 Mini-Guía Mercury & Venus — $7 valor",
+      ],
+      total: "Valor total: $44 → Hoy: $9.90 (solo aquí)",
+    },
+    faq: [
+      [
+        "¿Funciona si él está distante?",
+        "Sí. Hay frases puente para reabrir conversación sin presión.",
+      ],
+      [
+        "¿Y si no cree en astrología?",
+        "No importa: son mensajes prácticos que mejoran la comunicación.",
+      ],
+      [
+        "¿Cuándo veo cambios?",
+        "Muchas ven señales en días; otras en 1–2 semanas.",
+      ],
+      ["¿Qué recibo exactamente?", "Acceso digital inmediato (PDF/guías)."],
+      ["¿Y si no me sirve?", "Reembolso 60 días. Sin preguntas."],
+    ],
+    trust: {
+      line1:
+        "Pago seguro vía ClickBank · Acceso inmediato · Soporte al cliente",
+      policies: ["Reembolso 60 días", "Privacidad", "Términos"],
+    },
+    // Texto de CTA
+    cta: {
+      addToCart: "Añadir al carrito — $9.90",
+      yesAccess: "Sí, quiero acceso ahora — $9.90",
+      wantChanges: "Quiero esos cambios — $9.90",
+      accessNow: "Acceso inmediato — $9.90",
+      addCart: "Agregar al carrito — $9.90",
+      startToday: "Sí, quiero empezar hoy — $9.90",
     },
   },
 };
