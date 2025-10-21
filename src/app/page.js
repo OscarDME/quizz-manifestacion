@@ -91,7 +91,7 @@ export default function QuizPage() {
   const trackStep = async (stepId, action) => {
     try {
       const quizId = quizContent.quizId || "default_quiz";
-      const quizName = "bariatrica";
+      const quizName = "signos";
       const userId = localStorage.getItem("quiz_user_id") || null;
 
       const row = {
