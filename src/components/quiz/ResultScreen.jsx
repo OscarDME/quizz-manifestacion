@@ -1,36 +1,25 @@
-// components/quiz/ResultWithFinalVSL.jsx
+// components/quiz/ResultWithFinalVSL.jsx (AHORA SIN VSL)
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import Head from "next/head";
-import Script from "next/script";
+import { useMemo } from "react"; // Quitamos useEffect, useRef, useState
+// import Head from "next/head"; // Quitamos Head
+// import Script from "next/script"; // Quitamos Script
 import { quizContent } from "@/data/quizContent";
 
-// Secciones ya existentes
+// Secciones necesarias
 import HeaderScore from "@/components/result/HeaderScore";
-import MicroVSL from "@/components/result/MicroVSL";
-import AuthorIntro from "@/components/result/AuthorIntro";
-import OfferSection from "@/components/result/OfferSection";
-import WhyWorks from "@/components/result/WhyWorks";
-import BeforeAfter from "@/components/result/BeforeAfter";
-import Testimonials from "@/components/result/Testimonials";
-import Guarantee from "@/components/result/Guarantee";
-import ValueStack from "@/components/result/ValueStack";
-import FAQ from "@/components/result/FAQ";
-import Closing from "@/components/result/Closing";
-import FooterTrust from "@/components/result/FooterTrust";
-import PostVSLSales from "@/components/result/PostVSLSales"; // 👈 nuevo
+import PostVSLSales from "@/components/result/PostVSLSales"; // 👈 Oferta
 
 // ============================
-// ⚙️ Config del FINAL VSL
+// ⚙️ Config Eliminada (ya no hay VSL)
 // ============================
-const PLAYER_ID = "68f6bc3140178215d9489352"; // 👈 tu player final
-const ORG_ID = "4119275a-6ad6-447a-8fd0-9a572ae17961"; // de tus URLs
-const CTA_SECONDS_BEFORE_END = 20; // 👈 cuando falten 30s
-const TOTAL_DURATION_SECONDS_FALLBACK = 495; // fallback si no reporta duración
+// const PLAYER_ID = ...
+// const ORG_ID = ...
+// const CTA_SECONDS_BEFORE_END = ...
+// const TOTAL_DURATION_SECONDS_FALLBACK = ...
 
 // ============================
-// 🧮 Tabla de score (misma que page)
+// 🧮 Tabla de score (se mantiene igual)
 // ============================
 const SCORE_TABLE = {
   3: { ligero: 50, largo: 100, corto: 0 },
@@ -106,7 +95,7 @@ const SIGN_MAP_ES = {
 };
 
 // ============================
-// 🚀 Componente principal
+// 🚀 Componente principal (AHORA SIN VSL)
 // ============================
 export default function ResultScreen({
   answers = {},
@@ -115,9 +104,7 @@ export default function ResultScreen({
   hisSign: hisSignProp, // opcional; si no viene de answers[1]
   onCTA,
 }) {
-  const data = quizContent?.result || {};
-
-  // Nombre y signo
+  // Nombre y signo (se mantiene igual)
   const rawName = (answers[18] || "").toString().trim();
   const computedName = rawName
     ? rawName.charAt(0).toUpperCase() + rawName.slice(1)
@@ -128,7 +115,7 @@ export default function ResultScreen({
   const computedSign = SIGN_MAP_ES[signId] || "su signo";
   const hisSign = hisSignProp || computedSign;
 
-  // Score base: prop → LS → cálculo local → 0
+  // Score base y cálculo de display (se mantiene igual)
   const safeScore = useMemo(() => {
     if (typeof score === "number" && Number.isFinite(score)) return score;
     try {
@@ -138,8 +125,6 @@ export default function ResultScreen({
     return computeLoveScore(answers);
   }, [score, answers]);
 
-  // 🎯 Normalización de presentación: SIEMPRE entre 32% y 42%
-  // 0% → 32%, 100% → 42%, lineal en medio
   const DISPLAY_MIN = 32;
   const DISPLAY_MAX = 42;
   const displayScore = useMemo(() => {
@@ -152,219 +137,42 @@ export default function ResultScreen({
 
   const scoreStr = useMemo(() => `${displayScore.toFixed(2)}%`, [displayScore]);
 
-  // Control VSL → mostrar oferta cuando falten 30s
-  const [showOffer, setShowOffer] = useState(false);
-  const pollRef = useRef(null);
-  const endedHookedRef = useRef(false);
-  const offerRef = useRef(null);
-  const playerRef = useRef(null);
-
-  const revealOffer = () => {
-    if (showOffer) return;
-    setShowOffer(true);
-    setTimeout(() => {
-      offerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 150);
-  };
-
-  // Intenta leer currentTime/duration del <video> inyectado
-  const readFromShadowVideo = () => {
-    try {
-      const host = document.getElementById(`vid_${PLAYER_ID}`);
-      const shadowVideo =
-        host?.shadowRoot?.querySelector("video") ||
-        host?.querySelector?.("video") ||
-        document.querySelector(`#vid_${PLAYER_ID} video`);
-      if (!shadowVideo) return null;
-
-      if (!endedHookedRef.current) {
-        shadowVideo.addEventListener("ended", () => revealOffer(), {
-          once: true,
-        });
-        endedHookedRef.current = true;
-      }
-
-      return {
-        current: Number(shadowVideo.currentTime || 0),
-        duration: Number(shadowVideo.duration || 0),
-      };
-    } catch {
-      return null;
-    }
-  };
-
-  // fallback: API global smartplayer
-  const getFromSmartplayer = () => {
-    const sp = typeof window !== "undefined" ? window.smartplayer : undefined;
-    const instances = sp?.instances ?? [];
-    if (!instances.length) return null;
-
-    const byId = instances.find(
-      (p) =>
-        p?.element?.id === `vid_${PLAYER_ID}` &&
-        p?.element &&
-        document.contains(p.element)
-    );
-    const player =
-      byId ||
-      instances.find((p) => p?.element && document.contains(p.element)) ||
-      instances[0];
-    playerRef.current = player || playerRef.current;
-
-    const current =
-      Number(
-        player?.video?.currentTime ??
-          (typeof player?.getCurrentTime === "function"
-            ? player.getCurrentTime()
-            : 0)
-      ) || 0;
-
-    const duration =
-      Number(
-        player?.video?.duration ??
-          player?.duration ??
-          (typeof player?.getDuration === "function" ? player.getDuration() : 0)
-      ) || 0;
-
-    return { current, duration };
-  };
-
-  const startWatchdog = () => {
-    if (pollRef.current) return;
-    pollRef.current = window.setInterval(() => {
-      let t = getFromSmartplayer();
-      if (!t || !t.duration) {
-        const t2 = readFromShadowVideo();
-        if (t2) t = t2;
-      }
-      let current = t?.current || 0;
-      let duration = t?.duration || 0;
-      if (!duration || !Number.isFinite(duration) || duration <= 0) {
-        duration = TOTAL_DURATION_SECONDS_FALLBACK;
-      }
-
-      const threshold = Math.max(0, duration - CTA_SECONDS_BEFORE_END);
-      const progress = duration > 0 ? current / duration : 0;
-
-      if (current >= threshold || progress >= 0.85) {
-        window.clearInterval(pollRef.current);
-        pollRef.current = null;
-        revealOffer();
-      }
-    }, 500);
-  };
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      if (window.smartplayer?.instances?.length) startWatchdog();
-    }
-    return () => {
-      if (pollRef.current) {
-        window.clearInterval(pollRef.current);
-        pollRef.current = null;
-      }
-      endedHookedRef.current = false;
-      playerRef.current = null;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const handleScriptLoad = () => startWatchdog();
+  // --- Lógica VSL eliminada ---
+  // const [showOffer, setShowOffer] = useState(false);
+  // const pollRef = useRef(null);
+  // ... etc ...
 
   const handleCTA = () => {
     if (typeof onCTA === "function") onCTA();
   };
 
-  // Data de venta
-  const salesData = quizContent?.result || {};
+  // Data de venta (se mantiene, la usa PostVSLSales)
+  // const salesData = quizContent?.result || {}; // Ya no se necesita aquí
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Preloads recomendados por ConverteAI */}
-      <Head>
-        <link
-          rel="preload"
-          href={`https://scripts.converteai.net/${ORG_ID}/players/${PLAYER_ID}/player.js`}
-          as="script"
-        />
-        <link
-          rel="preload"
-          href="https://scripts.converteai.net/lib/js/smartplayer/v1/smartplayer.min.js"
-          as="script"
-        />
-        <link
-          rel="preload"
-          href={`https://images.converteai.net/${ORG_ID}/players/${PLAYER_ID}/thumbnail.jpg`}
-          as="image"
-        />
-        <link rel="dns-prefetch" href="https://cdn.converteai.net" />
-        <link rel="dns-prefetch" href="https://scripts.converteai.net" />
-        <link rel="dns-prefetch" href="https://images.converteai.net" />
-        <link rel="dns-prefetch" href="https://api.vturb.com.br" />
-      </Head>
+      {/* --- Preloads VSL eliminados --- */}
+      {/* <Head> ... </Head> */}
 
-      <div className="max-w-3xl mx-auto px-3 pt-6 pb-14">
-        {/* 1) Encabezado con score (arriba del VSL) */}
+      <div className="max-w-3xl mx-auto px-3 pt-0 pb-14">
+        {/* 1) Encabezado con score */}
         <HeaderScore name={name} hisSign={hisSign} scoreStr={scoreStr} />
 
-        {/* 2) Player VSL (embed EXACTO) */}
-        <div className="my-6">
-          <div
-            id={`vid_${PLAYER_ID}`}
-            style={{
-              position: "relative",
-              width: "100%",
-              padding: "177.77777777777777% 0 0",
-            }}
-          >
-            <img
-              id={`thumb_${PLAYER_ID}`}
-              src={`https://images.converteai.net/${ORG_ID}/players/${PLAYER_ID}/thumbnail.jpg`}
-              style={{
-                position: "absolute",
-                top: 0,
-                left: 0,
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                display: "block",
-              }}
-              alt="thumbnail"
-            />
-            <div
-              id={`backdrop_${PLAYER_ID}`}
-              style={{
-                WebkitBackdropFilter: "blur(5px)",
-                backdropFilter: "blur(5px)",
-                position: "absolute",
-                top: 0,
-                height: "100%",
-                width: "100%",
-              }}
-            />
-          </div>
+        {/* --- Player VSL eliminado --- */}
+        {/* <div className="my-6"> ... </div> */}
+        {/* <Script ... /> */}
 
-          <Script
-            id={`scr_${PLAYER_ID}`}
-            type="text/javascript"
-            src={`https://scripts.converteai.net/${ORG_ID}/players/${PLAYER_ID}/player.js`}
-            async
-            onLoad={handleScriptLoad}
+        {/* 2) Oferta completa (AHORA SIEMPRE VISIBLE) */}
+        {/* Ya no necesitamos `showOffer` ni `offerRef` */}
+        <div className="mt-8"> {/* Ajusta margen si es necesario */}
+          <PostVSLSales
+            onCTA={handleCTA}
+            priceUSD={9.9}
+            regularUSD={47} // 👈 precio de antes
+            productImageSrc="/product-mockup.png" // opcional
           />
         </div>
 
-        {/* 3) Oferta completa — se revela cuando falten 30s */}
-        {showOffer && (
-          <div ref={offerRef} className="mt-8">
-            {/* Reemplaza el bloque anterior por el nuevo post-VSL */}
-            <PostVSLSales
-              onCTA={handleCTA}
-              priceUSD={9.9}
-              regularUSD={47} // 👈 precio de antes
-              productImageSrc="/product-mockup.png" // opcional
-            />
-          </div>
-        )}
       </div>
     </div>
   );
