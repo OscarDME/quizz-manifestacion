@@ -11,7 +11,7 @@ function highlight(text) {
     "Atracción Cósmica",
     "3 minutos",
     "puntaje",
-    "video-análisis GRATIS",
+    "análisis GRATIS",
     "GRATIS",
     "Nivel de Amor",
     "errores",
@@ -162,7 +162,7 @@ export default function IntroScreen({
               <span dangerouslySetInnerHTML={{ __html: highlight("puntaje") }}/>
               {" "}+ tu{" "}
                {/* --- AQUÍ SE LLAMA highlight --- */}
-              <span dangerouslySetInnerHTML={{ __html: highlight("video-análisis GRATIS") }}/>
+              <span dangerouslySetInnerHTML={{ __html: highlight("análisis GRATIS") }}/>
               {" "}para saber qué hacer ahora.
             </li>
           </ol>

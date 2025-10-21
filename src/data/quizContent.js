@@ -12,11 +12,11 @@ export const quizContent = {
   pitch:
     "Toma el Quiz <strong>“Atracción Cósmica”</strong> (<strong>GRATIS</strong>). Te revela tu <strong>Nivel de Amor</strong>... y descubre si estás cometiendo los <strong>errores</strong> que lo están alejando.",
   promise:
-    "Contesta <strong>20 preguntas</strong> (≈ <strong>3 minutos</strong>). Obtén tu <strong>puntaje</strong> + un <strong>video-análisis GRATIS</strong> de Anna Herrera sobre qué significa tu resultado.",
+    "Contesta <strong>20 preguntas</strong> (≈ <strong>3 minutos</strong>). Obtén tu <strong>puntaje</strong> + un <strong>análisis GRATIS</strong> de Ana Herrera sobre qué significa tu resultado.",
   quickWin: null, // ELIMINADO - Era una promesa rota
   author:
-    "Autora: Anna Herrera, astróloga de relaciones (bestsellers + miles de clientas).",
-  legal: "Gratis: quiz y puntaje. Al terminar, te mostraremos un video con la solución.",
+    "Autora: Ana Herrera, astróloga de relaciones (bestsellers + miles de clientas).",
+  legal: "Gratis: quiz y puntaje. Al terminar, te mostraremos la solución.",
 },
   questions: [
     // quizContent.js (fragmento)
