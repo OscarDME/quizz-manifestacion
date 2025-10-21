@@ -26,7 +26,7 @@ import PostVSLSales from "@/components/result/PostVSLSales"; // 👈 nuevo
 // ============================
 const PLAYER_ID = "68f6bc3140178215d9489352"; // 👈 tu player final
 const ORG_ID = "4119275a-6ad6-447a-8fd0-9a572ae17961"; // de tus URLs
-const CTA_SECONDS_BEFORE_END = 493; // 👈 cuando falten 30s
+const CTA_SECONDS_BEFORE_END = 20; // 👈 cuando falten 30s
 const TOTAL_DURATION_SECONDS_FALLBACK = 495; // fallback si no reporta duración
 
 // ============================

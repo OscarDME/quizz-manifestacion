@@ -1,25 +1,28 @@
 import Image from "next/image";
 
+// =======================================================
+//  ASEGÚRATE QUE ESTA FUNCIÓN ESTÉ AQUÍ, AFUERA Y ANTES
+// =======================================================
 /** Resalta palabras y frases clave con el color primario */
 function highlight(text) {
   if (!text) return "";
   const terms = [
-    "Dile lo correcto",
+    // Palabras clave actualizadas para la nueva promesa
     "Atracción Cósmica",
     "3 minutos",
     "puntaje",
-    "Guía de Respuestas",
-    "frases exactas",
-    "signo",
+    "video-análisis GRATIS",
     "GRATIS",
-    "hoy",
+    "Nivel de Amor",
+    "errores",
   ];
   let html = text;
   terms.forEach((t) => {
-    const re = new RegExp(
-      `(${t.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\$&")})`,
-      "gi"
-    );
+    // Escapa caracteres especiales de regex en el término de búsqueda
+    const escapedTerm = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    // Crea la RegExp (case-insensitive, global)
+    const re = new RegExp(`(${escapedTerm})`, "gi");
+    // Reemplaza en el HTML
     html = html.replace(
       re,
       `<span class="text-[var(--color-primary)] underline underline-offset-4 decoration-[var(--color-primary)]/60">$1</span>`
@@ -27,6 +30,7 @@ function highlight(text) {
   });
   return html;
 }
+// =======================================================
 
 export default function IntroScreen({
   question,
@@ -35,12 +39,10 @@ export default function IntroScreen({
   pains = [],
   pitch,
   promise,
-  quickWin,
   author,
   legal,
   disclaimer,
-  logo,
-  cta, // 👈 React node (lo inyecta el wrapper cliente)
+  cta,
 }) {
   return (
     <div className="min-h-screen bg-white text-gray-900 flex flex-col items-center">
@@ -51,12 +53,12 @@ export default function IntroScreen({
             {question}
           </span>
         </h1>
-         {/* Imagen debajo del título */}
 
         {subtitle ? (
           <p className="mt-3 text-base md:text-lg text-gray-700">{subtitle}</p>
         ) : null}
 
+        {/* --- AQUÍ SE LLAMA highlight --- */}
         {lead ? (
           <p
             className="mt-4 text-lg md:text-xl font-semibold"
@@ -66,7 +68,7 @@ export default function IntroScreen({
 
         <div className="mt-6 flex justify-center">
           <Image
-            src="/hero.png"        // ubicado en /public/logo.png
+            src="/hero.png"
             alt="Ilustración romántica"
             width={360}
             height={360}
@@ -76,7 +78,7 @@ export default function IntroScreen({
         </div>
       </section>
 
-      {/* Body: UNA SOLA COLUMNA EN TODAS LAS RESOLUCIONES */}
+      {/* Body */}
       <section className="w-full max-w-2xl px-6 mt-6 flex flex-col gap-6">
         {/* Bloque de copy */}
         <div className="rounded-3xl border border-violet-200 p-5 md:p-6 shadow-sm bg-white/80 backdrop-blur">
@@ -88,43 +90,50 @@ export default function IntroScreen({
                   <span className="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full border border-[var(--color-primary)] text-xs">
                     ?
                   </span>
+                  {/* --- AQUÍ SE LLAMA highlight --- */}
                   <span dangerouslySetInnerHTML={{ __html: highlight(item) }} />
                 </li>
               ))}
             </ul>
           ) : null}
 
-          {/* Pitch / Promise / QuickWin */}
-          {pitch ? (
+          {/* Pitch / Promise */}
+           {pitch ? (
+            // {/* --- AQUÍ SE LLAMA highlight --- */}
             <p
               className="mt-4 text-base md:text-[17px]"
               dangerouslySetInnerHTML={{ __html: highlight(pitch) }}
             />
           ) : null}
           {promise ? (
+             // {/* --- AQUÍ SE LLAMA highlight --- */}
             <p
               className="mt-2 text-base md:text-[17px]"
               dangerouslySetInnerHTML={{ __html: highlight(promise) }}
             />
           ) : null}
-          {quickWin ? (
-            <p
-              className="mt-2 text-base md:text-[17px] font-semibold"
-              dangerouslySetInnerHTML={{ __html: highlight(quickWin) }}
-            />
-          ) : null}
 
-          {/* Autor + Legal */}
+
+          {/* Autor + Legal con Foto */}
           {author || legal ? (
             <div className="mt-5 rounded-2xl bg-gradient-to-br from-[var(--color-primary)]/10 to-[var(--color-primary)]/5 p-4">
               {author ? (
-                <p className="text-sm md:text-[15px]">
-                  <span className="font-semibold">{author.split(":")[0]}:</span>{" "}
-                  {author.split(":").slice(1).join(":").trim()}
-                </p>
+                <div className="flex items-center gap-3">
+                  <Image
+                    src="/ana-herrera.png" // CAMBIA ESTO si tu imagen se llama diferente
+                    alt="Anna Herrera"
+                    width={40}
+                    height={40}
+                    className="rounded-full object-cover flex-shrink-0 ring-1 ring-[var(--color-primary)]/20"
+                  />
+                  <p className="text-sm md:text-[15px] flex-grow">
+                    <span className="font-semibold">{author.split(":")[0]}:</span>{" "}
+                    {author.split(":").slice(1).join(":").trim()}
+                  </p>
+                </div>
               ) : null}
               {legal ? (
-                <p className="text-xs md:text-[13px] text-gray-600 mt-1">
+                <p className={`text-xs md:text-[13px] text-gray-600 ${author ? 'mt-2 pt-2 border-t border-[var(--color-primary)]/10' : ''}`}>
                   {legal}
                 </p>
               ) : null}
@@ -133,7 +142,7 @@ export default function IntroScreen({
         </div>
 
         {/* ¿Cómo funciona? */}
-        <div className="rounded-3xl border border-violet-200 p-5 md:p-6 bg-white shadow-sm">
+         <div className="rounded-3xl border border-violet-200 p-5 md:p-6 bg-white shadow-sm">
           <h3 className="text-lg font-extrabold">
             <span className="text-[var(--color-primary)]">¿Cómo</span> funciona?
           </h3>
@@ -143,36 +152,31 @@ export default function IntroScreen({
             </li>
             <li>
               <strong>2)</strong> Responde 20 preguntas (≈{" "}
-              <span className="text-[var(--color-primary)] font-semibold">
-                3 minutos
-              </span>
+              {/* --- AQUÍ SE LLAMA highlight --- */}
+              <span dangerouslySetInnerHTML={{ __html: highlight("3 minutos") }}/>
               ).
             </li>
             <li>
               <strong>3)</strong> Recibe tu{" "}
-              <span className="text-[var(--color-primary)] font-semibold">
-                puntaje
-              </span>{" "}
-              +{" "}
-              <span className="text-[var(--color-primary)] font-semibold">
-                Guía de Respuestas
-              </span>{" "}
-              con frases exactas para usar hoy.
+               {/* --- AQUÍ SE LLAMA highlight --- */}
+              <span dangerouslySetInnerHTML={{ __html: highlight("puntaje") }}/>
+              {" "}+ tu{" "}
+               {/* --- AQUÍ SE LLAMA highlight --- */}
+              <span dangerouslySetInnerHTML={{ __html: highlight("video-análisis GRATIS") }}/>
+              {" "}para saber qué hacer ahora.
             </li>
           </ol>
         </div>
 
-        {disclaimer ? (
+        {/* Disclaimer y CTA */}
+         {disclaimer ? (
           <p className="text-xs text-gray-500 italic">{disclaimer}</p>
         ) : null}
-
-        {/* CTA (inyectado por el wrapper cliente) */}
-        <div className="flex items-center justify-center">
+        <div className="flex items-center justify-center pb-8"> {/* Añadido padding bottom */}
           {cta ? (
             cta
           ) : (
             <div className="text-sm text-gray-500">
-              {/* fallback sin interactividad */}
               (Agrega el botón de inicio desde el wrapper)
             </div>
           )}

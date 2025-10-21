@@ -1,55 +1,23 @@
 export const quizContent = {
-  intro: {
-    question: "Dile lo correcto… y haz que te busque",
-    subtitle:
-      "En 3 minutos, descubre lo que su signo necesita oír para quedarse clavado contigo (y lo que lo enfría al instante).",
-    lead: "¿Batallas para <strong>“leerlo”</strong>? ¿Sientes que un día está encima y al otro se aleja? ¿Quieres <strong>atraerlo, engancharlo</strong> y que <strong>él dé el siguiente paso</strong>?",
-    pains: [
-      "¿Te manda señales mixtas y no sabes qué decir?",
-      "¿Temes espantarlo por decir lo equivocado?",
-      "¿Quieres que la conexión fluya sin perseguirlo?",
-    ],
-    pitch:
-      "Toma el Quiz <strong>“Atracción Cósmica”</strong> (<strong>GRATIS</strong>). Te revela <strong>lo que vuelve a su signo obsesionado</strong>… y te da <strong>frases exactas</strong> para usar <strong>hoy</strong>.",
-    promise:
-      "Contesta <strong>20 preguntas</strong> (≈ <strong>3 minutos</strong>). Obtén tu <strong>puntaje</strong> + <strong>Guía de Respuestas</strong> con lo que su signo ama y odia en el amor.",
-    quickWin:
-      "Aplica <strong>3 frases</strong> hoy mismo y nota cómo se acerca (sí, rápido).",
-    author:
-      "Autora: Anna Kovach, astróloga de relaciones (bestsellers + miles de clientas).",
-    legal: "Gratis: quiz y reporte. Después podrás ver recursos opcionales.",
-    disclaimer:
-      "Tip: Si no sabes su hora exacta, elige el signo solar que conozcas. Podrás ajustar más adelante.",
-    options: [
-      { id: "aries", label: "Aries", dates: "21 Mar–19 Abr", emoji: "♈️" },
-      { id: "tauro", label: "Tauro", dates: "20 Abr–20 May", emoji: "♉️" },
-      { id: "geminis", label: "Géminis", dates: "21 May–20 Jun", emoji: "♊️" },
-      { id: "cancer", label: "Cáncer", dates: "21 Jun–22 Jul", emoji: "♋️" },
-      { id: "leo", label: "Leo", dates: "23 Jul–22 Ago", emoji: "♌️" },
-      { id: "virgo", label: "Virgo", dates: "23 Ago–22 Sep", emoji: "♍️" },
-      { id: "libra", label: "Libra", dates: "23 Sep–22 Oct", emoji: "♎️" },
-      {
-        id: "escorpio",
-        label: "Escorpio",
-        dates: "23 Oct–21 Nov",
-        emoji: "♏️",
-      },
-      {
-        id: "sagitario",
-        label: "Sagitario",
-        dates: "22 Nov–21 Dic",
-        emoji: "♐️",
-      },
-      {
-        id: "capricornio",
-        label: "Capricornio",
-        dates: "22 Dic–19 Ene",
-        emoji: "♑️",
-      },
-      { id: "acuario", label: "Acuario", dates: "20 Ene–18 Feb", emoji: "♒️" },
-      { id: "piscis", label: "Piscis", dates: "19 Feb–20 Mar", emoji: "♓️" },
-    ],
-  },
+ intro: {
+  question: "¿Qué tan obsesionado está él contigo?",
+  subtitle:
+    "En 3 minutos, descubre tu 'Nivel de Amor' exacto (y qué tan bien entiendes su corazón).",
+  lead: "¿Batallas para <strong>“leerlo”</strong>? ¿Sientes que un día está súper atento y al otro se aleja? ¿Quieres <strong>entenderlo</strong> y que <strong>él dé el siguiente paso</strong>?",
+  pains: [
+    "¿Te confunde con señales mixtas y no sabes qué hacer?",
+    "¿Temes espantarlo por decir o hacer algo equivocado?",
+    "¿Quieres que la conexión fluya sin sentir que lo persigues?",
+  ],
+  pitch:
+    "Toma el Quiz <strong>“Atracción Cósmica”</strong> (<strong>GRATIS</strong>). Te revela tu <strong>Nivel de Amor</strong>... y descubre si estás cometiendo los <strong>errores</strong> que lo están alejando.",
+  promise:
+    "Contesta <strong>20 preguntas</strong> (≈ <strong>3 minutos</strong>). Obtén tu <strong>puntaje</strong> + un <strong>video-análisis GRATIS</strong> de Anna Herrera sobre qué significa tu resultado.",
+  quickWin: null, // ELIMINADO - Era una promesa rota
+  author:
+    "Autora: Anna Herrera, astróloga de relaciones (bestsellers + miles de clientas).",
+  legal: "Gratis: quiz y puntaje. Al terminar, te mostraremos un video con la solución.",
+},
   questions: [
     // quizContent.js (fragmento)
     {
@@ -141,7 +109,7 @@ export const quizContent = {
         {
           id: "ligero",
           icon: "💬",
-          label: "Platica aquí y allá, pero no muy en profundo",
+          label: "Charla de cosas superficiales, sin profundizar mucho",
         },
         {
           id: "largo",
@@ -171,7 +139,7 @@ export const quizContent = {
         {
           id: "tarde",
           icon: "⌛",
-          label: "Responde al rato, pero no siempre con constancia",
+          label: "Tarda en responder, y a veces ni lo hace",
         },
         {
           id: "rapido",
@@ -445,7 +413,7 @@ export const quizContent = {
         {
           id: "carinoso_poco_verbal",
           icon: "🤍",
-          label: "Demuestra cariño, pero con menos juego verbal",
+          label: "Es cariñoso físicamente, pero no habla mucho",
         },
       ],
     },
@@ -684,7 +652,7 @@ export const quizContent = {
       type: "input",
       question: "¿Cómo te llamas?",
       placeholder: "Escribe tu nombre...",
-      helperText: "Lo usaremos para personalizar tu guía y tus frases exactas.",
+      helperText: "Lo usaremos para personalizar tu resultado y tu video-análisis.",
     },
     {
       id: 19,

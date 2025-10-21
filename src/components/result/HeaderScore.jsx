@@ -4,7 +4,11 @@
 export default function HeaderScore({ name, hisSign, scoreStr }) {
   // 1) % numérico desde "42.22%" → 42.22
   const percent = (() => {
-    const n = Number(String(scoreStr || "").replace("%", "").trim());
+    const n = Number(
+      String(scoreStr || "")
+        .replace("%", "")
+        .trim()
+    );
     return Number.isFinite(n) ? Math.min(100, Math.max(0, n)) : 0;
   })();
 
@@ -48,7 +52,8 @@ export default function HeaderScore({ name, hisSign, scoreStr }) {
 
           {/* Título */}
           <h1 className="text-center text-2xl sm:text-3xl font-extrabold leading-tight text-gray-900">
-            ¡Listo, {name}! Nivel de Amor de tu HOMBRE {hisSign.toUpperCase()}
+            Ok, {name}, ¡aquí lo tienes! El Nivel de Amor{" "}
+            <span className="text-fuchsia-700">ACTUAL</span> de tu {hisSign}
           </h1>
 
           {/* Barra de progreso */}
@@ -102,14 +107,16 @@ export default function HeaderScore({ name, hisSign, scoreStr }) {
             </p>
 
             <p className="text-gray-700">
-              La mayoría se rinde sin saber que hay un <strong>patrón oculto</strong> detrás
-              de su forma de amar. Si lo descifras, su deseo puede volverse tan intenso
-              que se <strong>obsesione contigo</strong> hasta amarte al 100%.
+              La mayoría se rinde sin saber que hay un{" "}
+              <strong>patrón oculto</strong> detrás de su forma de amar. Si lo
+              descifras, su deseo puede volverse tan intenso que se{" "}
+              <strong>obsesione contigo</strong> hasta amarte al 100%.
             </p>
 
             <p className="font-semibold text-gray-900">
-              👉 Mira el video completo ahora y descubre lo que muy pocas mujeres saben…
-              cómo transformar tu relación activando el <em>código</em> de su signo.
+              👉 Mira el video completo ahora y descubre lo que muy pocas
+              mujeres saben… cómo transformar tu relación activando el{" "}
+              <em>código</em> de su signo.
             </p>
           </div>
         </div>
