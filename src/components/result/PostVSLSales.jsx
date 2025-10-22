@@ -4,7 +4,7 @@ import CTAButton from "../common/CTAButton";
 import Image from "next/image"; // Necesario para las imágenes del fork
 
 export default function PostVSLSales({
-  productImageSrc = "/product-mockup.webp", // opcional
+  productImageSrc = "/product-mockup1.webp", // opcional
   onCTA,
   priceUSD = 9.9,
   regularUSD = 47, // 👈 Precio regular TOTAL
@@ -61,6 +61,19 @@ export default function PostVSLSales({
           ¡Estas 100 Frases Secretas lo vuelven LOCO por ti! 🔥
         </p>
         <p className="text-sm text-gray-600">(Incluso si ahora te ignora)</p>
+        {/* Punchline en español, tono girlie */}
+<p className="mt-5 text-[17px] md:text-lg leading-relaxed text-gray-900 font-semibold">
+  Úsalas <span className="underline decoration-pink-300">HOY</span> y tu relación no volverá a ser la misma…{" "}
+  <span className="bg-gradient-to-r from-fuchsia-700 to-pink-700 bg-clip-text text-transparent">
+    aprende a hablar el Love Language especial de tu hombre Géminis
+  </span>{" "}
+  y vas a notar cómo se vuelve más cariñoso, atento y romántico de lo que imaginabas…
+  <em className="not-italic font-bold text-fuchsia-700"> ¡casi de la noche a la mañana!</em>
+</p>
+<p className="mt-1 text-[13px] md:text-sm text-gray-600 italic">
+  (Sí: más mensajitos, más iniciativa, más planes… y ese brillo en sus ojos otra vez ✨)
+</p>
+
       </div>
       {/* --- FIN PROMESA FUERTE TSL --- */}
 
@@ -342,7 +355,7 @@ export default function PostVSLSales({
               te enseño las 100 frases exactas (<i>cómo</i>, <i>cuándo</i> y{" "}
               <i>por qué</i> usarlas) para enamorarlo.
               <br />
-              <span className="text-red-500 line-through font-semibold">
+              <span className="text-red-500 line-through decoration-4 font-semibold">
                 $27 USD
               </span>
             </p>
@@ -359,7 +372,7 @@ export default function PostVSLSales({
               Aprende a proyectar esa energía irresistible que despierta su
               deseo y atención.
               <br />
-              <span className="text-red-500 line-through font-semibold">
+              <span className="text-red-500 line-through decoration-4 font-semibold">
                 $27 USD
               </span>
             </p>
@@ -376,7 +389,7 @@ export default function PostVSLSales({
               Descubre los 30 microgestos y hábitos que lo hacen verte como
               única e irremplazable.
               <br />
-              <span className="text-red-500 line-through font-semibold">
+              <span className="text-red-500 line-through decoration-4 font-semibold">
                 $27 USD
               </span>
             </p>
@@ -393,7 +406,7 @@ export default function PostVSLSales({
               Aprende cómo piensa (Mercurio) y qué necesita de verdad para amar
               (Venus).
               <br />
-              <span className="text-red-500 line-through font-semibold">
+              <span className="text-red-500 line-through decoration-4 font-semibold">
                 $27 USD
               </span>
             </p>
@@ -410,7 +423,7 @@ export default function PostVSLSales({
               Interpreta sus silencios, sus mensajes y sus cambios de humor — y
               sabrás exactamente cómo actuar.
               <br />
-              <span className="text-red-500 line-through font-semibold">
+              <span className="text-red-500 line-through decoration-4 font-semibold">
                 $27 USD
               </span>
             </p>
@@ -421,12 +434,12 @@ export default function PostVSLSales({
         <div className="mt-6 border-t border-fuchsia-100 pt-5 text-center">
           <p className="text-lg font-bold text-gray-800">
             Valor total del paquete completo:{" "}
-            <span className="text-red-500 line-through">$135 USD</span>
+            <span className="text-red-500 line-through decoration-4">$135 USD</span>
           </p>
 
           <p className="mt-2 text-gray-700 max-w-xl mx-auto text-[15px]">
             El precio normal de este programa (con todos los bonos) es de{" "}
-            <b>$135 USD</b>. Pero hoy,{" "}
+            <b className="text-red-500 line-through decoration-4">$135 USD</b>. Pero hoy,{" "}
             <span className="text-fuchsia-700 font-semibold">
               como tomaste el test
             </span>
@@ -438,7 +451,7 @@ export default function PostVSLSales({
         {productImageSrc && (
           <div className="mt-6 max-w-md mx-auto">
             <Image
-              src="/product-mockup.webp"
+              src="/product-mockup1.webp"
               alt="Mockup del programa"
               width={500}
               height={500}
