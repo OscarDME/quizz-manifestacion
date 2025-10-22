@@ -40,9 +40,9 @@ export function renderQuestion(question, onSelect, answers) {
     return question.fallbackKg || 70;
   };
 
-  const getName = () => {
-    // ahora toma el nombre de la Q18
-    const n = answers?.[18];
+   const getName = () => {
+    // AHORA toma el nombre de la Q22
+    const n = answers?.[22];
     if (!n || typeof n !== "string") return "Tú";
     return n.charAt(0).toUpperCase() + n.slice(1);
   };
@@ -217,17 +217,15 @@ export function renderQuestion(question, onSelect, answers) {
         />
       );
 
-    case "plan-ready":
-      return (
-        <QuestionPlanReady
-          {...question}
-          // si tu componente muestra algún título, también puede recibirlo evaluado
-          question={qText}
-          subtitle={sText}
-          name={getName()}
-          onSelect={onSelect}
-        />
-      );
+     case "plan-ready":
+    return (
+      <QuestionPlanReady
+        {...question}
+        name={getName()}
+        age={answers?.[23]}          // ← pasamos la edad
+        onSelect={onSelect}
+      />
+    );
 
     case "analyzing-alt":
       // Si en el futuro usas headline/subheadline como funciones aquí, ya sabes:

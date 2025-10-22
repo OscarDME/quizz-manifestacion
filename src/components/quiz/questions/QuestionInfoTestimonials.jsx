@@ -1,52 +1,69 @@
-export function QuestionInfoTestimonials({ headline, testimonials, onSelect, ctaLabel }) {
+import React from "react";
+
+export function QuestionInfoTestimonials({
+  question,        // título principal
+  subtitle,        // línea pequeña arriba
+  testimonials = [], // [{ imageBefore, imageAfter, avatar, name, location, text }]
+  onSelect,
+  ctaLabel,
+}) {
+  const t = testimonials?.[0] || {};
+
   return (
-    <div className="text-center">
-      {headline && (
-        <h2 className="text-xl font-bold mb-0 text-red-500">{headline}</h2>
+    <div className="text-center max-w-md mx-auto px-4">
+      {/* Headline */}
+      {question && (
+        <h2 className="text-[22px] md:text-2xl font-extrabold mb-1 leading-snug">
+          {question}
+        </h2>
       )}
 
-      <div className="flex flex-col gap-6 mb-6">
-        {testimonials.map((t, idx) => (
-          <div
-            key={idx}
-            className="bg-white shadow-md rounded-2xl p-4 text-left"
-          >
-            {/* Imagen comparativa (antes/después) */}
-            {t.image && (
-              <img
-                src={t.image}
-                alt={`Testimonio de ${t.name}`}
-                className="w-full rounded-xl mb-3"
-              />
-            )}
+      {/* Subheadline (conteo de personas) */}
+      {subtitle && (
+        <p className="text-[13px] md:text-sm text-gray-600 mb-4">
+          {subtitle}
+        </p>
+      )}
 
-            {/* Nombre y ubicación */}
-            <div className="flex items-center gap-3 mb-2">
-              {t.avatar && (
-                <img
-                  src={t.avatar}
-                  alt={t.name}
-                  className="w-10 h-10 rounded-full object-cover"
-                />
-              )}
-              <div>
-                <p className="font-semibold">{t.name}</p>
-                <p className="text-sm text-gray-500">{t.location}</p>
-              </div>
-            </div>
+      {/* Before / After */}
+      <div className="flex items-center justify-center gap-4 mb-4">
+        {t.imageBefore && (
+          <img
+            src={t.imageBefore}
+            alt="Antes"
+            className="w-40 h-40 rounded-xl object-cover"
+          />
+        )}
 
-            {/* Texto del testimonio */}
-            <p className="text-gray-700 text-sm">{t.text}</p>
-          </div>
-        ))}
+        {/* Flechas */}
+        <div className="text-3xl md:text-4xl text-[var(--color-primary)]">
+          ➤➤
+        </div>
+
+        {t.imageAfter && (
+          <img
+            src={t.imageAfter}
+            alt="Después"
+            className="w-40 h-40 rounded-xl object-cover"
+          />
+        )}
       </div>
+
+      {/* Texto del testimonio/copy grande */}
+      {t.text && (
+        <p className="text-gray-800 text-sm md:text-base mb-5">
+          {t.text}
+        </p>
+      )}
 
       <button
         onClick={onSelect}
-        className="bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover,#16a34a)] text-white w-full py-3 rounded-full font-semibold text-lg shadow-md hover:shadow-lg transition-all"
+        className="w-full py-4 rounded-full font-semibold text-white
+                   bg-[var(--color-primary)] hover:opacity-95 active:scale-[0.98]
+                   transition-all"
       >
-        {ctaLabel || "Continuar"}
+        {ctaLabel || "CONTINUAR"}
       </button>
     </div>
-  )
+  );
 }

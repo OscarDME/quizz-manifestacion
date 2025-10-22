@@ -14,33 +14,46 @@ export function QuestionImages({ question, subtitle, options, onSelect, selected
             <button
               key={opt.id}
               onClick={() => onSelect(opt.id)}
+              aria-pressed={isSel}
               className={`
                 group relative overflow-hidden rounded-2xl
-                bg-white border transition-all duration-200
-                text-left focus:outline-none
+                bg-white border transition-all duration-200 text-left focus:outline-none
                 hover:shadow-md hover:scale-[1.02]
-                ${isSel ? "border-[var(--color-primary)] ring-2 ring-[var(--color-primary)]" : "border-gray-200"}
+                ${isSel
+                  ? "border-[var(--color-primary)] ring-2 ring-[var(--color-primary)]"
+                  : "border-gray-200"}
               `}
             >
-              {/* Imagen alta */}
-              <img
-                src={opt.image}
-                alt={opt.label}
-                className="w-full aspect-[3/4] object-cover"
-              />
+              {/* Imagen alta (si trae PNG con transparencia, fondo suave) */}
+              <div className="w-full aspect-[3/4] bg-slate-100">
+                <img
+                  src={opt.image}
+                  alt={opt.label}
+                  className="w-full h-full object-cover"
+                />
+              </div>
 
-              {/* Footer con etiqueta + radio */}
-              <div className="flex items-center gap-2 px-4 py-3 bg-gray-50">
+              {/* Footer rosa con etiqueta + “radio” */}
+              <div
+                className={`
+                  flex items-center gap-2 px-4 py-3
+                  bg-[var(--color-primary)] text-white
+                `}
+              >
                 <span
                   className={`
                     inline-flex items-center justify-center
                     w-5 h-5 rounded-full border
-                    ${isSel ? "border-[var(--color-primary)] bg-[var(--color-primary)] text-white" : "border-gray-400 bg-white"}
+                    ${isSel
+                      ? "border-white bg-white text-[var(--color-primary)]"
+                      : "border-white/80 bg-transparent"}
                   `}
                 >
-                  {isSel ? "●" : ""}
+                  {/* punto solo si está seleccionado */}
+                  <span className={`${isSel ? "block" : "hidden"} leading-none text-[12px]`}>●</span>
                 </span>
-                <span className="text-sm font-medium text-gray-800">
+
+                <span className="text-sm font-semibold">
                   {opt.label}
                 </span>
               </div>

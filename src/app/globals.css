@@ -2,7 +2,6 @@
 @import "tw-animate-css";
 
 :root {
-  --color-primary: #d60079;
+  --color-primary: #d60079;  
   --color-secondary: #c4b5fd;
 }
-

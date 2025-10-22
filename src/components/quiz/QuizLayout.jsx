@@ -4,44 +4,53 @@ export function QuizLayout({ children, progress, onBack, canBack }) {
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
       {/* Header */}
-      <div className="w-full border-b bg-white">
-        <div className="max-w-md mx-auto px-4 py-3">
-          
-          {/* Logo arriba */}
-          <div className="flex justify-center items-center">
-            <img
-              src="/logo1.webp"
-              alt="Ana Herrera"
-              className="h-20 w-auto"
-            />
+      <div className="w-full border-b border-transparent bg-[var(--color-primary)] text-white">
+        <div className="max-w-md mx-auto px-4 py-2 md:py-2">
+          {/* Logo centrado */}
+          <div className="grid grid-cols-[2.5rem_1fr_2.5rem] items-center">
+            <div />
+            <div className="flex justify-center items-center">
+              <img
+                src="/logo-yoga-facial.webp"
+                alt="Yoga facial"
+                className="h-10 md:h-9 w-auto"  /* antes h-16 */
+              />
+            </div>
+            <div />
           </div>
 
-          {/* Fila: botón atrás + progreso */}
-          <div className="flex items-center gap-3">
-            {/* Botón atrás (oculto si no se puede) */}
+          {/* Botón atrás + progreso */}
+          <div className="grid grid-cols-[2.5rem_1fr_2.5rem] items-center mt-1"> {/* antes mt-2 */}
             {canBack ? (
               <button
                 onClick={onBack}
                 aria-label="Volver"
-                className="shrink-0 p-2 -ml-2 rounded-full hover:bg-gray-100 transition"
+                className="h-8 w-8 md:h-10 md:w-10 rounded-full transition hover:bg-white/10
+                           focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60
+                           flex items-center justify-center"
               >
-                <span className="text-2xl leading-none">←</span>
+                <span className="text-xl md:text-2xl leading-none text-white">←</span>
               </button>
             ) : (
-              <div className="w-9" /> /* placeholder para alinear el progreso */
+              <div className="h-8 w-8 md:h-10 md:w-10" />
             )}
 
-            {/* Progreso ocupa el resto */}
-            <div className="flex-1">
-              {progress !== undefined && <ProgressBar progress={progress} />}
+            <div className="flex items-center">
+              {progress !== undefined && (
+                <div className="w-full m-0">  {/* sin margen extra */}
+                  <ProgressBar progress={progress} />
+                </div>
+              )}
             </div>
+
+            <div className="h-8 w-8 md:h-10 md:w-10" />
           </div>
         </div>
       </div>
 
       {/* Content */}
-      <div className="flex-1 flex justify-center px-4 py-8">
-        <div className="w-full max-w-md bg-white rounded-xl shadow-sm px-4 py-6">
+      <div className="flex-1 flex justify-center px-4 py-6 md:py-8"> {/* menos padding vertical */}
+        <div className="w-full max-w-md bg-white rounded-xl shadow-sm px-6 py-8">
           {children}
         </div>
       </div>

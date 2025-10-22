@@ -1,717 +1,424 @@
 export const quizContent = {
- intro: {
-  question: "¿Qué tan obsesionado está él contigo?",
-  subtitle:
-    "En 3 minutos, descubre tu 'Nivel de Amor' exacto (y qué tan bien entiendes su corazón).",
-  lead: "¿Batallas para <strong>“leerlo”</strong>? ¿Sientes que un día está súper atento y al otro se aleja? ¿Quieres <strong>entenderlo</strong> y que <strong>él dé el siguiente paso</strong>?",
-  pains: [
-    "¿Te confunde con señales mixtas y no sabes qué hacer?",
-    "¿Temes espantarlo por decir o hacer algo equivocado?",
-    "¿Quieres que la conexión fluya sin sentir que lo persigues?",
-  ],
-  pitch:
-    "Toma el Quiz <strong>“Atracción Cósmica”</strong> (<strong>GRATIS</strong>). Te revela tu <strong>Nivel de Amor</strong>... y descubre si estás cometiendo los <strong>errores</strong> que lo están alejando.",
-  promise:
-    "Contesta <strong>20 preguntas</strong> (≈ <strong>3 minutos</strong>). Obtén tu <strong>puntaje</strong> + un <strong>análisis GRATIS</strong> de Ana Herrera sobre qué significa tu resultado.",
-  quickWin: null, // ELIMINADO - Era una promesa rota
-  author:
-    "Autora: Ana Herrera, astróloga de relaciones (bestsellers + miles de clientas).",
-  legal: "Gratis: quiz y puntaje. Al terminar, te mostraremos la solución.",
-},
   questions: [
     // quizContent.js (fragmento)
     {
       id: 1,
-      type: "buttons",
-      question: "¿Cuál es su signo zodiacal?",
-      subtitle: "Elige el signo del hombre que te gusta",
+      type: "images",
+      question:
+        "¿Te gustaría deshacerte de las arrugas, los párpados caídos, las arrugas del cuello y parecer 10 años más joven?",
+      subtitle: "Selecciona tu género",
       options: [
-        { id: "aries", label: "♈ Aries · 21 Mar–19 Abr", nameEs: "Aries" },
-        { id: "tauro", label: "♉ Tauro · 20 Abr–20 May", nameEs: "Tauro" },
-        {
-          id: "geminis",
-          label: "♊ Géminis · 21 May–20 Jun",
-          nameEs: "Géminis",
-        },
-        { id: "cancer", label: "♋ Cáncer · 21 Jun–22 Jul", nameEs: "Cáncer" },
-        { id: "leo", label: "♌ Leo · 23 Jul–22 Ago", nameEs: "Leo" },
-        { id: "virgo", label: "♍ Virgo · 23 Ago–22 Sep", nameEs: "Virgo" },
-        { id: "libra", label: "♎ Libra · 23 Sep–22 Oct", nameEs: "Libra" },
-        {
-          id: "escorpio",
-          label: "♏ Escorpio · 23 Oct–21 Nov",
-          nameEs: "Escorpio",
-        },
-        {
-          id: "sagitario",
-          label: "♐ Sagitario · 22 Nov–21 Dic",
-          nameEs: "Sagitario",
-        },
-        {
-          id: "capricornio",
-          label: "♑ Capricornio · 22 Dic–19 Ene",
-          nameEs: "Capricornio",
-        },
-        {
-          id: "acuario",
-          label: "♒ Acuario · 20 Ene–18 Feb",
-          nameEs: "Acuario",
-        },
-        { id: "piscis", label: "♓ Piscis · 19 Feb–20 Mar", nameEs: "Piscis" },
+        { id: "masculino", label: "Masculino", image: "/q1-masculino.webp" },
+        { id: "femenino", label: "Femenino", image: "/q1-femenino1.webp" },
       ],
     },
 
     {
       id: 2,
       type: "icons",
-      question: "Ahora, selecciona tu signo:",
-      subtitle: "Así ajustamos las frases a la química entre ambos.",
+      question: "¿Habías oído hablar de Yoga facial?",
+      subtitle: "Selecciona una opción",
       options: [
-        { id: "yo_aries", icon: "♈️", label: "Soy Aries" },
-        { id: "yo_tauro", icon: "♉️", label: "Soy Tauro" },
-        { id: "yo_geminis", icon: "♊️", label: "Soy Géminis" },
-        { id: "yo_cancer", icon: "♋️", label: "Soy Cáncer" },
-        { id: "yo_leo", icon: "♌️", label: "Soy Leo" },
-        { id: "yo_virgo", icon: "♍️", label: "Soy Virgo" },
-        { id: "yo_libra", icon: "♎️", label: "Soy Libra" },
-        { id: "yo_escorpio", icon: "♏️", label: "Soy Escorpio" },
-        { id: "yo_sagitario", icon: "♐️", label: "Soy Sagitario" },
-        { id: "yo_capricornio", icon: "♑️", label: "Soy Capricornio" },
-        { id: "yo_acuario", icon: "♒️", label: "Soy Acuario" },
-        { id: "yo_piscis", icon: "♓️", label: "Soy Piscis" },
+        { id: "info_mucha", icon: "🧘‍♀️", label: "Sí, tengo mucha información" },
+        { id: "info_algo", icon: "👊", label: "He oído algo" },
+        { id: "info_no", icon: "🤔", label: "No" },
       ],
     },
 
     {
       id: 3,
-      type: "icons",
-      // Dinámico: usa el signo elegido en la pregunta 1
-      question: (answers) => {
-        const map = {
-          aries: "Aries",
-          tauro: "Tauro",
-          geminis: "Géminis",
-          cancer: "Cáncer",
-          leo: "Leo",
-          virgo: "Virgo",
-          libra: "Libra",
-          escorpio: "Escorpio",
-          sagitario: "Sagitario",
-          capricornio: "Capricornio",
-          acuario: "Acuario",
-          piscis: "Piscis",
-        };
-        const signo = map[answers?.[1]] || "de su signo";
-        return `Cuando tu hombre ${signo} te habla, normalmente…`;
-      },
-      subtitle: "Elige la opción que mejor describe cómo se comunica contigo.",
-      options: [
-        {
-          id: "ligero",
-          icon: "💬",
-          label: "Charla de cosas superficiales, sin profundizar mucho",
-        },
-        {
-          id: "largo",
-          icon: "🗣️",
-          label:
-            "Cuenta historias, hace chistes y quiere conversaciones largas",
-        },
-        {
-          id: "corto",
-          icon: "🙈",
-          label: "Es breve, se distrae o evita hablar",
-        },
+      type: "info",
+      headline: "¿Qué es la <strong>Yoga facial</strong>?",
+      body: "La Yoga facial es una rutina de ejercicios faciales que está <strong>científicamente demostrada</strong> que <strong>rejuvenece</strong> la piel y <strong>revierte los efectos del envejecimiento</strong>. Con una rutina de Yoga facial estratégicamente diseñada, cualquier mujer puede fortalecer los músculos y así <strong>prevenir la flacidez del rostro</strong>. También mejora la hidratación de la piel y puede <strong>hacer que cualquier mujer parezca más atractiva</strong>.",
+      bullets: [
+        "Elimina la obstinada papada",
+        "Reduce hasta el 97% de las arrugas",
+        "Retira el cuello de pavo y las líneas visibles del cuello",
+        "Levanta los párpados caídos",
+        "Luce años más joven",
+        "Mejora el sueño, el estado de ánimo y la energía",
       ],
+      ctaLabel: "CONTINUAR",
     },
 
     {
       id: 4,
       type: "icons",
-      question: "Cuando le escribes, él…",
-      subtitle: "Elige la opción que mejor lo describe.",
+      question: "Escoge tu tipo de piel",
+      subtitle: "Elige la opción que mejor te describa.",
       options: [
-        {
-          id: "ignora",
-          icon: "🙄",
-          label: "Ignora tus mensajes o responde con monosílabos",
-        },
-        {
-          id: "tarde",
-          icon: "⌛",
-          label: "Tarda en responder, y a veces ni lo hace",
-        },
-        {
-          id: "rapido",
-          icon: "⚡",
-          label: "Responde rápido y suele iniciar conversaciones juguetonas",
-        },
+        { id: "piel_normal", icon: "🧘", label: "Normal" },
+        { id: "piel_grasosa", icon: "🥑", label: "Grasosa" },
+        { id: "piel_seca", icon: "🌵", label: "Seca" },
+        { id: "piel_combinada", icon: "✊", label: "Combinada" },
+        { id: "piel_sensible", icon: "⚡", label: "Sensible" },
+        { id: "piel_no_lo_se", icon: "🤷", label: "No lo sé" },
       ],
     },
 
     {
       id: 5,
-      type: "icons",
-      question: (answers = {}) => {
-        const id = answers[1];
-        const mapEs = {
-          // ids en español
-          aries: "Aries",
-          tauro: "Tauro",
-          geminis: "Géminis",
-          cancer: "Cáncer",
-          leo: "Leo",
-          virgo: "Virgo",
-          libra: "Libra",
-          escorpio: "Escorpio",
-          sagitario: "Sagitario",
-          capricornio: "Capricornio",
-          acuario: "Acuario",
-          piscis: "Piscis",
-          // ids en inglés (por si tu Q1 usó estos)
-          taurus: "Tauro",
-          gemini: "Géminis",
-          scorpio: "Escorpio",
-          sagittarius: "Sagitario",
-          capricorn: "Capricornio",
-          aquarius: "Acuario",
-          pisces: "Piscis",
-        };
-        const signo = mapEs[id] || "su signo";
-        return `Contigo, tu hombre ${signo} suele…`;
-      },
-      subtitle: "Elige la opción que mejor lo describe.",
+      type: "checkboxes",
+      question: "¿Sufres alguno de estos problemas en la piel?",
+      subtitle: "Selecciona todas las opciones que correspondan",
       options: [
-        {
-          id: "curioso",
-          icon: "🧠",
-          label: "Actuar curioso, preguntarte qué piensas y debatir ideas",
-        },
-        {
-          id: "escucha",
-          icon: "👂",
-          label: "Escuchar, pero sin mostrarse muy involucrado",
-        },
-        {
-          id: "aburrido",
-          icon: "😐",
-          label: "Parecer aburrido o desinteresado en lo que dices",
-        },
+        { id: "acne", icon: "😱", label: "Acné" },
+        { id: "arrugas", icon: "🗿", label: "Arrugas" },
+        { id: "sequedad", icon: "🌵", label: "Sequedad" },
+        { id: "piel_grasa", icon: "🥑", label: "Piel grasa" },
+        { id: "arrugas_cuello", icon: "🧍", label: "Arrugas en el cuello" },
+        { id: "manchas", icon: "⚫", label: "Manchas" },
+        { id: "parpados_caidos", icon: "🥺", label: "Párpados caídos" },
+        { id: "ninguna", icon: "✅", label: "Ninguna de las anteriores" },
       ],
     },
 
     {
       id: 6,
       type: "icons",
-      question: (answers = {}) => {
-        const id = answers[1];
-        const mapEs = {
-          aries: "Aries",
-          tauro: "Tauro",
-          geminis: "Géminis",
-          cancer: "Cáncer",
-          leo: "Leo",
-          virgo: "Virgo",
-          libra: "Libra",
-          escorpio: "Escorpio",
-          sagitario: "Sagitario",
-          capricornio: "Capricornio",
-          acuario: "Acuario",
-          piscis: "Piscis",
-          // por si en la id:1 usaste ids en inglés:
-          taurus: "Tauro",
-          gemini: "Géminis",
-          scorpio: "Escorpio",
-          sagittarius: "Sagitario",
-          capricorn: "Capricornio",
-          aquarius: "Acuario",
-          pisces: "Piscis",
-        };
-        const signo = mapEs[id] || "su signo";
-        return `Cuando estás molesta, tu hombre ${signo}…`;
-      },
-      subtitle: "Elige la opción que mejor lo describe.",
+      question: "¿Cómo describirías el nivel de sensibilidad de tu piel?",
+      subtitle: "Elige la opción que más se acerque a tu experiencia.",
       options: [
-        {
-          id: "evita",
-          icon: "🫥",
-          label: "Evita el tema o cambia de conversación",
-        },
-        {
-          id: "logico",
-          icon: "🧠",
-          label: "Reconoce tus emociones pero se mantiene lógico",
-        },
-        {
-          id: "aligera",
-          icon: "😂",
-          label: "Lo habla contigo e intenta hacerte reír o aligerar las cosas",
-        },
+        { id: "muy_sensible", icon: "⚡", label: "Muy sensible" },
+        { id: "moderadamente", icon: "✊", label: "Moderadamente sensible" },
+        { id: "nada_sensible", icon: "🌞", label: "Nada sensible" },
+        { id: "no_lo_se_sensible", icon: "🤷", label: "No lo sé" },
       ],
     },
 
     {
       id: 7,
       type: "icons",
-      question: (answers) => {
-        const map = {
-          aries: "Aries",
-          tauro: "Tauro",
-          geminis: "Géminis",
-          cancer: "Cáncer",
-          leo: "Leo",
-          virgo: "Virgo",
-          libra: "Libra",
-          escorpio: "Escorpio",
-          sagitario: "Sagitario",
-          capricornio: "Capricornio",
-          acuario: "Acuario",
-          piscis: "Piscis",
-        };
-        const signo = map[answers?.[1]] || "de su signo";
-        return `Con sus amigos, tu hombre ${signo}…`;
-      },
-      subtitle:
-        "Elige lo que más se parece a su comportamiento cuando están con su grupo.",
+      question: "¿Has notado que tu piel ha perdido elasticidad o firmeza?",
+      subtitle: "Elige la opción que mejor te describa.",
       options: [
-        {
-          id: "lleva_pero_poco",
-          icon: "👥",
-          label: "Te lleva, pero casi no interactúa contigo ahí",
-        },
-        {
-          id: "presenta_orgullo",
-          icon: "🎉",
-          label: "Te presenta con orgullo y te incluye en las conversaciones",
-        },
-        {
-          id: "distante_coquetea",
-          icon: "😏",
-          label: "Se muestra distante o coquetea con otras personas",
-        },
+        { id: "perdio_si", icon: "👍", label: "Sí" },
+        { id: "perdio_no", icon: "👎", label: "No" },
+        { id: "perdio_no_lo_se", icon: "🤷", label: "No lo sé" },
       ],
     },
 
     {
       id: 8,
-      type: "icons",
-      question: (answers) => {
-        const map = {
-          aries: "Aries",
-          tauro: "Tauro",
-          geminis: "Géminis",
-          cancer: "Cáncer",
-          leo: "Leo",
-          virgo: "Virgo",
-          libra: "Libra",
-          escorpio: "Escorpio",
-          sagitario: "Sagitario",
-          capricornio: "Capricornio",
-          acuario: "Acuario",
-          piscis: "Piscis",
-        };
-        const signo = map[answers?.[1]] || "de su signo";
-        return `Al hacer planes, tu hombre ${signo}…`;
-      },
+      type: "info-testimonials",
+      question: "¿Te preocupan los resultados?",
       subtitle:
-        "Elige lo que mejor describe cómo se comporta al planear con contigo.",
-      options: [
+        "Más de 45 132 personas han mejorado el estado de su piel gracias a la Yoga facial",
+      testimonials: [
         {
-          id: "entusiasta_propone",
-          icon: "🎉",
-          label: "Sugiere con entusiasmo cosas divertidas para hacer juntos",
-        },
-        {
-          id: "cancela_evita",
-          icon: "❌",
-          label: "A menudo cancela o evita planear",
-        },
-        {
-          id: "acepta_no_inicia",
-          icon: "🤝",
-          label: "Acepta lo que propones pero casi nunca inicia",
+          imageBefore: "/before-1.webp",
+          imageAfter: "/after-1.webp",
+          // opcionales:
+          avatar: "/avatar-maria.webp",
+          name: "María A.",
+          location: "CDMX",
+          text: "¡Comprueba cómo puede cambiar tu cara en tan solo unas semanas!",
         },
       ],
+      ctaLabel: "CONTINUAR",
     },
 
     {
       id: 9,
       type: "icons",
-      question: (answers) => {
-        const map = {
-          aries: "Aries",
-          tauro: "Tauro",
-          geminis: "Géminis",
-          cancer: "Cáncer",
-          leo: "Leo",
-          virgo: "Virgo",
-          libra: "Libra",
-          escorpio: "Escorpio",
-          sagitario: "Sagitario",
-          capricornio: "Capricornio",
-          acuario: "Acuario",
-          piscis: "Piscis",
-        };
-        const signo = map[answers?.[1]] || "de su signo";
-        return `Cuando están separados, tu hombre ${signo}…`;
-      },
-      subtitle:
-        "Elige lo que más se parece a su forma de mantenerse en contacto.",
+      question: "¿Cuántas horas duermes de media por la noche?",
+      subtitle: "Elige la opción que más te represente.",
       options: [
-        {
-          id: "casi_no_contacta",
-          icon: "🕳️",
-          label: "Casi nunca se comunica",
-        },
-        {
-          id: "memes_actualiza",
-          icon: "😂",
-          label: "Te envía memes, actualizaciones o pensamientos random",
-        },
-        {
-          id: "a_veces_inconsistente",
-          icon: "📱",
-          label: "A veces escribe, pero de forma inconsistente",
-        },
+        { id: "menos_6h", icon: "😴", label: "Menos de 6 horas" },
+        { id: "6_8h", icon: "💤", label: "6–8 horas" },
+        { id: "mas_8h", icon: "🛏️", label: "Más de 8 horas" },
       ],
     },
 
     {
       id: 10,
       type: "icons",
-      question: (answers) => {
-        const map = {
-          aries: "Aries",
-          tauro: "Tauro",
-          geminis: "Géminis",
-          cancer: "Cáncer",
-          leo: "Leo",
-          virgo: "Virgo",
-          libra: "Libra",
-          escorpio: "Escorpio",
-          sagitario: "Sagitario",
-          capricornio: "Capricornio",
-          acuario: "Acuario",
-          piscis: "Piscis",
-        };
-        const signo = map[answers?.[1]] || "de su signo";
-        return `En momentos románticos, tu hombre ${signo}…`;
-      },
-      subtitle:
-        "Elige lo que más describe su actitud cuando están en plan romántico.",
+      question: "¿Cómo calificarías tu nivel de estrés diario?",
+      subtitle: "Elige la opción que mejor te describa.",
       options: [
-        {
-          id: "inquieto_distante",
-          icon: "😶‍🌫️",
-          label: "Se muestra inquieto o algo distante",
-        },
-        {
-          id: "dulce_coqueto",
-          icon: "💞",
-          label: "Habla dulce, susurra cumplidos y coquetea sin parar",
-        },
-        {
-          id: "carinoso_poco_verbal",
-          icon: "🤍",
-          label: "Es cariñoso físicamente, pero no habla mucho",
-        },
+        { id: "estres_bajo", icon: "🪫", label: "Bajo(a)" },
+        { id: "estres_moderado", icon: "✊", label: "Moderado" },
+        { id: "estres_alto", icon: "🔋", label: "Alto(a)" },
       ],
     },
 
     {
       id: 11,
       type: "icons",
-      question: (answers) => {
-        const map = {
-          aries: "Aries",
-          tauro: "Tauro",
-          geminis: "Géminis",
-          cancer: "Cáncer",
-          leo: "Leo",
-          virgo: "Virgo",
-          libra: "Libra",
-          escorpio: "Escorpio",
-          sagitario: "Sagitario",
-          capricornio: "Capricornio",
-          acuario: "Acuario",
-          piscis: "Piscis",
-        };
-        const signo = map[answers?.[1]] || "de su signo";
-        return `Cuando compartes tus sueños, tu hombre ${signo}…`;
-      },
-      subtitle:
-        "Elige la opción que mejor describe cómo reacciona a tus metas e ideas.",
+      question: "¿Qué cantidad de agua bebes a diario?",
+      subtitle: "Elige la opción que más se acerque a tu hábito.",
       options: [
-        {
-          id: "curioso_entusiasmado",
-          icon: "✨",
-          label: "Se muestra curioso y entusiasmado con tus ideas",
-        },
-        {
-          id: "escucha_poco_aporta",
-          icon: "👂",
-          label: "Escucha pero aporta poco",
-        },
-        {
-          id: "desestima_distracto",
-          icon: "🙄",
-          label: "Actúa despectivo o distraído",
-        },
+        { id: "agua_1_2", icon: "💧", label: "1–2 vasos al día" },
+        { id: "agua_2_6", icon: "🥤", label: "2–6 vasos al día" },
+        { id: "agua_6_plus", icon: "🌊", label: "Más de 6 vasos" },
       ],
     },
+
     {
       id: 12,
       type: "icons",
-      question: (answers) => {
-        const map = {
-          aries: "Aries",
-          tauro: "Tauro",
-          geminis: "Géminis",
-          cancer: "Cáncer",
-          leo: "Leo",
-          virgo: "Virgo",
-          libra: "Libra",
-          escorpio: "Escorpio",
-          sagitario: "Sagitario",
-          capricornio: "Capricornio",
-          acuario: "Acuario",
-          piscis: "Piscis",
-        };
-        const signo = map[answers?.[1]] || "de su signo";
-        return `Si otro hombre coquetea contigo, tu hombre ${signo}…`;
-      },
-      subtitle: "Elige lo que más se parece a su reacción.",
+      question: "¿Fumas?",
+      subtitle: "Elige una opción",
       options: [
-        {
-          id: "ignora",
-          icon: "😐",
-          label: "No le importa o lo ignora",
-        },
-        {
-          id: "bromea_sin_reaccion",
-          icon: "😅",
-          label: "Lo toma a broma pero no reacciona fuerte",
-        },
-        {
-          id: "jugueton_compite",
-          icon: "🔥",
-          label: "Se pone juguetón y compite por tu atención",
-        },
+        { id: "fuma_si", icon: "🚬", label: "Sí" },
+        { id: "fuma_no", icon: "🚭", label: "No" },
       ],
     },
+
     {
       id: 13,
       type: "icons",
-      question: (answers) => {
-        const map = {
-          aries: "Aries",
-          tauro: "Tauro",
-          geminis: "Géminis",
-          cancer: "Cáncer",
-          leo: "Leo",
-          virgo: "Virgo",
-          libra: "Libra",
-          escorpio: "Escorpio",
-          sagitario: "Sagitario",
-          capricornio: "Capricornio",
-          acuario: "Acuario",
-          piscis: "Piscis",
-        };
-        const signo = map[answers?.[1]] || "de su signo";
-        return `Cuando tu hombre ${signo} demuestra amor, normalmente lo hace…`;
-      },
-      subtitle: "Elige lo que mejor describe cómo expresa su cariño.",
+      question: "¿Con qué frecuencia consumes alcohol?",
+      subtitle: "Elige la opción que más te represente.",
       options: [
+        { id: "alcohol_casi_diario", icon: "🍷", label: "Casi a diario" },
         {
-          id: "charla_mente_activa",
-          icon: "🧠",
-          label: "Hablando sin parar contigo y manteniendo tu mente estimulada",
+          id: "alcohol_pocas_veces_semana",
+          icon: "🍸",
+          label: "Unas cuantas veces a la semana",
         },
-        {
-          id: "pequenos_favores",
-          icon: "🎁",
-          label: "Haciendo pequeños favores aquí y allá",
-        },
-        {
-          id: "evita_intimidad_profunda",
-          icon: "🧊",
-          label: "Evitando la intimidad más profunda",
-        },
+        { id: "alcohol_varias_mes", icon: "🥂", label: "Varias veces al mes" },
+        { id: "alcohol_casi_nunca", icon: "🙅‍♀️", label: "Casi nunca" },
       ],
     },
+
     {
       id: 14,
       type: "icons",
-      question: "En las citas, él…",
-      subtitle: "Elige lo que más se parece a su comportamiento cuando salen.",
+      question: "¿Con qué frecuencia haces ejercicio?",
+      subtitle: "Elige la opción que más te represente.",
       options: [
+        { id: "ejercicio_diario", icon: "🚴", label: "A diario" },
         {
-          id: "distraido_aburrido",
-          icon: "😐",
-          label: "Parece distraído o aburrido",
+          id: "ejercicio_semana",
+          icon: "🤸",
+          label: "Unas cuantas veces a la semana",
         },
-        {
-          id: "disfruta_no_atento",
-          icon: "🙂",
-          label: "La pasa bien, pero no es muy atento",
-        },
-        {
-          id: "te_divierte_compromete",
-          icon: "😂",
-          label: "Se asegura de que te diviertas, te rías y estés involucrada",
-        },
+        { id: "ejercicio_mes", icon: "🗓️", label: "Varias veces al mes" },
+        { id: "ejercicio_casi_nunca", icon: "🙅‍♀️", label: "Casi nunca" },
       ],
     },
     {
       id: 15,
       type: "icons",
-      question: (answers) => {
-        const map = {
-          aries: "Aries",
-          tauro: "Tauro",
-          geminis: "Géminis",
-          cancer: "Cáncer",
-          leo: "Leo",
-          virgo: "Virgo",
-          libra: "Libra",
-          escorpio: "Escorpio",
-          sagitario: "Sagitario",
-          capricornio: "Capricornio",
-          acuario: "Acuario",
-          piscis: "Piscis",
-        };
-        const signo = map[answers?.[1]] || "de su signo";
-        return `Cuando tienes un logro, tu hombre ${signo}…`;
-      },
-      subtitle: "Elige cómo reacciona ante tus éxitos.",
+      question: "¿Usas protector solar de forma habitual?",
+      subtitle:
+        "Responde con sinceridad, nos ayuda a personalizar las recomendaciones.",
       options: [
-        {
-          id: "presume_celebra",
-          icon: "🏆",
-          label: "Presume de ti y celebra tus victorias",
-        },
-        {
-          id: "felicita_cambia_tema",
-          icon: "👏",
-          label: "Dice “felicidades”, pero enseguida cambia de tema",
-        },
-        {
-          id: "casi_no_reacciona",
-          icon: "😶",
-          label: "Casi no reacciona",
-        },
+        { id: "usa_bloqueador_si", icon: "👍", label: "Sí" },
+        { id: "usa_bloqueador_no", icon: "👎", label: "No" },
       ],
     },
 
     {
       id: 16,
       type: "icons",
-      question: "Cuando él dice “te amo”, es…",
-      subtitle: "Elige la opción que mejor encaja con su estilo.",
+      question: "¿Con qué frecuencia te limpias e hidratas la cara?",
+      subtitle: "Elige la opción que mejor te describa.",
       options: [
-        { id: "raro_o_nunca", icon: "🫥", label: "Raro o casi nunca lo dice" },
         {
-          id: "a_veces_inconstante",
-          icon: "⏳",
-          label: "A veces lo dice, pero no es consistente",
+          id: "cuidado_mas_de_una_vez_dia",
+          icon: "👌",
+          label: "Más de una vez al día",
         },
+        { id: "cuidado_una_vez_dia", icon: "🤞", label: "Una vez al día" },
         {
-          id: "jugueton_y_frecuente",
-          icon: "💘",
-          label:
-            "Juguetón, lo repite seguido y lo respalda con una conexión viva",
+          id: "cuidado_varias_semana",
+          icon: "✌️",
+          label: "Unas cuantas veces a la semana",
         },
+        { id: "cuidado_nunca", icon: "🙅", label: "Nunca" },
       ],
     },
 
     {
       id: 17,
       type: "icons",
-      question: "En general, su energía hacia ti se siente…",
-      subtitle: "Elige lo que mejor describe su vibra contigo.",
+      question: "¿Con qué frecuencia acudes a un especialista en cosmética?",
+      subtitle: "Elige la opción que más te represente.",
       options: [
+        { id: "derma_mensual", icon: "👌", label: "Una vez al mes o más" },
         {
-          id: "calida_inconsistente",
-          icon: "🌦️",
-          label: "Cálida pero inconsistente",
+          id: "derma_varios_meses",
+          icon: "✌️",
+          label: "Una vez cada varios meses",
         },
-        {
-          id: "distante_desinteres",
-          icon: "🪹",
-          label: "Distante o desinteresado",
-        },
-        {
-          id: "emocionado_curioso",
-          icon: "⚡",
-          label: "Emocionado, curioso y mentalmente involucrado",
-        },
+        { id: "derma_anual", icon: "🤏", label: "Una vez al año" },
+        { id: "derma_nunca", icon: "🙅", label: "Nunca" },
       ],
     },
+
     {
       id: 18,
-      type: "input",
-      question: "¿Cómo te llamas?",
-      placeholder: "Escribe tu nombre...",
-      helperText: "Lo usaremos para personalizar tu resultado y tu video-análisis.",
+      type: "icons",
+      question: "¿Cómo describirías tu dieta?",
+      subtitle: "Elige la opción que mejor te describa.",
+      options: [
+        { id: "dieta_equilibrada", icon: "⚖️", label: "Equilibrada" },
+        {
+          id: "dieta_procesados",
+          icon: "🍔",
+          label: "Alto contenido de alimentos procesados",
+        },
+        { id: "dieta_veg", icon: "🥦", label: "Vegetariana o vegana" },
+        {
+          id: "dieta_proteinas",
+          icon: "🥩",
+          label: "Alto contenido de proteínas",
+        },
+        { id: "dieta_inconsistente", icon: "🧪", label: "Inconsistente" },
+        { id: "dieta_otro", icon: "🧋", label: "Otro(a)" },
+      ],
     },
+
     {
       id: 19,
-      type: "analyzing",
-      headline: (answers = {}) => {
-        const raw = (answers[18] || "").toString().trim();
-        const name = raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : "Tú";
-        return `${name}, estamos calculando su <span class='text-[var(--color-primary)] underline'>Nivel de Amor por ti</span>…`;
-      },
-      subheadline: (answers = {}) => {
-        const map = {
-          aries: "Aries",
-          tauro: "Tauro",
-          geminis: "Géminis",
-          cancer: "Cáncer",
-          leo: "Leo",
-          virgo: "Virgo",
-          libra: "Libra",
-          escorpio: "Escorpio",
-          sagitario: "Sagitario",
-          capricornio: "Capricornio",
-          acuario: "Acuario",
-          piscis: "Piscis",
-          taurus: "Tauro",
-          gemini: "Géminis",
-          scorpio: "Escorpio",
-          sagittarius: "Sagitario",
-          capricorn: "Capricornio",
-          aquarius: "Acuario",
-          pisces: "Piscis",
-        };
-        const hisSign = map[answers?.[1]] || "su signo";
-        const raw = (answers[18] || "").toString().trim();
-        const name = raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : "ti";
-        return `Estimando <strong>cuánto te ama</strong> tu hombre ${hisSign}: señales de chat, iniciativa, conexión mental y estilo romántico. Ajustando <strong>el plan personalizado</strong> para elevar su amor por ti hoy.`;
-      },
-      durationMs: 5200,
-      testimonials: [
+      type: "icons",
+      question:
+        "¿Hay alguna molestia facial que notes de forma recurrente, como apretar la mandíbula, rechinar los dientes o dolores de cabeza frecuentes?",
+      subtitle: "Elige una opción",
+      options: [
+        { id: "molestia_si", icon: "👍", label: "Sí" },
+        { id: "molestia_no", icon: "👎", label: "No" },
+        { id: "molestia_no_lo_se", icon: "🤷", label: "No lo sé" },
+      ],
+    },
+
+    {
+      id: 20,
+      type: "icons",
+      question:
+        "¿Cuántas horas al día pasas delante de una pantalla (ordenador, teléfono, tableta, etc.)?",
+      subtitle: "Elige una opción",
+      options: [
+        { id: "pantalla_-2h", icon: "⏱️", label: "Menos de 2 horas" },
+        { id: "pantalla_2_5h", icon: "🕑", label: "2–5 horas" },
+        { id: "pantalla_5_8h", icon: "🕔", label: "5–8 horas" },
+        { id: "pantalla_8plus", icon: "⌛", label: "Más de 8 horas" },
+      ],
+    },
+
+    {
+      id: 21,
+      type: "icons",
+      question: "¿Con qué frecuencia notas tensión o malestar facial?",
+      subtitle: "Elige una opción",
+      options: [
+        { id: "tension_menudo", icon: "😫", label: "A menudo" },
+        { id: "tension_a_veces", icon: "😬", label: "A veces" },
+        { id: "tension_casi_nunca", icon: "😐", label: "Casi nunca" },
+        { id: "tension_nunca", icon: "🙅", label: "Nunca" },
+      ],
+    },
+
+    {
+      id: 22,
+      type: "input",
+      question: "¿Cómo te llamas?",
+      placeholder: "Nombre",
+      // helperText: "Solo letras y espacios.",
+      validation: { kind: "name", maxLen: 40 },
+    },
+
+    {
+      id: 23,
+      type: "input",
+      question: "¿Cuál es tu edad?",
+      placeholder: "-- años",
+      helperText: "Introduce tu edad real en años.",
+      validation: { kind: "number", min: 16, max: 99 },
+    },
+
+    {
+      id: 24,
+      type: "plan-ready",
+      // puedes opcionalmente personalizar panel derecho desde aquí
+      features: [
+        { icon: "💧", title: "Hidratación facial", value: "Normal" },
+        { icon: "👩‍⚕️", title: "Perfección del rostro", value: "Clara" },
+        { icon: "🧬", title: "Elasticidad de la piel", value: "Reducida" },
+        { icon: "⚡", title: "Tensión facial", value: "Alto(a)" },
+        { icon: "✨", title: "Luminosidad de la piel", value: "Aburrida" },
+        { icon: "💪", title: "Tono muscular de la cara", value: "Débil" },
+      ],
+      photo: "/after-1.webp",
+      ctaLabel: "CONTINUAR",
+    },
+    
+    {
+      id: 25,
+      type: "icons",
+      question: "¿Cuánto tiempo pretendes dedicarle a Face Yoga cada día?",
+      subtitle: "Elige una opción",
+      options: [
+        { id: "tiempo_-5", icon: "🤏", label: "Menos de 5 minutos" },
+        { id: "tiempo_5_10", icon: "✌️", label: "5–10 minutos" },
+        { id: "tiempo_10_plus", icon: "🙌", label: "Más de 10 minutos" },
+      ],
+    },
+
+    {
+      id: 26,
+      type: "checkboxes",
+      question:
+        "¿Cuáles son los objetivos principales que persigues y por los que quieres practicar Face Yoga?",
+      subtitle: "Selecciona todas las opciones que correspondan",
+      options: [
         {
-          avatar: "/testi-paola.webp",
-          name: "Paola Rivera",
-          handle: "@pao.rivera",
-          rating: 5,
-          text: "soy libra y él aries. probé 3 frases del reporte y... literal me escribió en la noche para vernos. cero dramas, pura chispa 🔥",
+          id: "objetivo_apariencia",
+          icon: "👑",
+          label: "Mejorar la apariencia de la piel",
+        },
+        { id: "objetivo_arrugas", icon: "👱‍♀️", label: "Reducir las arrugas" },
+        {
+          id: "objetivo_parpados",
+          icon: "💁‍♀️",
+          label: "Decir adiós a los párpados caídos",
+        },
+        { id: "objetivo_papada", icon: "👵", label: "Eliminar la papada" },
+        { id: "objetivo_joven", icon: "🧒", label: "Lucir más joven" },
+        { id: "objetivo_todo", icon: "☝️", label: "Todo lo anterior" },
+      ],
+    },
+
+    {
+      id: 27,
+      type: "icons",
+      question:
+        "Una vez que consigas tener la piel perfecta con Face Yoga, ¿cómo crees que te vas a ver?",
+      subtitle: "Elige la opción que más te represente.",
+      options: [
+        { id: "orgulloso", icon: "👍", label: "Estar orgulloso de mí mismo" },
+        { id: "sexy", icon: "🥰", label: "Sentirme más sexy" },
+        { id: "seguro", icon: "👑", label: "Más seguro" },
+        { id: "todo_anterior", icon: "☝️", label: "Todo lo anterior" },
+      ],
+    },
+
+    {
+      id: 28,
+      type: "icons",
+      question: "¿Cuál sería tu recompensa tras alcanzar el objetivo?",
+      subtitle: "Elige la opción que más te motive.",
+      options: [
+        { id: "recompensa_ropa", icon: "👗", label: "Comprar ropa nueva" },
+        { id: "recompensa_fotos", icon: "📷", label: "Tomar más fotos" },
+        {
+          id: "recompensa_viaje",
+          icon: "✈️",
+          label: "Viajar a un lugar nuevo",
         },
         {
-          avatar: "/testi-daniela.webp",
-          name: "Daniela Gómez",
-          handle: "@danygomez",
-          rating: 5,
-          text: "con un géminis era puro “sí/no”. usé las frases tal cual y empezó a mandarme memes y a proponer planes. no sé cómo, pero funcionó jajaja",
+          id: "recompensa_amigos",
+          icon: "🥂",
+          label: "Pasar un rato divertido con amigos",
         },
         {
-          avatar: "/testi-alejandra.webp",
-          name: "Alejandra Torres",
-          handle: "@ale.torres",
-          rating: 5,
-          text: "él es escorpio. apliqué las de “enganche mental” y al día siguiente me habló (tempranísimo). el finde me presentó con sus amigos 😳",
+          id: "recompensa_dia_personal",
+          icon: "😎",
+          label: "Tomarse un día personal",
         },
+        { id: "recompensa_otro", icon: "🎁", label: "Otro(a)" },
       ],
     },
   ],
