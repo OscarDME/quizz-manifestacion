@@ -136,7 +136,7 @@ export default function ResultPage({ answers, onCTA }) {
       const threshold = Math.max(0, duration - CTA_SECONDS_BEFORE_END);
       const progress = duration > 0 ? current / duration : 0;
 
-      if (current >= threshold || progress >= 0.85) {
+      if (current >= threshold || progress >= 0.94) {
         window.clearInterval(pollRef.current);
         pollRef.current = null;
         revealOffer();
