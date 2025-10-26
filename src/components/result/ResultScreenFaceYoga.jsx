@@ -1,4 +1,4 @@
-"use client"; 
+"use client";
 
 import React, { useMemo } from "react";
 
@@ -32,6 +32,52 @@ function buildPromoCode(nameFromAnswers) {
   const yy = String(now.getFullYear()).slice(-2);
 
   return `${nice}_${mon}${yy}`;
+}
+
+/** ⭐️ Componente de estrellas (4.5 por defecto) */
+function Stars({ value = 4.5, size = 14 }) {
+  // Dibuja 5 estrellas; llena completas, media o vacías según 'value'
+  const stars = [1, 2, 3, 4, 5].map((i) => {
+    const diff = value - i + 1;
+    const state = diff >= 1 ? "full" : diff >= 0.5 ? "half" : "empty";
+    const id = `half-${i}`;
+    return (
+      <svg
+        key={i}
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        className="inline-block"
+        aria-hidden
+      >
+        {state === "half" && (
+          <defs>
+            <linearGradient id={id} x1="0" x2="1" y1="0" y2="0">
+              <stop offset="50%" stopColor="currentColor" />
+              <stop offset="50%" stopColor="transparent" />
+            </linearGradient>
+          </defs>
+        )}
+        <path
+          d="M12 2l2.9 5.88 6.5.95-4.7 4.58 1.11 6.49L12 17.77 6.19 19.9 7.3 13.4 2.6 8.83l6.5-.95L12 2z"
+          fill={
+            state === "full"
+              ? "currentColor"
+              : state === "half"
+              ? `url(#${id})`
+              : "none"
+          }
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  });
+
+  return (
+    <span className="inline-flex items-center text-emerald-700">{stars}</span>
+  );
 }
 
 /**
@@ -76,7 +122,10 @@ export default function ResultScreenFaceYoga({
             !
           </span>
           <p className="text-sm md:text-base font-extrabold tracking-tight text-center">
-            ¡Apúrate! <span className="underline decoration-white/60">Solo quedan 3 lugares disponibles</span>
+            ¡Apúrate!{" "}
+            <span className="underline decoration-white/60">
+              Solo quedan 3 lugares disponibles
+            </span>
           </p>
         </div>
       </div>
@@ -91,10 +140,10 @@ export default function ResultScreenFaceYoga({
         />
       </div>
 
-      {/* Badges de rating */}
+      {/* Badges de rating con 4.5 estrellas */}
       <div className="mt-3 flex items-center gap-2 text-[13px]">
-        <span className="inline-flex items-center gap-1 px-2 py-[2px] rounded-md bg-emerald-100 text-emerald-700 font-semibold">
-          ★★★★☆
+        <span className="inline-flex items-center gap-2 px-2 py-[2px] rounded-md bg-emerald-100 text-emerald-700 font-semibold">
+          <Stars value={4.5} size={14} />
         </span>
         <span className="text-gray-700">
           Puntuado con <strong>4,8/5</strong> por <strong>1000&apos;s</strong> de
@@ -104,7 +153,7 @@ export default function ResultScreenFaceYoga({
 
       {/* Título principal */}
       <h1 className="mt-3 text-center text-3xl md:text-4xl font-extrabold tracking-tight">
-        Tu plan personal de <span className="text-emerald-700">Face Yoga</span>{" "}
+        Tu plan personalizado de <span className="text-emerald-700">Face Yoga</span>{" "}
         está listo
       </h1>
 
@@ -114,8 +163,7 @@ export default function ResultScreenFaceYoga({
           ¡{name}, aprende el <strong>secreto que usan los famosos</strong>!
           Nuestras técnicas de Face Yoga eliminan las{" "}
           <strong>arrugas</strong>, la <strong>papada</strong> y te ayudan a{" "}
-          <strong>parecer más joven</strong> en solo{" "}
-          <strong>28 días</strong>.
+          <strong>parecer más joven</strong> en solo <strong>28 días</strong>.
         </p>
       </div>
 
@@ -135,7 +183,6 @@ export default function ResultScreenFaceYoga({
               <div className="w-full rounded-xl border border-emerald-200 bg-white px-4 py-3 text-center font-mono text-[15px] tracking-wide">
                 {promo}
               </div>
-              {/* Sin expiración por ahora */}
               {/* <p className="mt-2 text-xs text-gray-500">Expira en: 07:09</p> */}
             </div>
           </div>

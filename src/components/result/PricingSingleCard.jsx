@@ -58,6 +58,28 @@ export default function PricingSingleCard({
           </p>
         </div>
       </div>
+
+      {/* ===== Tarjeta de Garantía 30 días (debajo del pricing) ===== */}
+      <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50/80 shadow-sm p-4 mb-6">
+        <div className="flex items-start gap-3">
+          <img
+            src="/garantia-30d.webp"
+            alt="Sello de garantía de 30 días"
+            className="h-12 w-12 object-contain select-none"
+            draggable={false}
+            loading="lazy"
+          />
+          <div className="flex-1">
+            <h4 className="font-extrabold text-emerald-800 text-base">
+              Garantía incondicional de 30 días
+            </h4>
+            <p className="text-[14px] leading-6 text-emerald-900/90">
+              Pruébalo sin riesgo. Si en los primeros 30 días no ves el valor o simplemente no es para ti, te devolvemos el 100% de tu inversión —{" "}
+              <span className="font-semibold">sin preguntas</span>.
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

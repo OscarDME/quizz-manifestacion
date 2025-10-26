@@ -105,12 +105,6 @@ export default function ResultSavingsBreakdown({
           </li>
         </ul>
       </div>
-
-      <p className="mt-3 text-center text-xs text-gray-500 leading-relaxed">
-        *Valores de referencia del mercado para contenidos y utilidades similares.
-        No inflamos el cálculo con extras intangibles. El soporte 24/7 es de
-        valor inestimable. Pago único · Acceso inmediato · Sin membresías.
-      </p>
     </section>
   );
 }
