@@ -96,7 +96,7 @@ export default function QuizPage() {
     console.log("Respuestas del usuario:", answers);
   };
 
-  const canBack = step > 0;
+  const canBack = step > 0 && step < totalQuestions;
 
   return (
     <QuizLayout progress={progress} onBack={handleBack} canBack={canBack}>

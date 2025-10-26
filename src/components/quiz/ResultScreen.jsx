@@ -1,179 +1,280 @@
-// components/quiz/ResultWithFinalVSL.jsx (AHORA SIN VSL)
+// app/(tu-ruta)/ResultPage.jsx  (o donde lo estés usando)
 "use client";
 
-import { useMemo } from "react"; // Quitamos useEffect, useRef, useState
-// import Head from "next/head"; // Quitamos Head
-// import Script from "next/script"; // Quitamos Script
-import { quizContent } from "@/data/quizContent";
+import { useEffect, useRef, useState } from "react";
+import Head from "next/head";
+import Script from "next/script";
 
-// Secciones necesarias
-import HeaderScore from "@/components/result/HeaderScore";
-import PostVSLSales from "@/components/result/PostVSLSales"; // 👈 Oferta
-
-// ============================
-// ⚙️ Config Eliminada (ya no hay VSL)
-// ============================
-// const PLAYER_ID = ...
-// const ORG_ID = ...
-// const CTA_SECONDS_BEFORE_END = ...
-// const TOTAL_DURATION_SECONDS_FALLBACK = ...
-
-// ============================
-// 🧮 Tabla de score (se mantiene igual)
-// ============================
-const SCORE_TABLE = {
-  3: { ligero: 50, largo: 100, corto: 0 },
-  4: { ignora: 0, tarde: 50, rapido: 100 },
-  5: { curioso: 100, escucha: 50, aburrido: 0 },
-  6: { evita: 0, logico: 50, aligera: 100 },
-  7: { lleva_pero_poco: 50, presenta_orgullo: 100, distante_coquetea: 0 },
-  8: { entusiasta_propone: 100, cancela_evita: 0, acepta_no_inicia: 50 },
-  9: { casi_no_contacta: 0, memes_actualiza: 100, a_veces_inconsistente: 50 },
-  10: { inquieto_distante: 0, dulce_coqueto: 100, carinoso_poco_verbal: 50 },
-  11: {
-    curioso_entusiasmado: 100,
-    escucha_poco_aporta: 50,
-    desestima_distracto: 0,
-  },
-  12: { ignora: 0, bromea_sin_reaccion: 50, jugueton_compite: 100 },
-  13: {
-    charla_mente_activa: 100,
-    pequenos_favores: 50,
-    evita_intimidad_profunda: 0,
-  },
-  14: {
-    distraido_aburrido: 0,
-    disfruta_no_atento: 50,
-    te_divierte_compromete: 100,
-  },
-  15: { presume_celebra: 100, felicita_cambia_tema: 50, casi_no_reacciona: 0 },
-  16: { raro_o_nunca: 0, a_veces_inconstante: 50, jugueton_y_frecuente: 100 },
-  17: {
-    calida_inconsistente: 50,
-    distante_desinteres: 0,
-    emocionado_curioso: 100,
-  },
-};
-
-function computeLoveScore(answers = {}) {
-  let total = 0;
-  let count = 0;
-  for (const qidStr of Object.keys(SCORE_TABLE)) {
-    const qid = Number(qidStr);
-    const val = answers?.[qid];
-    if (!val) continue;
-    const s = SCORE_TABLE[qid][val];
-    if (typeof s === "number") {
-      total += s;
-      count += 1;
-    }
-  }
-  if (count === 0) return 0;
-  return Number((total / count).toFixed(2));
-}
-
-const SIGN_MAP_ES = {
-  aries: "Aries",
-  tauro: "Tauro",
-  geminis: "Géminis",
-  cancer: "Cáncer",
-  leo: "Leo",
-  virgo: "Virgo",
-  libra: "Libra",
-  escorpio: "Escorpio",
-  sagitario: "Sagitario",
-  capricornio: "Capricornio",
-  acuario: "Acuario",
-  piscis: "Piscis",
-  taurus: "Tauro",
-  gemini: "Géminis",
-  scorpio: "Escorpio",
-  sagittarius: "Sagitario",
-  capricorn: "Capricornio",
-  aquarius: "Acuario",
-  pisces: "Piscis",
-};
+// === Tus secciones (exactamente las que ya tienes) ===
+import ResultScreenFaceYoga from "@/components/result/ResultScreenFaceYoga";
+import PricingSingleCard from "@/components/result/PricingSingleCard";
+import ResultInfoBlock from "@/components/result/ResultInfoBlock";
+import ResultProgramIncludes from "@/components/result/ResultProgramIncludes";
+import PressQuote from "@/components/result/PressQuote";
+import ResultReviewsImages from "@/components/result/ResultReviewsImages";
+import ResultVideoTestimonial from "@/components/result/ResultVideoTestimonial";
+import ResultSavingsBreakdown from "@/components/result/ResultSavingsBreakdown";
+import ResultSocialProofImages from "@/components/result/ResultSocialProofImages";
+import ResultFAQ from "@/components/result/ResultFAQ";
+import ResultFinalHero from "@/components/result/ResultFinalHero";
 
 // ============================
-// 🚀 Componente principal (AHORA SIN VSL)
+// ⚙️ Config del player FINAL
 // ============================
-export default function ResultScreen({
-  answers = {},
-  score, // opcional; si no viene calculamos
-  name: nameProp, // opcional; si no viene lo sacamos de answers[18]
-  hisSign: hisSignProp, // opcional; si no viene de answers[1]
-  onCTA,
-}) {
-  // Nombre y signo (se mantiene igual)
-  const rawName = (answers[18] || "").toString().trim();
-  const computedName = rawName
-    ? rawName.charAt(0).toUpperCase() + rawName.slice(1)
-    : "¡Listo!";
-  const name = nameProp || computedName;
+const CTA_SECONDS_BEFORE_END = 495; // 👈 MOSTRAR 30s antes del final
+const PLAYER_ID = "68fad246bdf9abb2347cc420";
+const ORG_ID = "4119275a-6ad6-447a-8fd0-9a572ae17961";
+const STORAGE_KEY = `${PLAYER_ID}-resume`;
+const TOTAL_DURATION_SECONDS_FALLBACK = 500; // fallback razonable si el player no da duración
 
-  const signId = answers?.[1];
-  const computedSign = SIGN_MAP_ES[signId] || "su signo";
-  const hisSign = hisSignProp || computedSign;
+export default function ResultPage({ answers, onCTA }) {
+  const [showOffer, setShowOffer] = useState(false);
+  const pollRef = useRef(null);
+  const playerRef = useRef(null);
+  const endedHookedRef = useRef(false);
+  const offerRef = useRef(null);
 
-  // Score base y cálculo de display (se mantiene igual)
-  const safeScore = useMemo(() => {
-    if (typeof score === "number" && Number.isFinite(score)) return score;
-    try {
-      const ls = parseFloat(localStorage.getItem("quiz_love_score") || "NaN");
-      if (Number.isFinite(ls)) return ls;
-    } catch {}
-    return computeLoveScore(answers);
-  }, [score, answers]);
+  // ————— helpers (idénticos al método que ya usas) —————
+  const pickActivePlayer = () => {
+    const sp = typeof window !== "undefined" ? window.smartplayer : undefined;
+    const instances = sp?.instances ?? [];
+    if (!instances.length) return null;
 
-  const DISPLAY_MIN = 32;
-  const DISPLAY_MAX = 42;
-  const displayScore = useMemo(() => {
-    const base = Number.isFinite(safeScore)
-      ? Math.min(100, Math.max(0, safeScore))
-      : 0;
-    const mapped = DISPLAY_MIN + (base / 100) * (DISPLAY_MAX - DISPLAY_MIN);
-    return Number(mapped.toFixed(2));
-  }, [safeScore]);
+    // Por id exacto y conectado al DOM
+    const byId = instances.find(
+      (p) =>
+        p?.element?.id === `vid-${PLAYER_ID}` &&
+        p?.element &&
+        document.contains(p.element)
+    );
+    if (byId) return byId;
 
-  const scoreStr = useMemo(() => `${displayScore.toFixed(2)}%`, [displayScore]);
+    // Cualquiera conectado (preferimos el más reciente)
+    const connected = instances.filter(
+      (p) => p?.element && document.contains(p.element)
+    );
+    if (connected.length) return connected[connected.length - 1];
 
-  // --- Lógica VSL eliminada ---
-  // const [showOffer, setShowOffer] = useState(false);
-  // const pollRef = useRef(null);
-  // ... etc ...
-
-  const handleCTA = () => {
-    if (typeof onCTA === "function") onCTA();
+    return instances[instances.length - 1] ?? null;
   };
 
-  // Data de venta (se mantiene, la usa PostVSLSales)
-  // const salesData = quizContent?.result || {}; // Ya no se necesita aquí
+  const readFromShadowVideo = () => {
+    try {
+      const host = document.getElementById(`vid-${PLAYER_ID}`);
+      const video = host?.shadowRoot?.querySelector("video");
+      if (!video) return null;
+
+      // hook al ended una sola vez
+      if (!endedHookedRef.current) {
+        video.addEventListener("ended", () => revealOffer(), { once: true });
+        endedHookedRef.current = true;
+      }
+
+      return {
+        current: Number(video.currentTime || 0),
+        duration: Number(video.duration || 0),
+      };
+    } catch {
+      return null;
+    }
+  };
+
+  const getTimes = (player) => {
+    const current = Number(
+      player?.video?.currentTime ??
+        (typeof player?.getCurrentTime === "function"
+          ? player.getCurrentTime()
+          : 0) ??
+        0
+    );
+    const duration = Number(
+      player?.video?.duration ??
+        player?.duration ??
+        (typeof player?.getDuration === "function"
+          ? player.getDuration()
+          : 0) ??
+        0
+    );
+    return { current, duration };
+  };
+
+  const revealOffer = () => {
+    setShowOffer(true);
+    setTimeout(() => {
+      offerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 120);
+  };
+
+  const startWatchdog = () => {
+    if (pollRef.current) return;
+
+    pollRef.current = window.setInterval(() => {
+      const player = playerRef.current || pickActivePlayer();
+      if (player && !playerRef.current) playerRef.current = player;
+
+      let current = 0,
+        duration = 0;
+
+      if (player) {
+        const t = getTimes(player);
+        current = t.current || 0;
+        duration = t.duration || 0;
+      }
+
+      if (!duration || !current) {
+        const t2 = readFromShadowVideo();
+        if (t2) {
+          current = t2.current || current;
+          duration = t2.duration || duration;
+        }
+      }
+
+      if (!duration || !Number.isFinite(duration) || duration <= 0) {
+        duration = TOTAL_DURATION_SECONDS_FALLBACK;
+      }
+
+      const threshold = Math.max(0, duration - CTA_SECONDS_BEFORE_END);
+      const progress = duration > 0 ? current / duration : 0;
+
+      if (current >= threshold || progress >= 0.85) {
+        window.clearInterval(pollRef.current);
+        pollRef.current = null;
+        revealOffer();
+      }
+    }, 500);
+  };
+
+  useEffect(() => {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {}
+    setShowOffer(false);
+
+    if (typeof window !== "undefined" && window.smartplayer?.instances) {
+      startWatchdog();
+    }
+
+    return () => {
+      if (pollRef.current) {
+        window.clearInterval(pollRef.current);
+        pollRef.current = null;
+      }
+      playerRef.current = null;
+      endedHookedRef.current = false;
+    };
+  }, []);
+
+  const handleScriptLoad = () => startWatchdog();
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* --- Preloads VSL eliminados --- */}
-      {/* <Head> ... </Head> */}
+    <div className="bg-white">
+      {/* === Preloads oficiales del player que pasaste === */}
+      <Head>
+        <link
+          rel="preload"
+          href={`https://scripts.converteai.net/${ORG_ID}/players/${PLAYER_ID}/v4/player.js`}
+          as="script"
+        />
+        <link
+          rel="preload"
+          href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js"
+          as="script"
+        />
+        <link
+          rel="dns-prefetch"
+          href="https://cdn.converteai.net"
+        />
+        <link
+          rel="dns-prefetch"
+          href="https://scripts.converteai.net"
+        />
+        <link
+          rel="dns-prefetch"
+          href="https://images.converteai.net"
+        />
+        <link
+          rel="dns-prefetch"
+          href="https://api.vturb.com.br"
+        />
+      </Head>
+        {/* === COPY arriba del VSL (lo que pediste) === */}
+      <div className="px-4 pt-0 text-center max-w-2xl mx-auto">
+        <h1 className="text-2xl md:text-3xl font-extrabold leading-tight">
+          ¡Casi llegamos! Mira este video:
+        </h1>
+        <p className="text-gray-700 mt-2 md:text-lg">
+          <strong>Mira el video para liberar tu plan personalizado.</strong>
+        </p>
+      </div>
 
-      <div className="max-w-3xl mx-auto px-3 pt-0 pb-14">
-        {/* 1) Encabezado con score */}
-        <HeaderScore name={name} hisSign={hisSign} scoreStr={scoreStr} />
-
-        {/* --- Player VSL eliminado --- */}
-        {/* <div className="my-6"> ... </div> */}
-        {/* <Script ... /> */}
-
-        {/* 2) Oferta completa (AHORA SIEMPRE VISIBLE) */}
-        {/* Ya no necesitamos `showOffer` ni `offerRef` */}
-        <div className="mt-8"> {/* Ajusta margen si es necesario */}
-          <PostVSLSales
-            onCTA={handleCTA}
-            priceUSD={9.9}
-            regularUSD={47} // 👈 precio de antes
-            productImageSrc="/product-mockup.png" // opcional
+      {/* === Player VSL === */}
+      <div className="text-center flex flex-col items-center justify-start px-2 pt-6">
+        <div className="w-full max-w-md mb-6">
+          <vturb-smartplayer
+            id={`vid-${PLAYER_ID}`}
+            style={{
+              display: "block",
+              margin: "0 auto",
+              width: "100%",
+              maxWidth: "400px",
+            }}
           />
         </div>
 
+        <Script
+          src={`https://scripts.converteai.net/${ORG_ID}/players/${PLAYER_ID}/v4/player.js`}
+          strategy="afterInteractive"
+          onLoad={handleScriptLoad}
+        />
       </div>
+
+      {/* === Contenido de Result: se muestra 30s antes de acabar === */}
+      {showOffer && (
+        <div ref={offerRef}>
+          <ResultScreenFaceYoga
+            answers={answers}
+            heroImageSrc="/result-hero-faceyoga.webp"
+          />
+
+          <PricingSingleCard onCTA={onCTA} />
+
+          <ResultInfoBlock onCTA={onCTA} />
+
+          <ResultProgramIncludes />
+
+          <PressQuote />
+
+          <ResultReviewsImages
+            images={[
+              "/reviews-1.webp",
+              "/reviews-2.webp",
+              "/reviews-3.webp",
+              "/reviews-4.webp",
+            ]}
+          />
+
+          <ResultVideoTestimonial
+            videoSrc="/videos/testimonial-ana.mp4"
+            poster="/thumbs/testimonial-ana.webp"
+            starsSrc="/trustpilot-5stars.webp"
+            ctaLabel="OBTENER MI PLAN 👉"
+          />
+
+          <ResultSavingsBreakdown todayUSD={9.9} />
+
+          <ResultSocialProofImages
+            images={[
+              { src: "/images/social/fb-1.webp", alt: "Post de Facebook 1" },
+              { src: "/images/social/fb-2.webp", alt: "Post de Facebook 2" },
+              { src: "/images/social/fb-3.webp", alt: "Post de Facebook 3" },
+            ]}
+          />
+
+          <ResultFAQ />
+
+          <ResultFinalHero />
+        </div>
+      )}
     </div>
   );
 }

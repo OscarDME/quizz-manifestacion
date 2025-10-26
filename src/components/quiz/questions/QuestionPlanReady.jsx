@@ -3,9 +3,9 @@ import React from "react";
 
 export function QuestionPlanReady({
   name = "Tú",
-  age,                     // ← la edad real (id 23) llega por props
-  features = [],           // ← lista de métricas del panel derecho
-  photo,                   // ← imagen del rostro
+  age, // ← la edad real (id 23) llega por props
+  features = [], // ← lista de métricas del panel derecho
+  photo, // ← imagen del rostro
   ctaLabel = "CONTINUAR",
   onSelect,
 }) {
@@ -14,7 +14,7 @@ export function QuestionPlanReady({
   const skinAge = Number.isFinite(nAge) ? nAge + 8 : null;
 
   return (
-<div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6">
       {/* Columna izquierda: perfil/edad de la piel */}
       <div className="bg-white rounded-2xl p-4 shadow-sm">
         {/* Nombre en rojo */}
@@ -83,44 +83,70 @@ export function QuestionPlanReady({
       </div>
 
       {/* Columna derecha: métricas + foto + CTA */}
-      <div className="bg-white rounded-2xl p-4 shadow-sm flex flex-col">
-        {/* Lista de “features” */}
-        <div className="flex-1 space-y-3">
-          {(features?.length ? features : [
-            { icon: "💧", title: "Hidratación facial", value: "Normal" },
-            { icon: "👩‍⚕️", title: "Perfección del rostro", value: "Clara" },
-            { icon: "🧬", title: "Elasticidad de la piel", value: "Reducida" },
-            { icon: "⚡", title: "Tensión facial", value: "Alto(a)" },
-            { icon: "✨", title: "Luminosidad de la piel", value: "Aburrida" },
-            { icon: "💪", title: "Tono muscular de la cara", value: "Débil" },
-          ]).map((f, i) => (
-            <div key={i} className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-lg bg-rose-100 flex items-center justify-center text-lg">
-                {f.icon}
+      <div className="bg-white rounded-2xl p-4 shadow-sm">
+        {/* 🔹 SIEMPRE dos columnas (móvil y desktop) */}
+        <div className="grid grid-cols-2 gap-4 items-start">
+          {/* Lista de “features” (izquierda) */}
+          <div className="space-y-3">
+            {(features?.length
+              ? features
+              : [
+                  { icon: "💧", title: "Hidratación facial", value: "Normal" },
+                  {
+                    icon: "👩‍⚕️",
+                    title: "Perfección del rostro",
+                    value: "Clara",
+                  },
+                  {
+                    icon: "🧬",
+                    title: "Elasticidad de la piel",
+                    value: "Reducida",
+                  },
+                  { icon: "⚡", title: "Tensión facial", value: "Alto(a)" },
+                  {
+                    icon: "✨",
+                    title: "Luminosidad de la piel",
+                    value: "Aburrida",
+                  },
+                  {
+                    icon: "💪",
+                    title: "Tono muscular de la cara",
+                    value: "Débil",
+                  },
+                ]
+            ).map((f, i) => (
+              <div key={i} className="flex items-start gap-3">
+                <div className="w-8 h-8 rounded-lg bg-rose-100 flex items-center justify-center text-lg">
+                  {f.icon}
+                </div>
+                <div>
+                  <p className="text-[13px] font-bold text-gray-800">
+                    {f.title}
+                  </p>
+                  <p className="text-[12px] text-gray-600">{f.value}</p>
+                </div>
               </div>
-              <div>
-                <p className="text-[13px] font-bold text-gray-800">{f.title}</p>
-                <p className="text-[12px] text-gray-600">{f.value}</p>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
 
-          {/* Foto */}
-          {photo && (
-            <img
-              src={photo}
-              alt="rostro"
-              className="mt-2 w-full rounded-lg object-cover"
-            />
-          )}
+          {/* Foto (derecha) */}
+          <div className="w-full">
+            {photo && (
+              <img
+                src={photo}
+                alt="rostro"
+                className="w-full h-full object-cover rounded-lg"
+              />
+            )}
+          </div>
         </div>
 
         {/* CTA */}
         <button
           onClick={() => onSelect()}
           className="mt-4 w-full py-3 rounded-full font-semibold text-white
-                     bg-[var(--color-primary)] hover:opacity-95 active:scale-[0.98]
-                     transition-all"
+               bg-[var(--color-primary)] hover:opacity-95 active:scale-[0.98]
+               transition-all"
         >
           {ctaLabel}
         </button>

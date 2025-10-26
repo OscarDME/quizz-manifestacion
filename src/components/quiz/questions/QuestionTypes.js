@@ -15,6 +15,7 @@ import { QuestionAnalyzing } from "./QuestionAnalyzing";
 import { QuestionGoalGraph } from "./QuestionGoalGraph";
 import { QuestionAnalyzingAlt } from "./QuestionAnalyzingAlt";
 import { QuestionPlanReady } from "./QuestionPlanReady";
+import { QuestionPredictionCarousel } from "./QuestionPredictionCarousel";
 import { ResultVSL } from "./ResultVSL";
 
 export function renderQuestion(question, onSelect, answers) {
@@ -40,7 +41,7 @@ export function renderQuestion(question, onSelect, answers) {
     return question.fallbackKg || 70;
   };
 
-   const getName = () => {
+  const getName = () => {
     // AHORA toma el nombre de la Q22
     const n = answers?.[22];
     if (!n || typeof n !== "string") return "Tú";
@@ -84,12 +85,13 @@ export function renderQuestion(question, onSelect, answers) {
     case "input":
       return (
         <QuestionInput
+          key={`q-${question.id}`} // ← fuerza un remount al cambiar de pregunta
           {...question}
           question={qText}
           placeholder={question.placeholder}
           helperText={question.helperText}
           onSelect={onSelect}
-          value={selected ?? ""}
+          value={selected ?? ""} // seguirá vacío si no hay respuesta guardada
         />
       );
 
@@ -217,15 +219,25 @@ export function renderQuestion(question, onSelect, answers) {
         />
       );
 
-     case "plan-ready":
-    return (
-      <QuestionPlanReady
-        {...question}
-        name={getName()}
-        age={answers?.[23]}          // ← pasamos la edad
-        onSelect={onSelect}
-      />
-    );
+    case "plan-ready":
+      return (
+        <QuestionPlanReady
+          {...question}
+          name={getName()}
+          age={answers?.[23]} // ← pasamos la edad
+          onSelect={onSelect}
+        />
+      );
+
+    case "prediction-carousel":
+      return (
+        <QuestionPredictionCarousel
+          {...question}
+          question={qText}
+          subtitle={sText}
+          onSelect={onSelect}
+        />
+      );
 
     case "analyzing-alt":
       // Si en el futuro usas headline/subheadline como funciones aquí, ya sabes:

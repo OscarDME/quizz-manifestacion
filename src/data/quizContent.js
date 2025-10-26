@@ -344,7 +344,7 @@ export const quizContent = {
       photo: "/after-1.webp",
       ctaLabel: "CONTINUAR",
     },
-    
+
     {
       id: 25,
       type: "icons",
@@ -420,6 +420,47 @@ export const quizContent = {
         },
         { id: "recompensa_otro", icon: "🎁", label: "Otro(a)" },
       ],
+    },
+    {
+      id: 29,
+      type: "prediction-carousel",
+      deadlineMonths: 1, // ← “antes del {fecha}” (hoy + 1 mes)
+      images: {
+        before: "/before-1.webp",
+        after: "/after-1.webp",
+        beforeLabel: "Ahora",
+        afterLabel: "Tu meta",
+      },
+      badFeatures: [
+        { icon: "💧", title: "Hidratación facial", value: "Deshidratada" },
+        { icon: "👩‍⚕️", title: "Perfección del rostro", value: "Clara" },
+        { icon: "🧬", title: "Elasticidad de la piel", value: "Reducida" },
+        { icon: "⚡", title: "Tensión facial", value: "Alto(a)" },
+        { icon: "💡", title: "Luminosidad de la piel", value: "Aburrida" },
+        { icon: "💪", title: "Tono muscular de la cara", value: "Débil" },
+      ],
+      goodFeatures: [
+        { icon: "💧", title: "Hidratación facial", value: "Bien hidratada" },
+        { icon: "👩‍⚕️", title: "Perfección del rostro", value: "Clara" },
+        { icon: "🧬", title: "Elasticidad de la piel", value: "Mejorada" },
+        { icon: "⚡", title: "Tensión facial", value: "Relajada" },
+        { icon: "💡", title: "Luminosidad de la piel", value: "Radiante" },
+        { icon: "💪", title: "Tono muscular de la cara", value: "Aumentado" },
+      ],
+      ctaLabel: "CONTINUAR",
+    },
+    {
+      id: 30,
+      type: "analyzing",
+      headline: "¡ESPERA! ¡Tu programa personal está en marcha!",
+      // opcional: reemplaza los textos si quieres
+      steps: [
+        "Identificando hábitos de estilo de vida…",
+        "Midiendo edad metabólica…",
+        "Encontrando ejercicios adecuados…",
+        "Investigando causas subyacentes…",
+      ],
+      durationMs: 8000, // (opcional) ajusta la velocidad
     },
   ],
   // data/quizContent.js (añade dentro de export const quizContent = {...})

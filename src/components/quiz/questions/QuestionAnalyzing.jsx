@@ -1,159 +1,111 @@
 "use client";
-
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { CircularProgressbar, buildStyles } from "react-circular-progressbar";
+import "react-circular-progressbar/dist/styles.css";
 
 export function QuestionAnalyzing({
-  headline,
-  subheadline,
-  testimonials = [],
-  onSelect, // para mantener la firma común (avanzar)
-  onFinish, // opcional
-  durationMs = 4500,
+  onSelect,
+  onFinish,
+  durationMs = 5000, // ~5s
 }) {
   const [progress, setProgress] = useState(0);
-  const [index, setIndex] = useState(0);
-  const intervalRef = useRef(null);
-  const slideRef = useRef(null);
+  const rafRef = useRef(null);
 
-  // aseguramos siempre 3 slides (si faltan, se repiten)
-  const slides = useMemo(() => {
-    if (!Array.isArray(testimonials) || testimonials.length === 0) return [];
-    if (testimonials.length >= 3) return testimonials.slice(0, 3);
-    const out = [];
-    while (out.length < 3) {
-      out.push(testimonials[out.length % testimonials.length]);
-    }
-    return out;
-  }, [testimonials]);
-
-  // Progreso suave 0→100
+  // Avance suave 0 → 100
   useEffect(() => {
-    const start = Date.now();
-    const tick = () => {
-      const elapsed = Date.now() - start;
-      const pct = Math.min(100, Math.round((elapsed / durationMs) * 100));
+    const start = performance.now();
+    const tick = (t) => {
+      const pct = Math.min(100, Math.round(((t - start) / durationMs) * 100));
       setProgress(pct);
-
-      // Avance del carrusel en 3 pasos
-      const step = Math.floor((pct / 100) * slides.length);
-      // clamp 0..slides.length-1
-      setIndex(Math.min(slides.length - 1, Math.max(0, step)));
-
-      if (pct >= 100) {
-        clearInterval(intervalRef.current);
-        // pequeña pausa y avanzamos
-        setTimeout(() => {
-          if (typeof onFinish === "function") onFinish();
-          else if (typeof onSelect === "function") onSelect(); // mantener convención
-        }, 400);
-      }
+      if (pct < 100) rafRef.current = requestAnimationFrame(tick);
+      else setTimeout(() => (onFinish ? onFinish() : onSelect?.()), 450);
     };
+    rafRef.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, [durationMs, onFinish, onSelect]);
 
-    intervalRef.current = setInterval(tick, 30);
-    return () => clearInterval(intervalRef.current);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [durationMs, slides.length]);
-
-  // translateX del carrusel
-  const translate = `translateX(-${index * 100}%)`;
+  // Tareas que se “palomean” en 20/40/60/80
+  const tasks = [
+    { label: "Identificando hábitos de estilo de vida…", threshold: 20 },
+    { label: "Midiendo edad metabólica…", threshold: 40 },
+    { label: "Encontrando ejercicios adecuados…", threshold: 60 },
+    { label: "Investigando causas subyacentes…", threshold: 80 },
+  ];
 
   return (
-    <div className="w-full mx-auto max-w-2xl text-center px-4">
-      {/* Barra + porcentajes */}
-      <div className="mb-6">
-        <div className="flex items-center justify-between text-xs text-gray-600 mb-1">
-          <span>Analizando tu perfil…</span>
-          <span>{progress}%</span>
-        </div>
-        <div className="h-2 rounded-full bg-gray-200 overflow-hidden">
+    <div className="max-w-3xl mx-auto text-center px-4 py-4">
+      <h2 className="text-4xl md:text-5xl font-extrabold leading-tight">
+        ¡ESPERA! ¡Tu{" "}
+        <span className="text-[var(--color-primary)]">programa personal</span>{" "}
+        está en marcha!
+      </h2>
+
+      {/* Medidor semicircular */}
+      <div className="mt-4 mx-auto relative w-full flex justify-center">
+        {/* ancho = min(85vw, 340px); mantiene relación 2:1 para semicírculo */}
+        <div className="relative" style={{ width: "min(85vw, 340px)" }}>
+          <div className="aspect-[2/1]">
+            <CircularProgressbar
+              value={progress}
+              maxValue={100}
+              text={""}
+              circleRatio={0.5}
+              strokeWidth={12}
+              styles={buildStyles({
+                rotation: 0.75, // inicia a la izquierda, avanza a la derecha
+                strokeLinecap: "round",
+                pathColor: "var(--color-primary)",
+                trailColor: "rgba(239,72,128,0.18)",
+                pathTransitionDuration: 0.25,
+              })}
+            />
+          </div>
+
+          {/* % centrado dentro del arco (sin salirse en móviles muy estrechos) */}
           <div
-            className="h-full bg-[var(--color-primary)] transition-all"
-            style={{ width: `${progress}%` }}
-          />
+            className="absolute inset-x-0 flex items-center justify-center pointer-events-none"
+            style={{
+              top: "55%", // coloca el texto dentro del hueco
+              transform: "translateY(-50%)", // centra vertical
+            }}
+          >
+            <span
+              className="font-extrabold text-[var(--color-primary)] leading-none"
+              style={{ fontSize: "clamp(48px, 9vw, 56px)" }} // escala con el viewport
+            >
+              {progress}%
+            </span>
+          </div>
         </div>
-        <p className="text-sm text-gray-500 mt-3">aguarda un momento…</p>
       </div>
 
-      {/* Headline grande */}
-      {headline && (
-        <h2
-          className="text-2xl md:text-3xl font-extrabold leading-tight mb-3"
-          dangerouslySetInnerHTML={{ __html: headline }}
-        />
-      )}
-
-      {subheadline && (
-        <p
-          className="text-gray-600 mb-6"
-          dangerouslySetInnerHTML={{ __html: subheadline }}
-        />
-      )}
-
-      {/* Carrusel responsive (siempre dentro del contenedor) */}
-      {slides.length > 0 && (
-        <div className="relative mt-4">
-          <div className="overflow-hidden rounded-2xl">
-            <div
-              ref={slideRef}
-              className="flex w-full transition-transform duration-500 ease-out"
-              style={{ transform: translate }}
-            >
-              {slides.map((t, i) => (
-                <div key={i} className="w-full flex-shrink-0 px-1">
-                  <div className="bg-white rounded-2xl shadow-sm border border-gray-100 text-left p-4 md:p-5">
-                    <div className="flex items-center gap-3 mb-2">
-                      <img
-                        src={t.avatar}
-                        alt={t.name}
-                        className="w-10 h-10 rounded-full object-cover border border-gray-200"
-                      />
-                      <div>
-                        <div className="font-semibold leading-tight">
-                          {t.name}
-                        </div>
-                        {t.handle && (
-                          <div className="text-xs text-gray-500">
-                            {t.handle}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Estrellitas */}
-                    {!!t.rating && (
-                      <div
-                        className="text-amber-400 text-sm mb-2"
-                        aria-label={`${t.rating} estrellas`}
-                      >
-                        {"★".repeat(Math.max(0, Math.min(5, t.rating)))}
-                        <span className="text-gray-300">
-                          {"★".repeat(Math.max(0, 5 - t.rating))}
-                        </span>
-                      </div>
-                    )}
-
-                    <p className="text-gray-800 text-[15px] leading-relaxed">
-                      {t.text}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Dots */}
-          <div className="flex justify-center gap-2 mt-4">
-            {slides.map((_, i) => (
+      {/* Lista de pasos con check bonito */}
+      <div className="-mt-12 max-w-xl mx-auto text-left space-y-4">
+        {tasks.map((t, i) => {
+          const done = progress >= t.threshold;
+          return (
+            <div key={i} className="flex items-center gap-3">
               <span
-                key={i}
-                className={`h-2 w-2 rounded-full transition-all ${
-                  i === index ? "bg-[var(--color-primary)] w-6" : "bg-gray-300"
+                className={`inline-flex h-6 w-6 items-center justify-center rounded-full border-2
+                  ${
+                    done
+                      ? "border-[var(--color-primary)] bg-[var(--color-primary)] text-white"
+                      : "border-gray-300 text-gray-300"
+                  }`}
+              >
+                {done ? "✓" : "○"}
+              </span>
+              <span
+                className={`text-lg ${
+                  done ? "text-gray-800" : "text-gray-400"
                 }`}
-              />
-            ))}
-          </div>
-        </div>
-      )}
+              >
+                {t.label}
+              </span>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }
