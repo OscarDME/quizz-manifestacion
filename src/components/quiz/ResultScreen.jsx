@@ -21,7 +21,7 @@ import ResultFinalHero from "@/components/result/ResultFinalHero";
 // ============================
 // ⚙️ Config del player FINAL
 // ============================
-const CTA_SECONDS_BEFORE_END = 495; // 👈 MOSTRAR 30s antes del final
+const CTA_SECONDS_BEFORE_END = 10; // 👈 MOSTRAR 30s antes del final
 const PLAYER_ID = "68fad246bdf9abb2347cc420";
 const ORG_ID = "4119275a-6ad6-447a-8fd0-9a572ae17961";
 const STORAGE_KEY = `${PLAYER_ID}-resume`;
@@ -244,29 +244,29 @@ export default function ResultPage({ answers, onCTA }) {
 
           <PressQuote />
 
-          <ResultReviewsImages
+          {/* <ResultReviewsImages
             images={[
               "/reviews-1.webp",
               "/reviews-2.webp",
               "/reviews-3.webp",
               "/reviews-4.webp",
             ]}
-          />
+          /> */}
 
-          <ResultVideoTestimonial
+          {/* <ResultVideoTestimonial
             videoSrc="/videos/testimonial-ana.mp4"
             poster="/thumbs/testimonial-ana.webp"
             starsSrc="/trustpilot-5stars.webp"
             ctaLabel="OBTENER MI PLAN 👉"
-          />
+          /> */}
 
           <ResultSavingsBreakdown todayUSD={9.9} />
 
           <ResultSocialProofImages
             images={[
-              { src: "/images/social/fb-1.webp", alt: "Post de Facebook 1" },
-              { src: "/images/social/fb-2.webp", alt: "Post de Facebook 2" },
-              { src: "/images/social/fb-3.webp", alt: "Post de Facebook 3" },
+              { src: "/social/fb1.webp", alt: "Post de Facebook 1" },
+              { src: "/social/fb2.webp", alt: "Post de Facebook 2" },
+              { src: "/social/fb3.webp", alt: "Post de Facebook 3" },
             ]}
           />
 

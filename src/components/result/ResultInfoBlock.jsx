@@ -53,7 +53,7 @@ export default function ResultInfoBlock({
 
       {/* --- Primer ejercicio + CTA --- */}
       <div className="space-y-4">
-        <h3 className="text-xl font-extrabold text-center">
+        {/* <h3 className="text-xl font-extrabold text-center">
           Mira <span className="text-[var(--color-primary)]">tu</span> primer{" "}
           <span className="font-extrabold">ejercicio</span> de Face Yoga
         </h3>
@@ -66,7 +66,7 @@ export default function ResultInfoBlock({
             playsInline
             className="w-full h-auto block"
           />
-        </div>
+        </div> */}
 
         <div className="pt-2">
           <CTAButton label="OBTENER MI PLAN 👉" />

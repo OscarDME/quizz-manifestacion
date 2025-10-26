@@ -12,9 +12,9 @@ export default function ResultSocialProofImages({
     </>
   ),
   images = [
-    { src: "/social-1.webp", alt: "Comentario 1" },
-    { src: "/social-2.webp", alt: "Comentario 2" },
-    { src: "/social-3.webp", alt: "Comentario 3" },
+    { src: "/social/fb-1.webp", alt: "Comentario 1" },
+    { src: "/social/fb-2.webp", alt: "Comentario 2" },
+    { src: "/social/fb-3.webp", alt: "Comentario 3" },
   ],
   ctaLabel = "OBTENER MI PLAN",
   trustImageSrc = "/trustpilot-5stars.webp",

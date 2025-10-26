@@ -28,8 +28,8 @@ export const quizContent = {
     {
       id: 3,
       type: "info",
-      headline: "¿Qué es la <strong>Yoga facial</strong>?",
-      body: "La Yoga facial es una rutina de ejercicios faciales que está <strong>científicamente demostrada</strong> que <strong>rejuvenece</strong> la piel y <strong>revierte los efectos del envejecimiento</strong>. Con una rutina de Yoga facial estratégicamente diseñada, cualquier mujer puede fortalecer los músculos y así <strong>prevenir la flacidez del rostro</strong>. También mejora la hidratación de la piel y puede <strong>hacer que cualquier mujer parezca más atractiva</strong>.",
+      headline: "¿Qué es el <strong>Yoga facial</strong>?",
+      body: "El Yoga facial es una rutina de ejercicios faciales que está <strong>científicamente demostrada</strong> que <strong>rejuvenece</strong> la piel y <strong>revierte los efectos del envejecimiento</strong>. Con una rutina de Yoga facial estratégicamente diseñada, cualquier mujer puede fortalecer los músculos y así <strong>prevenir la flacidez del rostro</strong>. También mejora la hidratación de la piel y puede <strong>hacer que cualquier mujer parezca más atractiva</strong>.",
       bullets: [
         "Elimina la obstinada papada",
         "Reduce hasta el 97% de las arrugas",
@@ -103,7 +103,7 @@ export const quizContent = {
       type: "info-testimonials",
       question: "¿Te preocupan los resultados?",
       subtitle:
-        "Más de 45 132 personas han mejorado el estado de su piel gracias a la Yoga facial",
+        "Más de 45 721 personas han mejorado el estado de su piel gracias a el Yoga facial",
       testimonials: [
         {
           imageBefore: "/before-1.webp",

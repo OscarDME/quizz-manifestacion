@@ -7,7 +7,7 @@ import CTAButton from "@/components/common/CTAButton";
 export default function PricingSingleCard({
   title = "Acceso completo a Face Yoga",
   priceUSD = 9.9,
-  regularUSD = 29, // pon null para ocultarlo
+  regularUSD = 49.99, // pon null para ocultarlo
   ctaText,
   onCTA,
 }) {

@@ -21,7 +21,8 @@ Face Yoga mejora la hidratación de la piel y hace que cualquier mujer luzca má
   },
   {
     q: "¿Cómo accedo a mi programa?",
-    a: `Tu plan estará disponible en el área de miembros inmediatamente después del pago. ¡Podrás completar tu rutina del día en cuestión de minutos!`,
+    a: `El acceso es a través de nuestra app. Tras completar el pago, te enviaremos por correo electrónico tu enlace de ingreso y las instrucciones para comenzar. 
+Podrás entrar a la app en minutos y ver tu calendario de 28 días, las clases guiadas y tu plan personalizado. Si no ves el correo, revisa la carpeta de spam o promociones.`,
   },
   {
     q: "¿Con qué frecuencia debo practicar Face Yoga para ver resultados?",
@@ -42,7 +43,9 @@ La medición de los cambios en la estructura facial, labios y ojos se produce gr
   },
   {
     q: "¿Cómo me pongo en contacto con el servicio de asistencia?",
-    a: `Soporte por WhatsApp 24/7. Escríbenos cuando quieras y te respondemos en cuestión de horas.`,
+    a: `El soporte 24/7 está disponible **dentro de la app** mientras realizas el curso. 
+Desde el menú de la app, toca “Soporte” o “Ayuda” y envíanos tu consulta; normalmente respondemos en cuestión de horas. 
+También puedes escribirnos por WhatsApp si lo prefieres.`,
   },
 ];
 
@@ -59,7 +62,7 @@ export default function ResultFAQ() {
         Preguntas frecuentes
       </h2>
 
-<div className="space-y-3 max-w-[720px] mx-auto w-full">
+      <div className="space-y-3 max-w-[720px] mx-auto w-full">
         {faqs.map((item, idx) => {
           const isOpen = open === idx;
           return (
