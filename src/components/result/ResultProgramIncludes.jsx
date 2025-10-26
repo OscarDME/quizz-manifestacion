@@ -3,7 +3,7 @@
 import React, { useMemo } from "react";
 
 export default function ResultProgramIncludes({
-  title = "Tu programa personal incluye:",
+  title = "Tu Plan Personalizado del Reto FaceYoga de 28 dias incluye:",
   bullets = [
     "App exclusiva con acceso inmediato por correo",
     "Clases guiadas en video HD con demostraciones claras y ritmo natural",
@@ -54,7 +54,7 @@ export default function ResultProgramIncludes({
     <section className="max-w-[860px] mx-auto px-4 py-8">
       {/* título */}
       <h2 className="text-2xl md:text-3xl font-extrabold text-center mb-6">
-        Tu <span className="text-gray-900">programa personal</span><br />incluye:
+        Tu <span className="text-gray-900">Plan Personalizado del Reto Face Yoga de 28 dias </span>incluye:
       </h2>
 
       {/* tarjeta principal */}

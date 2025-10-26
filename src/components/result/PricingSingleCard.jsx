@@ -5,7 +5,7 @@ import React from "react";
 import CTAButton from "@/components/common/CTAButton";
 
 export default function PricingSingleCard({
-  title = "Acceso completo a Face Yoga",
+  title = "Acceso completo a Tu Plan Personalizado del Reto Face Yoga de 28 dias",
   priceUSD = 9.9,
   regularUSD = 49.99, // pon null para ocultarlo
   ctaText,

@@ -115,7 +115,7 @@ export default function ResultScreenFaceYoga({
           Nuestras técnicas de Face Yoga eliminan las{" "}
           <strong>arrugas</strong>, la <strong>papada</strong> y te ayudan a{" "}
           <strong>parecer más joven</strong> en solo{" "}
-          <strong>10 semanas</strong>.
+          <strong>28 días</strong>.
         </p>
       </div>
 

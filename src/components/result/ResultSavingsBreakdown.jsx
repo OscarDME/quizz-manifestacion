@@ -13,7 +13,7 @@ export default function ResultSavingsBreakdown({
   title = (
     <>
       Valor estimado de todo lo que recibes con{" "}
-      <span className="font-extrabold">Face Yoga</span>
+      <span className="font-extrabold">Tu Plan Personalizado del Reto Face Yoga de 28 dias</span>
     </>
   ),
   // Valores sobrios; soporte queda como "inestimable"

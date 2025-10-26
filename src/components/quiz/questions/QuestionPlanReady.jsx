@@ -23,11 +23,11 @@ export function QuestionPlanReady({
         </h3>
 
         <p className="text-sm text-gray-700 mb-3 text-center">
-          ¡Tienes un gran potencial para aplastar tus objetivos!
+          ¡Tienes un gran potencial para lograr tus objetivos!
         </p>
 
         <p className="text-[12px] text-gray-600 leading-snug mb-4 text-center">
-          Según la información de Face Yoga, las/los hombres de unos 40 años
+          Según la información de Face Yoga, las mujeres de 40 años
           pueden mejorar de forma perceptible la elasticidad de la piel y lograr
           que su rostro tenga menos imperfecciones.
         </p>
