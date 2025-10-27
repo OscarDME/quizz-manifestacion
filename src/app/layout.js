@@ -19,9 +19,9 @@ const montserrat = Montserrat({
 })
 
 export const metadata = {
-  title: "Quiz Atracción Cósmica – Descubre Cómo Enamorarlo Según su Signo",
+title: "Quiz FaceYoga 28 Días — Plan de Yoga Facial Personalizado",
   description:
-    "¿Señales mixtas? ¿Se aleja? Descubre cómo enamorarlo entendiendo su signo. Haz el Quiz Atracción Cósmica (GRATIS) y obtén tu Nivel de Amor. Accede al video-programa exclusivo de Anna Herrera 'El Código de Atracción' con 100 frases mágicas (video-guiadas) para activar su obsesión. Incluye 4 video-bonos.",
+    "Haz el quiz y recibe tu Plan de Yoga Facial personalizado en la app. Solo 7 min al día para levantar párpados, reafirmar la piel y definir el contorno. Diseñado para mujeres 40+.",
   icons: {
     icon: "/favicon.ico",
   },
