@@ -53,7 +53,7 @@ export function QuestionBookInside({
     "Estrategias para Atraer Dinero",
     "Afirmaciones Personalizadas",
     "Técnicas de Visualización",
-    "Prácticas de Journaling",
+    "Diario de manifestación",
     "Meditaciones para Manifestar",
     "Cristales & Velas para Manifestación",
     "Secretos de Manifestación",
