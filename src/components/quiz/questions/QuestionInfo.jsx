@@ -1,51 +1,67 @@
+// components/quiz/questions/QuestionInfo.jsx
+"use client";
+import Image from "next/image";
+import { CheckBadge } from "@/components/quiz/ui/CheckBadge";
+
 export function QuestionInfo({
-  headline,
-  // subheadline ya no se muestra en esta variante
-  body,           // párrafo principal con <strong> donde quieras
-  bullets = [],   // ← nuevo: lista de beneficios
+  imageSrc = "/intro/info-1.webp",
+  imageAlt = "Tu Código de Manifestación",
+  headline,          // HTML permitido (<strong> etc.)
+  body,              // HTML permitido
+  bullets = [],      // opcional
   onSelect,
-  ctaLabel,
+  ctaLabel = "Continuar",
 }) {
   return (
-    <div className="max-w-md mx-auto px-4 text-left">
-      {/* Título centrado */}
+    <div className="w-full">
+      {/* Imagen sin borde, solo esquinas redondeadas */}
+      <div className="rounded-2xl overflow-hidden">
+        <Image
+          src={imageSrc}
+          alt={imageAlt}
+          width={800}
+          height={600}
+          className="w-full h-auto object-cover"
+          priority
+        />
+      </div>
+
+      {/* Título */}
       {headline && (
         <h2
-          className="text-[22px] md:text-2xl font-extrabold mb-3 text-center leading-snug"
+          className="mt-4 text-[22px] md:text-2xl font-extrabold leading-snug"
           dangerouslySetInnerHTML={{ __html: headline }}
         />
       )}
 
-      {/* Párrafo descriptivo (con <strong>) */}
+      {/* Cuerpo */}
       {body && (
-        <p
-          className="text-sm md:text-[15px] text-gray-800 leading-relaxed mb-5 text-center"
+        <div
+          className="mt-2 text-sm md:text-[15px] text-gray-800 leading-relaxed space-y-3"
           dangerouslySetInnerHTML={{ __html: body }}
         />
       )}
 
-      {/* Bullets con check rosa */}
+      {/* Bullets (opcional) */}
       {bullets?.length > 0 && (
-        <ul className="space-y-3 mb-6">
-          {bullets.map((item, idx) => (
-            <li key={idx} className="flex items-start gap-3">
-              <span className="mt-1 inline-flex w-4 h-4 rounded-full bg-[var(--color-primary)] text-white text-[11px] items-center justify-center">
-                ✓
-              </span>
-              <span className="text-[15px] text-gray-800">{item}</span>
+        <ul className="mt-3 space-y-2">
+          {bullets.map((t, i) => (
+            <li key={i} className="flex items-start gap-3 text-[15px] text-gray-800">
+              <CheckBadge size={22} />
+              <span>{t}</span>
             </li>
           ))}
         </ul>
       )}
 
-      {/* Botón */}
+      {/* CTA */}
       <button
         onClick={onSelect}
-        className="w-full py-4 rounded-2xl font-semibold tracking-wide text-white
-                   bg-[var(--color-primary)] shadow-lg hover:shadow-xl
-                   transition-all active:scale-[0.98]"
+        className="mt-5 w-full py-4 rounded-full font-semibold text-white
+                   bg-[var(--color-primary)] hover:bg-[color:var(--color-primary)]/90
+                   shadow-md hover:shadow-lg transition active:scale-[0.98]"
       >
-        {ctaLabel || "CONTINUAR"}
+        {ctaLabel}
       </button>
     </div>
   );

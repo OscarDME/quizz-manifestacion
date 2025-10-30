@@ -1,27 +1,18 @@
 import "./globals.css"
-import { Montserrat } from "next/font/google"
+import { Poppins } from "next/font/google"
 import HotmartSrcListener from "@/components/HotmartSrcListener"
 
-const montserrat = Montserrat({
+const poppins = Poppins({
   subsets: ["latin"],
-  weight: [
-    "100",
-    "200",
-    "300",
-    "400",
-    "500",
-    "600",
-    "700",
-    "800",
-    "900",
-  ],
-  variable: "--font-montserrat",
+  weight: ["100","200","300","400","500","600","700","800","900"],
+  variable: "--font-sans",
+  display: "swap",
 })
 
 export const metadata = {
-title: "Quiz FaceYoga 28 Días — Plan de Yoga Facial Personalizado",
+  title: "Tu Código de Manifestación — Libro Personalizado en 2 Min",
   description:
-    "Haz el quiz y recibe tu Plan de Yoga Facial personalizado en la app. Solo 7 min al día para levantar párpados, reafirmar la piel y definir el contorno. Diseñado para mujeres 40+.",
+    "Haz el quiz de 2 minutos y recibe tu libro 100% personalizado con plan paso a paso para atraer amor, carrera y abundancia. Incluye técnicas, plantillas y guía diaria.",
   icons: {
     icon: "/favicon.ico",
   },
@@ -29,7 +20,7 @@ title: "Quiz FaceYoga 28 Días — Plan de Yoga Facial Personalizado",
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es" className={`${montserrat.variable}`}>
+    <html lang="es" className={poppins.variable}>
       <head>
         {/* Favicon ✝️ */}
         <link
@@ -71,5 +62,5 @@ export default function RootLayout({ children }) {
         {children}
       </body>
     </html>
-  )
+  ) 
 }

@@ -40,11 +40,11 @@ export function QuestionCheckboxes({
               type="button"
               onClick={() => toggleOption(opt.id)}
               className={`
-                flex justify-between items-center w-full text-left
+                flex justify-between  items-center w-full text-left
                 px-5 py-4 rounded-2xl border transition-all duration-200
                 ${isSelected
                   ? "bg-[var(--color-primary)] text-white border-transparent ring-2 ring-[var(--color-primary)]/40 shadow-lg hover:shadow-xl"
-                  : "bg-white text-gray-900 border-gray-200 hover:bg-gray-50 hover:shadow-md"}
+                  :        "bg-gray-50 text-gray-900 border-gray-200 hover:bg-gray-100 hover:shadow-md"}
               `}
             >
               <span className="flex items-center gap-2">

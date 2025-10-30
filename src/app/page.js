@@ -15,7 +15,7 @@ export default function QuizPage() {
 
   const totalQuestions = quizContent.questions.length;
   const quizId = quizContent.quizId || "default_quiz";
-  const quizName = "yoga_facial";
+  const quizName = "manifestacion";
   const START_KEY = `quiz_started_fired:${quizId}`; // 👈 clave POR QUIZ
 
   const progress =
@@ -40,6 +40,8 @@ export default function QuizPage() {
     } catch {}
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const idToStep = (id) => quizContent.questions.findIndex((q) => q.id === id);
 
   useEffect(() => {
     try {
@@ -73,14 +75,36 @@ export default function QuizPage() {
   const handleAnswer = async (questionId, value) => {
     // QUIZ STARTED una sola vez, ANTES de registrar la 1ª respuesta
     if (!startedTracked) {
-      await trackStep(0, "quiz_started");               // 👈 step 0 garantizado
-      localStorage.setItem(START_KEY, "1");             // 👈 flag scoped
+      await trackStep(0, "quiz_started"); // 👈 step 0 garantizado
+      localStorage.setItem(START_KEY, "1"); // 👈 flag scoped
       setStartedTracked(true);
     }
 
-    await trackStep(questionId, "question_answered");   // luego la respuesta
+    await trackStep(questionId, "question_answered"); // luego la respuesta
     setAnswers((prev) => ({ ...prev, [questionId]: value }));
     setStep((s) => s + 1);
+  };
+
+  const handleSelect = async (value) => {
+    // Si viene un salto explícito, NO guardes respuesta ni avances secuencialmente
+    if (value && typeof value === "object" && "goto" in value) {
+      const target = idToStep(value.goto);
+      if (target !== -1) {
+        // (opcional) trackea el salto
+        try {
+          await trackStep(
+            quizContent.questions[step]?.id,
+            `jump_to_${value.goto}`
+          );
+        } catch {}
+        setStep(target);
+      }
+      return;
+    }
+
+    // Flujo normal: guarda la respuesta de la pregunta actual y avanza
+    const q = quizContent.questions[step];
+    await handleAnswer(q.id, value);
   };
 
   const handleBack = () => setStep((s) => Math.max(0, s - 1));
@@ -96,23 +120,18 @@ export default function QuizPage() {
     console.log("Respuestas del usuario:", answers);
   };
 
-  const canBack = step > 0 && step < totalQuestions;
+  const canBack = step > 0 && step <= totalQuestions;
 
-  return (
+  return step < totalQuestions ? (
     <QuizLayout progress={progress} onBack={handleBack} canBack={canBack}>
-      {step < totalQuestions && (
-        <QuestionScreenWrapper
-          step={step}
-          answers={answers}
-          onSelect={(optionId) =>
-            handleAnswer(quizContent.questions[step].id, optionId)
-          }
-          onFinish={handleFinish}
-        />
-      )}
-      {step >= totalQuestions && (
-        <ResultScreenWrapper answers={answers} score={0} onCTA={handleCTA} />
-      )}
+      <QuestionScreenWrapper
+        step={step}
+        answers={answers}
+        onSelect={handleSelect}
+        onFinish={handleFinish}
+      />
     </QuizLayout>
+  ) : (
+    <ResultScreenWrapper answers={answers} onCTA={handleCTA} />
   );
 }

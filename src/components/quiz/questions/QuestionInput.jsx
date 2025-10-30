@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 export function QuestionInput({
   question,
+  subtitle,
   placeholder,
   helperText,
   onSelect,
@@ -92,6 +93,9 @@ export function QuestionInput({
   return (
     <div className="text-center">
       <h2 className="text-2xl font-bold mb-6">{question}</h2>
+      {subtitle && (                                  
+        <p className="text-gray-600 mb-5 max-w-md mx-auto">{subtitle}</p>
+      )}
 
       <input
         type={validation.kind === "number" ? "tel" : "text"}
@@ -108,7 +112,7 @@ export function QuestionInput({
         "
       />
 
-      {helperText && <p className="text-sm text-gray-500 mb-1">{helperText}</p>}
+      {helperText && <p className="text-sm text-gray-500 mb-4">{helperText}</p>}
       {error && <p className="text-sm text-red-500 mb-4">{error}</p>}
 
       <button
